@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "#c:alloys/cosmic"
+  ],
+  "result": {
+    "id": "mekanismdelight:shining_jelly"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "registry": "minecraft:item",
+      "value": "mekanismdelight:shining_jelly"
+    }
+  ]
+}

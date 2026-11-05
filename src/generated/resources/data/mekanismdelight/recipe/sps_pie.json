@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": "farmersdelight:pie_crust",
+    "c": "mekanism:sps_casing",
+    "p": "mekanism:sps_port",
+    "s": "mekanism:supercharged_coil"
+  },
+  "pattern": [
+    "ccc",
+    "psp",
+    "cOc"
+  ],
+  "result": {
+    "id": "mekanismdelight:sps_pie"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "registry": "minecraft:item",
+      "value": "mekanismdelight:sps_pie"
+    }
+  ]
+}

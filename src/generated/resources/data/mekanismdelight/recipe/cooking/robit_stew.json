@@ -1,0 +1,22 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredients": [
+    "mekanismdelight:formerly_robit",
+    "mekanismdelight:formerly_robit",
+    "minecraft:carrot",
+    "minecraft:potato"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "mekanismdelight:robit_stew"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "registry": "minecraft:item",
+      "value": "mekanismdelight:robit_stew"
+    }
+  ]
+}

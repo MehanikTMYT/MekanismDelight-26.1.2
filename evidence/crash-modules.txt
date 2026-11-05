@@ -1,0 +1,118 @@
+---- Minecraft Crash Report ----
+// There are four lights!
+
+Time: 2026-11-05 20:11:39
+Description: Exception in server tick loop
+
+io.netty.channel.ChannelException: Unable to create Channel from class class io.netty.channel.epoll.EpollServerSocketChannel
+	at io.netty.channel.ReflectiveChannelFactory.newChannel(ReflectiveChannelFactory.java:46) ~[netty-transport-4.2.7.Final.jar:4.2.7.Final] {}
+	at io.netty.bootstrap.AbstractBootstrap.initAndRegister(AbstractBootstrap.java:326) ~[netty-transport-4.2.7.Final.jar:4.2.7.Final] {}
+	at io.netty.bootstrap.AbstractBootstrap.doBind(AbstractBootstrap.java:288) ~[netty-transport-4.2.7.Final.jar:4.2.7.Final] {}
+	at io.netty.bootstrap.AbstractBootstrap.bind(AbstractBootstrap.java:255) ~[netty-transport-4.2.7.Final.jar:4.2.7.Final] {}
+	at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.network.ServerConnectionListener.startTcpServerListener(ServerConnectionListener.java:95) ~[minecraft-server-patched-26.1.2.122.jar:?] {}
+	at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:261) ~[minecraft-server-patched-26.1.2.122.jar:?] {}
+	at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:735) [minecraft-server-patched-26.1.2.122.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300) [minecraft-server-patched-26.1.2.122.jar:?] {neoforge:access_transformer}
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?] {}
+	Suppressed: java.util.concurrent.CompletionException: Rethrowing promise failure cause
+		at io.netty.util.concurrent.DefaultPromise.rethrowIfFailed(DefaultPromise.java:686) ~[netty-common-4.2.7.Final.jar:4.2.7.Final] {}
+		at io.netty.util.concurrent.DefaultPromise.syncUninterruptibly(DefaultPromise.java:427) ~[netty-common-4.2.7.Final.jar:4.2.7.Final] {}
+		at io.netty.channel.DefaultChannelPromise.syncUninterruptibly(DefaultChannelPromise.java:125) ~[netty-transport-4.2.7.Final.jar:4.2.7.Final] {}
+		at io.netty.channel.DefaultChannelPromise.syncUninterruptibly(DefaultChannelPromise.java:30) ~[netty-transport-4.2.7.Final.jar:4.2.7.Final] {}
+		at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.network.ServerConnectionListener.startTcpServerListener(ServerConnectionListener.java:96) ~[minecraft-server-patched-26.1.2.122.jar:?] {}
+		at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:261) ~[minecraft-server-patched-26.1.2.122.jar:?] {}
+		at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:735) [minecraft-server-patched-26.1.2.122.jar:?] {neoforge:access_transformer}
+		at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300) [minecraft-server-patched-26.1.2.122.jar:?] {neoforge:access_transformer}
+		at java.base/java.lang.Thread.run(Thread.java:1474) [?:?] {}
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) ~[?:?] {}
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499) ~[?:?] {}
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483) ~[?:?] {}
+	at io.netty.channel.ReflectiveChannelFactory.newChannel(ReflectiveChannelFactory.java:44) ~[netty-transport-4.2.7.Final.jar:4.2.7.Final] {}
+	... 8 more
+Caused by: io.netty.channel.ChannelException: io.netty.channel.unix.Errors$NativeIoException: newSocketStream(..) failed with error(-1): Operation not permitted
+	at io.netty.channel.unix.Socket.newSocketStream0(Socket.java:619) ~[netty-transport-native-unix-common-4.2.7.Final.jar:4.2.7.Final] {}
+	at io.netty.channel.unix.Socket.newSocketStream0(Socket.java:613) ~[netty-transport-native-unix-common-4.2.7.Final.jar:4.2.7.Final] {}
+	at io.netty.channel.epoll.LinuxSocket.newSocketStream(LinuxSocket.java:405) ~[netty-transport-classes-epoll-4.2.7.Final.jar:4.2.7.Final] {}
+	at io.netty.channel.epoll.EpollServerSocketChannel.<init>(EpollServerSocketChannel.java:58) ~[netty-transport-classes-epoll-4.2.7.Final.jar:4.2.7.Final] {}
+	at io.netty.channel.epoll.EpollServerSocketChannel.<init>(EpollServerSocketChannel.java:45) ~[netty-transport-classes-epoll-4.2.7.Final.jar:4.2.7.Final] {}
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) ~[?:?] {}
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499) ~[?:?] {}
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483) ~[?:?] {}
+	at io.netty.channel.ReflectiveChannelFactory.newChannel(ReflectiveChannelFactory.java:44) ~[netty-transport-4.2.7.Final.jar:4.2.7.Final] {}
+	... 8 more
+Caused by: io.netty.channel.unix.Errors$NativeIoException: newSocketStream(..) failed with error(-1): Operation not permitted
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- System Details --
+Details:
+	Minecraft Version: 26.1.2
+	Minecraft Version ID: 26.1.2
+	Operating System: Linux (amd64) version 6.8.0-147-generic
+	Java Version: 25.0.4.1, Ubuntu
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Ubuntu
+	Memory: 651781656 bytes (621 MiB) / 991952896 bytes (946 MiB) up to 1887436800 bytes (1800 MiB)
+	Memory (heap): init: 256MiB, used: 322MiB, committed: 946MiB, max: 1800MiB
+	Memory (non-head): init: 007MiB, used: 152MiB, committed: 154MiB, max: 000MiB
+	CPUs: 2
+	Processor Vendor: AuthenticAMD
+	Processor Name: AMD Ryzen 9 5950X 16-Core Processor
+	Identifier: AuthenticAMD Family 25 Model 33 Stepping 2
+	Microarchitecture: Zen 3
+	Frequency (GHz): 2.00
+	Number of physical packages: 1
+	Number of physical CPUs: 8
+	Number of logical CPUs: 8
+	Graphics card #0 name: GD 5446
+	Graphics card #0 vendor: Cirrus Logic (0x1013)
+	Graphics card #0 VRAM (MiB): 32.00
+	Graphics card #0 deviceId: 0x00b8
+	Graphics card #0 versionInfo: unknown
+	Memory slot #0 capacity (MiB): 16384.00
+	Memory slot #0 clockSpeed (GHz): -0.00
+	Memory slot #0 type: RAM
+	Virtual memory max (MiB): 8507.90
+	Virtual memory used (MiB): 9209.81
+	Swap memory total (MiB): 512.00
+	Swap memory used (MiB): 511.63
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 134019.75, total: 241807.75
+	Space in storage for workdir (MiB): available: 134019.75, total: 241807.75
+	JVM Flags: 3 total; -Xms256m -Xmx1800m -XX:ActiveProcessorCount=2
+	Debug Flags: 0 total; 
+	Server Running: true
+	Active Data Packs: vanilla, mod_data, mod/farmersdelight, mod/mekanism, mod/md_port_probe, mod/mekanismtools, mod/neoforge, mod/mekanismgenerators, mod/mekanismdelight
+	Available Data Packs: minecart_improvements, redstone_experiments, trade_rebalance, vanilla, mod/farmersdelight, mod/md_port_probe, mod/mekanism, mod/mekanismdelight, mod/mekanismgenerators, mod/mekanismtools, mod/neoforge, mod_data
+	Enabled Feature Flags: minecraft:vanilla
+	World Generation: Stable
+	World Seed: 4676942731103975403
+	Suppressed Exceptions: ~~NONE~~
+	Is Modded: Definitely; Server brand changed to 'neoforge'
+	Type: Dedicated Server
+	Class Processors: 
+		00.00%: neoforge:computing_frames (marker)
+		00.01%: neoforge:runtime_enum_extender
+		03.73%: neoforge:access_transformer
+		00.25%: neoforge:mixin
+		00.00%: neoforge:simple_processors_default (marker)
+		00.01%: neoforge.coremods:field_to_getter.net.minecraft.world.level.biome.biome
+		00.01%: neoforge.coremods:field_to_getter.net.minecraft.world.level.block.flowerpotblock
+		00.01%: neoforge.coremods:field_to_getter.net.minecraft.world.level.levelgen.structure.structure
+		00.28%: neoforge.coremods:method_redirector
+	Mod List: 
+		farmersdelight-1.3.3-fix7-26.1.2.jar              |Farmer's Delight              |farmersdelight                |1.3.3-fix7          |Manifest: 6510766997e871852eb1aaffdd665577b7797fe1fdd73995fd1a082b7ef76142
+		Mekanism-26.1.2-10.8.0.homebaked.jar              |Mekanism                      |mekanism                      |10.8.0              |Manifest: 81fd57c4d2424981b206b05771fdddf97fb5bea3a9bab27db35dd0e484f0d58f
+		Mekanism-26.1.2-10.8.0.homebaked-generators.jar   |Mekanism: Generators          |mekanismgenerators            |10.8.0              |Manifest: 98cc4382952a48eca79d9b76158f4ff4b5c4579368fa431318245adb706769dd
+		Mekanism-26.1.2-10.8.0.homebaked-tools.jar        |Mekanism: Tools               |mekanismtools                 |10.8.0              |Manifest: 47eca95f276f91e644fc9eb830e15332b9d94ca46bbe4ec2c8d95ec230080c9c
+		mekanismdelight-1.1.3-26.1.2-port.1.jar           |MekanismDelight               |mekanismdelight               |1.1.3-26.1.2-port.1 |Manifest: 7a1afe385f09c809eb12e351fd3d7a445bdb1788185411e750f6f69ee404c334
+		md-port-probe.jar                                 |MekanismDelight QA Probe      |md_port_probe                 |1                   |Manifest: 00c3bcc0f0337cc41635938dda0204b77cd09c96f5ff9f0e882e706b1af00baa
+		minecraft-server-patched-26.1.2.122.jar           |Minecraft                     |minecraft                     |26.1.2              |Manifest: a132e694d1121e9ae319a4899003af847bd614a90c6fbeaefe92d0a30031fcbe
+		neoforge-26.1.2.122-universal.jar                 |NeoForge                      |neoforge                      |26.1.2.122          |Manifest: 650705f7000994a12b2619fabfcaa3d23b5b3361e658a56a17ce7ae2e9b9c213
+	Crash Report UUID: 57dabbbd-bd38-4e4b-b6dd-40c25cd2bcb4
+	FML: 11.0.15
+	NeoForge: 26.1.2.122

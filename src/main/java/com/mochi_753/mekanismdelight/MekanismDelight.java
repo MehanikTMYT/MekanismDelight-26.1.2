@@ -7,9 +7,9 @@ import com.mochi_753.mekanismdelight.common.compat.mekanismgenerators.MekanismGe
 import com.mochi_753.mekanismdelight.common.compat.mekanismtools.MekanismToolsCompat;
 import com.mochi_753.mekanismdelight.common.register.MekanismDelightCreativeTab;
 import com.mojang.logging.LogUtils;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+
 import org.slf4j.Logger;
 
 @Mod(MekanismDelight.MOD_ID)
@@ -17,14 +17,7 @@ public class MekanismDelight {
     public static final String MOD_ID = "mekanismdelight";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    @SuppressWarnings({"removal", "unused"})
-    public MekanismDelight() {
-        this(FMLJavaModLoadingContext.get());
-    }
-
-    public MekanismDelight(FMLJavaModLoadingContext context) {
-        IEventBus eventBus = context.getModEventBus();
-
+    public MekanismDelight(IEventBus eventBus) {
         MekanismDelightCreativeTab.register(eventBus);
 
         new MekanismCompat(eventBus);

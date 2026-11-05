@@ -1,0 +1,253 @@
+2026-11-05T17:11:51.381088229Z main WARN Advanced terminal features are not available in this environment
+[20:11:51] [main/INFO] [ne.ne.fm.st.Entrypoint/]: JVM Uptime at startup: 122ms
+[20:11:51] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Starting FancyModLoader version 11.0.15 (DEDICATED_SERVER in PROD)
+[20:11:51] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Game directory: /root/home/forks/MekanismDelight-26.1.2/qa/server-base
+[20:11:51] [main/INFO] [ne.ne.fm.lo.EarlyServiceDiscovery/]: Found 2 early service jars (out of 71) in 44ms
+[20:11:51] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Early Services:
+[20:11:51] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - libraries/net/neoforged/fancymodloader/earlydisplay/11.0.15/earlydisplay-11.0.15.jar
+[20:11:51] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - libraries/net/neoforged/fancymodloader/loader/11.0.15/loader-11.0.15.jar
+[20:11:51] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: Not loading early display in headless mode.
+[20:11:51] [main/INFO] [ne.ne.fm.lo.mo.lo.GameLocator/]: Failed to find common Minecraft classes and resources on the classpath. Assuming we're launching production.
+[20:11:52] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[20:11:52] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Farmer's Delight 1.3.3-fix7 (farmersdelight)
+		Mekanism 10.8.0 (mekanism)
+		MekanismDelight 1.1.3-26.1.2-port.1 (mekanismdelight)
+		MekanismDelight QA Probe 1 (md_port_probe)
+		Minecraft 26.1.2 (minecraft)
+		NeoForge 26.1.2.122 (neoforge)
+[20:11:52] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/root/home/forks/MekanismDelight-26.1.2/qa/server-base/libraries/net/fabricmc/sponge-mixin/0.17.4+mixin.0.8.7/sponge-mixin-0.17.4+mixin.0.8.7.jar Service=FML Env=SERVER
+[20:11:52] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Plugins:
+[20:11:52] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - ~libraries/net/neoforged/neoforge/26.1.2.122/neoforge-26.1.2.122-universal.jar > net.neoforged.neoforge-coremods-26.1.2.122.jar
+[20:11:52] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Building game content classloader:
+ - farmersdelight (jar(mods/farmersdelight-1.3.3-fix7-26.1.2.jar))
+ - md_port_probe (jar(mods/md-port-probe.jar))
+ - mekanism (jar(mods/Mekanism-26.1.2-10.8.0.homebaked.jar))
+ - mekanismdelight (jar(mods/mekanismdelight-1.1.3-26.1.2-port.1.jar))
+ - minecraft (jar(~libraries/net/neoforged/minecraft-server-patched/26.1.2.122/minecraft-server-patched-26.1.2.122.jar))
+ - mixinextras.neoforge (jar(~libraries/net/neoforged/neoforge/26.1.2.122/neoforge-26.1.2.122-universal.jar > mixinextras-neoforge-0.5.5.jar))
+ - neoforge (jar(~libraries/net/neoforged/neoforge/26.1.2.122/neoforge-26.1.2.122-universal.jar))
+ - net.neoforged.fml.generated (empty(VirtualJar/net.neoforged.fml.generated))
+[20:11:52] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Built game content classloader in 84ms
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/root/home/forks/MekanismDelight-26.1.2/qa/server-base/libraries/net/java/dev/jna/jna/5.17.0/jna-5.17.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[20:11:54] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.joml.MemUtil$MemUtilUnsafe (file:/root/home/forks/MekanismDelight-26.1.2/qa/server-base/libraries/org/joml/joml/1.10.8/joml-1.10.8.jar)
+WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[20:12:04] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 26.1.2.122, for MC 26.1.2
+[20:12:07] [modloading-worker-0/INFO] [me.co.Mekanism/]: Version 10.8.0 initializing...
+[20:12:07] [modloading-worker-0/INFO] [me.co.Mekanism/]: Initialized HolidayManager.
+[20:12:07] [modloading-worker-0/INFO] [me.co.Mekanism/]: Fake player readout: UUID = 46e82cd0-d480-3d48-800a-77431ede078e, name = [Mekanism]
+[20:12:07] [modloading-worker-0/INFO] [me.co.Mekanism/]: Mod loaded.
+[20:12:07] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[20:12:07] [Yggdrasil Key Fetcher/ERROR] [mojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.MinecraftClientException: Failed to read from https://api.minecraftservices.com/publickeys due to Operation not permitted
+	at com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:111) ~[authlib-7.0.63.jar:?] {}
+	at com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:56) ~[authlib-7.0.63.jar:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:114) [authlib-7.0.63.jar:?] {}
+	at com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo$1.run(YggdrasilServicesKeyInfo.java:89) [authlib-7.0.63.jar:?] {}
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545) [?:?] {}
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328) [?:?] {}
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309) [?:?] {}
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) [?:?] {}
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614) [?:?] {}
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?] {}
+Caused by: java.net.SocketException: Operation not permitted
+	at java.base/sun.nio.ch.Net.socket0(Native Method) ~[?:?] {}
+	at java.base/sun.nio.ch.Net.socket(Net.java:491) ~[?:?] {}
+	at java.base/sun.nio.ch.Net.socket(Net.java:485) ~[?:?] {}
+	at java.base/sun.nio.ch.NioSocketImpl.create(NioSocketImpl.java:473) ~[?:?] {}
+	at java.base/java.net.DelegatingSocketImpl.create(DelegatingSocketImpl.java:74) ~[?:?] {}
+	at java.base/java.net.Socket.getImpl(Socket.java:504) ~[?:?] {}
+	at java.base/java.net.Socket.connect(Socket.java:659) ~[?:?] {}
+	at java.base/sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?] {}
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:161) ~[?:?] {}
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:524) ~[?:?] {}
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:612) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:207) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:289) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1011) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:902) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:875) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1379) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1305) ~[?:?] {}
+	at java.base/java.net.HttpURLConnection.getResponseCode(HttpURLConnection.java:493) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getResponseCode(HttpsURLConnectionImpl.java:307) ~[?:?] {}
+	at com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:82) ~[authlib-7.0.63.jar:?] {}
+	... 9 more
+[20:12:13] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'mekanism:compat/farmersdelight/sawing/raw_cod_slice': DataResult.Error['No key ingredient in MapLike[{"count":1,"item":"minecraft:cod"}]']
+[20:12:13] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'mekanism:compat/farmersdelight/sawing/smoked_ham_processing': DataResult.Error['No key ingredient in MapLike[{"count":1,"item":"farmersdelight:smoked_ham"}]']
+[20:12:13] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'mekanism:compat/farmersdelight/sawing/raw_mutton_chops': DataResult.Error['No key ingredient in MapLike[{"count":1,"item":"minecraft:mutton"}]']
+[20:12:13] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'mekanism:compat/farmersdelight/sawing/cod_slice': DataResult.Error['No key ingredient in MapLike[{"count":1,"item":"minecraft:cooked_cod"}]']
+[20:12:13] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'mekanism:compat/farmersdelight/sawing/salmon_slice': DataResult.Error['No key ingredient in MapLike[{"count":1,"item":"minecraft:cooked_salmon"}]']
+[20:12:13] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'mekanism:compat/farmersdelight/sawing/minced_beef': DataResult.Error['No key ingredient in MapLike[{"count":1,"item":"minecraft:beef"}]']
+[20:12:13] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'mekanism:compat/farmersdelight/sawing/chicken_cuts': DataResult.Error['No key ingredient in MapLike[{"count":1,"item":"minecraft:cooked_chicken"}]']
+[20:12:13] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'mekanism:compat/farmersdelight/sawing/ham_processing': DataResult.Error['No key ingredient in MapLike[{"count":1,"item":"farmersdelight:ham"}]']
+[20:12:13] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'mekanism:compat/farmersdelight/sawing/raw_bacon': DataResult.Error['No key ingredient in MapLike[{"count":1,"item":"minecraft:porkchop"}]']
+[20:12:13] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'mekanism:compat/farmersdelight/sawing/mutton_chops': DataResult.Error['No key ingredient in MapLike[{"count":1,"item":"minecraft:cooked_mutton"}]']
+[20:12:13] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'mekanism:compat/farmersdelight/sawing/raw_chicken_cuts': DataResult.Error['No key ingredient in MapLike[{"count":1,"item":"minecraft:chicken"}]']
+[20:12:13] [Worker-Main-1/ERROR] [minecraft/SimpleJsonResourceReloadListener]: Couldn't parse data file 'mekanism:compat/farmersdelight/sawing/raw_salmon_slice': DataResult.Error['No key ingredient in MapLike[{"count":1,"item":"minecraft:salmon"}]']
+[20:12:15] [main/INFO] [minecraft/RecipeManager]: Loaded 3500 recipes
+[20:12:15] [main/INFO] [minecraft/AdvancementTree]: Loaded 1933 advancements
+[20:12:15] [main/INFO] [ne.ne.ne.co.cr.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_ITEM mekanismdelight:alloy_jelly_medley food=null consumable=null durability=0
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_ITEM mekanismdelight:formerly_robit food=null consumable=null durability=0
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_ITEM mekanismdelight:robit_stew food=FoodProperties[nutrition=16, saturation=24.0, canAlwaysEat=false] consumable=Consumable[consumeSeconds=1.6, animation=EAT, sound=Reference{ResourceKey[minecraft:sound_event / minecraft:entity.generic.eat]=SoundEvent[location=minecraft:entity.generic.eat, fixedRange=Optional.empty]}, hasConsumeParticles=true, onConsumeEffects=[]] durability=0
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_ITEM mekanismdelight:infused_shake food=FoodProperties[nutrition=6, saturation=9.0, canAlwaysEat=false] consumable=Consumable[consumeSeconds=1.6, animation=DRINK, sound=Reference{ResourceKey[minecraft:sound_event / minecraft:entity.generic.drink]=SoundEvent[location=minecraft:entity.generic.drink, fixedRange=Optional.empty]}, hasConsumeParticles=false, onConsumeEffects=[]] durability=0
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_ITEM mekanismdelight:reinforced_shake food=FoodProperties[nutrition=6, saturation=9.0, canAlwaysEat=false] consumable=Consumable[consumeSeconds=1.6, animation=DRINK, sound=Reference{ResourceKey[minecraft:sound_event / minecraft:entity.generic.drink]=SoundEvent[location=minecraft:entity.generic.drink, fixedRange=Optional.empty]}, hasConsumeParticles=false, onConsumeEffects=[]] durability=0
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_ITEM mekanismdelight:atomic_shake food=FoodProperties[nutrition=6, saturation=9.0, canAlwaysEat=false] consumable=Consumable[consumeSeconds=1.6, animation=DRINK, sound=Reference{ResourceKey[minecraft:sound_event / minecraft:entity.generic.drink]=SoundEvent[location=minecraft:entity.generic.drink, fixedRange=Optional.empty]}, hasConsumeParticles=false, onConsumeEffects=[]] durability=0
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_ITEM mekanismdelight:infused_jelly food=FoodProperties[nutrition=2, saturation=4.0, canAlwaysEat=false] consumable=Consumable[consumeSeconds=0.8, animation=EAT, sound=Reference{ResourceKey[minecraft:sound_event / minecraft:entity.generic.eat]=SoundEvent[location=minecraft:entity.generic.eat, fixedRange=Optional.empty]}, hasConsumeParticles=true, onConsumeEffects=[]] durability=0
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_ITEM mekanismdelight:reinforced_jelly food=FoodProperties[nutrition=2, saturation=4.0, canAlwaysEat=false] consumable=Consumable[consumeSeconds=0.8, animation=EAT, sound=Reference{ResourceKey[minecraft:sound_event / minecraft:entity.generic.eat]=SoundEvent[location=minecraft:entity.generic.eat, fixedRange=Optional.empty]}, hasConsumeParticles=true, onConsumeEffects=[]] durability=0
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_ITEM mekanismdelight:atomic_jelly food=FoodProperties[nutrition=2, saturation=4.0, canAlwaysEat=false] consumable=Consumable[consumeSeconds=0.8, animation=EAT, sound=Reference{ResourceKey[minecraft:sound_event / minecraft:entity.generic.eat]=SoundEvent[location=minecraft:entity.generic.eat, fixedRange=Optional.empty]}, hasConsumeParticles=true, onConsumeEffects=[]] durability=0
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_ITEM mekanismdelight:polonium_ice_cream food=FoodProperties[nutrition=4, saturation=8.0, canAlwaysEat=false] consumable=Consumable[consumeSeconds=1.6, animation=EAT, sound=Reference{ResourceKey[minecraft:sound_event / minecraft:entity.generic.eat]=SoundEvent[location=minecraft:entity.generic.eat, fixedRange=Optional.empty]}, hasConsumeParticles=true, onConsumeEffects=[]] durability=0
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_ITEM mekanismdelight:plutonium_hamburger food=FoodProperties[nutrition=8, saturation=12.0, canAlwaysEat=true] consumable=Consumable[consumeSeconds=1.6, animation=EAT, sound=Reference{ResourceKey[minecraft:sound_event / minecraft:entity.generic.eat]=SoundEvent[location=minecraft:entity.generic.eat, fixedRange=Optional.empty]}, hasConsumeParticles=true, onConsumeEffects=[]] durability=0
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_ITEM mekanismdelight:polonium_hamburger food=FoodProperties[nutrition=8, saturation=12.0, canAlwaysEat=true] consumable=Consumable[consumeSeconds=1.6, animation=EAT, sound=Reference{ResourceKey[minecraft:sound_event / minecraft:entity.generic.eat]=SoundEvent[location=minecraft:entity.generic.eat, fixedRange=Optional.empty]}, hasConsumeParticles=true, onConsumeEffects=[]] durability=0
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_ITEM mekanismdelight:sawdust_hamburger food=FoodProperties[nutrition=12, saturation=18.0, canAlwaysEat=false] consumable=Consumable[consumeSeconds=1.6, animation=EAT, sound=Reference{ResourceKey[minecraft:sound_event / minecraft:entity.generic.eat]=SoundEvent[location=minecraft:entity.generic.eat, fixedRange=Optional.empty]}, hasConsumeParticles=true, onConsumeEffects=[]] durability=0
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_ITEM mekanismdelight:salted_rice_ball food=FoodProperties[nutrition=4, saturation=4.0, canAlwaysEat=false] consumable=Consumable[consumeSeconds=1.6, animation=EAT, sound=Reference{ResourceKey[minecraft:sound_event / minecraft:entity.generic.eat]=SoundEvent[location=minecraft:entity.generic.eat, fixedRange=Optional.empty]}, hasConsumeParticles=true, onConsumeEffects=[ApplyStatusEffectsConsumeEffect[effects=[effect.farmersdelight.comfort, Duration: 300], probability=1.0]]] durability=0
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_ITEM mekanismdelight:sps_pie food=FoodProperties[nutrition=16, saturation=16.0, canAlwaysEat=false] consumable=Consumable[consumeSeconds=1.6, animation=EAT, sound=Reference{ResourceKey[minecraft:sound_event / minecraft:entity.generic.eat]=SoundEvent[location=minecraft:entity.generic.eat, fixedRange=Optional.empty]}, hasConsumeParticles=true, onConsumeEffects=[]] durability=0
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_ITEM mekanismdelight:antimatter_stew food=FoodProperties[nutrition=19999998, saturation=1.9999998E7, canAlwaysEat=true] consumable=Consumable[consumeSeconds=1.6, animation=EAT, sound=Reference{ResourceKey[minecraft:sound_event / minecraft:entity.generic.eat]=SoundEvent[location=minecraft:entity.generic.eat, fixedRange=Optional.empty]}, hasConsumeParticles=true, onConsumeEffects=[]] durability=0
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_REGISTRY_PASS items=16
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_RECIPE_PASS antimatter_stew.json mekanism.api.recipes.basic.BasicNucleosynthesizingRecipe
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_RECIPE_PASS polonium_ice_cream.json mekanism.api.recipes.basic.BasicPressurizedReactionRecipe
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_RECIPE_PASS alloy_jelly_medley.json net.minecraft.world.item.crafting.ShapelessRecipe
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_RECIPE_PASS atomic_shake.json net.minecraft.world.item.crafting.ShapelessRecipe
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_RECIPE_PASS robit_stew.json vectorwing.farmersdelight.common.crafting.CookingPotRecipe
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_RECIPE_PASS robit.json vectorwing.farmersdelight.common.crafting.CuttingBoardRecipe
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_RECIPE_PASS infused_shake.json net.minecraft.world.item.crafting.ShapelessRecipe
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_RECIPE_PASS plutonium_hamburger.json net.minecraft.world.item.crafting.ShapelessRecipe
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_RECIPE_PASS polonium_hamburger.json net.minecraft.world.item.crafting.ShapelessRecipe
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_RECIPE_PASS reinforced_shake.json net.minecraft.world.item.crafting.ShapelessRecipe
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_RECIPE_PASS salted_rice_ball.json net.minecraft.world.item.crafting.ShapelessRecipe
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_RECIPE_PASS sawdust_hamburger.json net.minecraft.world.item.crafting.ShapelessRecipe
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_RECIPE_PASS sps_pie.json net.minecraft.world.item.crafting.ShapedRecipe
+[20:12:15] [main/INFO] [qa.md.PortProbe/]: MD_PROBE_RECIPES_PASS loaded=13 skipped=29
+[20:12:15] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 26.1.2
+[20:12:15] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[20:12:15] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[20:12:15] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[20:12:15] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:26941
+2026-11-05T17:12:15.907574527Z Server thread ERROR An exception occurred processing Appender DebugFile
+org.apache.logging.log4j.core.appender.AppenderLoggingException: java.lang.NoClassDefFoundError: Could not initialize class io.netty.channel.kqueue.Native
+	at org.apache.logging.log4j.core.config.AppenderControl.tryCallAppender(AppenderControl.java:164)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppender0(AppenderControl.java:133)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppenderPreventRecursion(AppenderControl.java:124)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppender(AppenderControl.java:88)
+	at org.apache.logging.log4j.core.config.LoggerConfig.callAppenders(LoggerConfig.java:711)
+	at org.apache.logging.log4j.core.config.LoggerConfig.processLogEvent(LoggerConfig.java:669)
+	at org.apache.logging.log4j.core.config.LoggerConfig.log(LoggerConfig.java:645)
+	at org.apache.logging.log4j.core.config.LoggerConfig.log(LoggerConfig.java:554)
+	at org.apache.logging.log4j.core.config.AwaitCompletionReliabilityStrategy.log(AwaitCompletionReliabilityStrategy.java:67)
+	at org.apache.logging.log4j.core.Logger.logMessage(Logger.java:173)
+	at org.apache.logging.slf4j.Log4jLogger.log(Log4jLogger.java:374)
+	at io.netty.util.internal.logging.LocationAwareSlf4JLogger.log(LocationAwareSlf4JLogger.java:46)
+	at io.netty.util.internal.logging.LocationAwareSlf4JLogger.debug(LocationAwareSlf4JLogger.java:129)
+	at io.netty.channel.kqueue.KQueue.<clinit>(KQueue.java:54)
+	at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.network.EventLoopGroupHolder.remote(EventLoopGroupHolder.java:59)
+	at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.network.ServerConnectionListener.startTcpServerListener(ServerConnectionListener.java:57)
+	at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:261)
+	at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:735)
+	at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: java.lang.NoClassDefFoundError: Could not initialize class io.netty.channel.kqueue.Native
+	at java.base/java.lang.Class.forName0(Native Method)
+	at java.base/java.lang.Class.forName(Class.java:547)
+	at org.apache.logging.log4j.util.LoaderUtil.loadClass(LoaderUtil.java:212)
+	at org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer.lambda$static$1(ThrowableExtendedStackTraceRenderer.java:196)
+	at org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer$ExtendedContext.loadClass(ThrowableExtendedStackTraceRenderer.java:180)
+	at org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer$ExtendedContext.createClassResourceInfoByName(ThrowableExtendedStackTraceRenderer.java:166)
+	at org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer$ExtendedContext.ofThrowable(ThrowableExtendedStackTraceRenderer.java:96)
+	at org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer$ExtendedContext.access$000(ThrowableExtendedStackTraceRenderer.java:81)
+	at org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer.createContext(ThrowableExtendedStackTraceRenderer.java:43)
+	at org.apache.logging.log4j.core.pattern.ThrowableExtendedStackTraceRenderer.createContext(ThrowableExtendedStackTraceRenderer.java:34)
+	at org.apache.logging.log4j.core.pattern.ThrowableStackTraceRenderer.renderThrowable(ThrowableStackTraceRenderer.java:55)
+	at org.apache.logging.log4j.core.pattern.ThrowablePatternConverter.format(ThrowablePatternConverter.java:130)
+	at org.apache.logging.log4j.core.layout.PatternLayout$NoFormatPatternSerializer.toSerializable(PatternLayout.java:354)
+	at org.apache.logging.log4j.core.layout.PatternLayout.toText(PatternLayout.java:251)
+	at org.apache.logging.log4j.core.layout.PatternLayout.encode(PatternLayout.java:237)
+	at org.apache.logging.log4j.core.layout.PatternLayout.encode(PatternLayout.java:57)
+	at org.apache.logging.log4j.core.appender.AbstractOutputStreamAppender.directEncodeEvent(AbstractOutputStreamAppender.java:227)
+	at org.apache.logging.log4j.core.appender.AbstractOutputStreamAppender.tryAppend(AbstractOutputStreamAppender.java:220)
+	at org.apache.logging.log4j.core.appender.AbstractOutputStreamAppender.append(AbstractOutputStreamAppender.java:211)
+	at org.apache.logging.log4j.core.appender.RollingRandomAccessFileAppender.append(RollingRandomAccessFileAppender.java:275)
+	at org.apache.logging.log4j.core.config.AppenderControl.tryCallAppender(AppenderControl.java:160)
+	... 19 more
+Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.IllegalStateException: Only supported on OSX/BSD [in thread "Server thread"]
+	at io.netty.channel.kqueue.Native.loadNativeLibrary(Native.java:159)
+	at io.netty.channel.kqueue.Native.<clinit>(Native.java:76)
+	at io.netty.channel.kqueue.KQueue.<clinit>(KQueue.java:38)
+	... 6 more
+
+[20:12:15] [Server thread/WARN] [io.ne.ut.NetUtilInitializations/]: Failed to retrieve the list of available network interfaces
+java.net.SocketException: Operation not permitted (Socket creation failed)
+	at java.base/java.net.NetworkInterface.getAll(Native Method) ~[?:?] {}
+	at java.base/java.net.NetworkInterface.getNetworkInterfaces(NetworkInterface.java:358) ~[?:?] {}
+	at io.netty.util.NetUtilInitializations.networkInterfaces(NetUtilInitializations.java:74) [netty-common-4.2.7.Final.jar:4.2.7.Final] {}
+	at io.netty.util.NetUtil.<clinit>(NetUtil.java:152) [netty-common-4.2.7.Final.jar:4.2.7.Final] {}
+	at io.netty.channel.unix.Socket.initialize(Socket.java:595) [netty-transport-native-unix-common-4.2.7.Final.jar:4.2.7.Final] {}
+	at io.netty.channel.unix.Unix.registerInternal(Unix.java:58) [netty-transport-native-unix-common-4.2.7.Final.jar:4.2.7.Final] {}
+	at io.netty.channel.epoll.Native.<clinit>(Native.java:106) [netty-transport-classes-epoll-4.2.7.Final.jar:4.2.7.Final] {}
+	at io.netty.channel.epoll.Epoll.<clinit>(Epoll.java:42) [netty-transport-classes-epoll-4.2.7.Final.jar:4.2.7.Final] {}
+	at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.network.EventLoopGroupHolder.remote(EventLoopGroupHolder.java:63) [minecraft-server-patched-26.1.2.122.jar:?] {}
+	at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.network.ServerConnectionListener.startTcpServerListener(ServerConnectionListener.java:57) [minecraft-server-patched-26.1.2.122.jar:?] {}
+	at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:261) [minecraft-server-patched-26.1.2.122.jar:?] {}
+	at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:735) [minecraft-server-patched-26.1.2.122.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300) [minecraft-server-patched-26.1.2.122.jar:?] {neoforge:access_transformer}
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?] {}
+[20:12:15] [Server thread/WARN] [io.ne.ut.NetUtilInitializations/]: Failed to find the loopback interface
+[20:12:15] [Server thread/WARN] [io.ne.ut.in.MacAddressUtil/]: Failed to find a usable hardware address from the network interfaces; using random bytes: cf:d8:d8:7b:d6:29:c6:bc
+[20:12:16] [Server thread/ERROR] [minecraft/MinecraftServer]: Encountered an unexpected exception
+io.netty.channel.ChannelException: Unable to create Channel from class class io.netty.channel.epoll.EpollServerSocketChannel
+	at io.netty.channel.ReflectiveChannelFactory.newChannel(ReflectiveChannelFactory.java:46) ~[netty-transport-4.2.7.Final.jar:4.2.7.Final] {}
+	at io.netty.bootstrap.AbstractBootstrap.initAndRegister(AbstractBootstrap.java:326) ~[netty-transport-4.2.7.Final.jar:4.2.7.Final] {}
+	at io.netty.bootstrap.AbstractBootstrap.doBind(AbstractBootstrap.java:288) ~[netty-transport-4.2.7.Final.jar:4.2.7.Final] {}
+	at io.netty.bootstrap.AbstractBootstrap.bind(AbstractBootstrap.java:255) ~[netty-transport-4.2.7.Final.jar:4.2.7.Final] {}
+	at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.network.ServerConnectionListener.startTcpServerListener(ServerConnectionListener.java:95) ~[minecraft-server-patched-26.1.2.122.jar:?] {}
+	at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:261) ~[minecraft-server-patched-26.1.2.122.jar:?] {}
+	at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:735) [minecraft-server-patched-26.1.2.122.jar:?] {neoforge:access_transformer}
+	at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300) [minecraft-server-patched-26.1.2.122.jar:?] {neoforge:access_transformer}
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?] {}
+	Suppressed: java.util.concurrent.CompletionException: Rethrowing promise failure cause
+		at io.netty.util.concurrent.DefaultPromise.rethrowIfFailed(DefaultPromise.java:686) ~[netty-common-4.2.7.Final.jar:4.2.7.Final] {}
+		at io.netty.util.concurrent.DefaultPromise.syncUninterruptibly(DefaultPromise.java:427) ~[netty-common-4.2.7.Final.jar:4.2.7.Final] {}
+		at io.netty.channel.DefaultChannelPromise.syncUninterruptibly(DefaultChannelPromise.java:125) ~[netty-transport-4.2.7.Final.jar:4.2.7.Final] {}
+		at io.netty.channel.DefaultChannelPromise.syncUninterruptibly(DefaultChannelPromise.java:30) ~[netty-transport-4.2.7.Final.jar:4.2.7.Final] {}
+		at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.network.ServerConnectionListener.startTcpServerListener(ServerConnectionListener.java:96) ~[minecraft-server-patched-26.1.2.122.jar:?] {}
+		at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:261) ~[minecraft-server-patched-26.1.2.122.jar:?] {}
+		at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:735) [minecraft-server-patched-26.1.2.122.jar:?] {neoforge:access_transformer}
+		at TRANSFORMER/minecraft@26.1.2/net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300) [minecraft-server-patched-26.1.2.122.jar:?] {neoforge:access_transformer}
+		at java.base/java.lang.Thread.run(Thread.java:1474) [?:?] {}
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) ~[?:?] {}
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499) ~[?:?] {}
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483) ~[?:?] {}
+	at io.netty.channel.ReflectiveChannelFactory.newChannel(ReflectiveChannelFactory.java:44) ~[netty-transport-4.2.7.Final.jar:4.2.7.Final] {}
+	... 8 more
+Caused by: io.netty.channel.ChannelException: io.netty.channel.unix.Errors$NativeIoException: newSocketStream(..) failed with error(-1): Operation not permitted
+	at io.netty.channel.unix.Socket.newSocketStream0(Socket.java:619) ~[netty-transport-native-unix-common-4.2.7.Final.jar:4.2.7.Final] {}
+	at io.netty.channel.unix.Socket.newSocketStream0(Socket.java:613) ~[netty-transport-native-unix-common-4.2.7.Final.jar:4.2.7.Final] {}
+	at io.netty.channel.epoll.LinuxSocket.newSocketStream(LinuxSocket.java:405) ~[netty-transport-classes-epoll-4.2.7.Final.jar:4.2.7.Final] {}
+	at io.netty.channel.epoll.EpollServerSocketChannel.<init>(EpollServerSocketChannel.java:58) ~[netty-transport-classes-epoll-4.2.7.Final.jar:4.2.7.Final] {}
+	at io.netty.channel.epoll.EpollServerSocketChannel.<init>(EpollServerSocketChannel.java:45) ~[netty-transport-classes-epoll-4.2.7.Final.jar:4.2.7.Final] {}
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) ~[?:?] {}
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499) ~[?:?] {}
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483) ~[?:?] {}
+	at io.netty.channel.ReflectiveChannelFactory.newChannel(ReflectiveChannelFactory.java:44) ~[netty-transport-4.2.7.Final.jar:4.2.7.Final] {}
+	... 8 more
+Caused by: io.netty.channel.unix.Errors$NativeIoException: newSocketStream(..) failed with error(-1): Operation not permitted
+[20:12:16] [Server thread/FATAL] [ne.ne.ne.co.NeoForgeMod/]: Preparing crash report with UUID 6a872790-9408-449c-839f-18925bd9f2c5
+[20:12:16] [Server thread/ERROR] [minecraft/MinecraftServer]: This crash report has been saved to: /root/home/forks/MekanismDelight-26.1.2/qa/server-base/crash-reports/crash-2026-11-05_20.12.16-server.txt
+[20:12:16] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[20:12:16] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[20:12:16] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[20:12:16] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Closing FML Loader 70113bbf
+[20:12:16] [main/INFO] [ne.ne.fm.ModLoader/]: Clearing ModLoader

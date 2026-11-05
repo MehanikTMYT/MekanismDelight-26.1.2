@@ -12,3 +12,7 @@ runs
 run-client
 run-server
 run-data
+port-libs/
+.gradle-home/
+qa/server*/
+qa/client/

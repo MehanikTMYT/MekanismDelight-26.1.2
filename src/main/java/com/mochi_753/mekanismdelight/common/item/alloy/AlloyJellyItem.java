@@ -21,7 +21,7 @@ public class AlloyJellyItem extends ConsumableItem {
     @SuppressWarnings("DuplicateBranchesInSwitch")
     @Override
     public @NotNull Component getName(ItemStack pStack) {
-        MutableComponent component = (MutableComponent) super.getName(pStack);
+        MutableComponent component = super.getName(pStack).copy();
         return component.withStyle(style -> switch (this.tier) {
             // Mekanism
             case INFUSED -> style.withColor(ChatFormatting.YELLOW);

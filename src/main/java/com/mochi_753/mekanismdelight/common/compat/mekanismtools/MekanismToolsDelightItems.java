@@ -6,33 +6,37 @@ import mekanism.tools.common.config.MekanismToolsConfig;
 import mekanism.tools.common.material.MaterialCreator;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.Tiers;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
+import net.minecraft.world.item.ToolMaterial;
+
+
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredItem;
 import vectorwing.farmersdelight.common.item.KnifeItem;
 
 @SuppressWarnings("unused")
 public class MekanismToolsDelightItems {
-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, MekanismDelight.MOD_ID);
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MekanismDelight.MOD_ID);
 
-    public static final RegistryObject<Item> BRONZE_KNIFE = ITEMS.register("bronze_knife",
-            () -> mekanismKnifeItem(Tiers.IRON, MekanismToolsConfig.tools.bronze));
-    public static final RegistryObject<Item> LAPIS_LAZULI_KNIFE = ITEMS.register("lapis_lazuli_knife",
-            () -> mekanismKnifeItem(Tiers.STONE, MekanismToolsConfig.tools.lapisLazuli));
-    public static final RegistryObject<Item> OSMIUM_KNIFE = ITEMS.register("osmium_knife",
-            () -> mekanismKnifeItem(Tiers.IRON, MekanismToolsConfig.tools.osmium));
-    public static final RegistryObject<Item> REFINED_GLOWSTONE_KNIFE = ITEMS.register("refined_glowstone_knife",
-            () -> mekanismKnifeItem(Tiers.DIAMOND, MekanismToolsConfig.tools.refinedGlowstone));
-    public static final RegistryObject<Item> REFINED_OBSIDIAN_KNIFE = ITEMS.register("refined_obsidian_knife",
-            () -> mekanismKnifeItem(Tiers.NETHERITE, MekanismToolsConfig.tools.refinedObsidian));
-    public static final RegistryObject<Item> STEEL_KNIFE = ITEMS.register("steel_knife",
-            () -> mekanismKnifeItem(Tiers.DIAMOND, MekanismToolsConfig.tools.steel));
+    public static final DeferredItem<Item> BRONZE_KNIFE = ITEMS.registerItem("bronze_knife",
+            properties -> mekanismKnifeItem(properties, ToolMaterial.IRON, MekanismToolsConfig.materials.bronze));
+    public static final DeferredItem<Item> LAPIS_LAZULI_KNIFE = ITEMS.registerItem("lapis_lazuli_knife",
+            properties -> mekanismKnifeItem(properties, ToolMaterial.STONE, MekanismToolsConfig.materials.lapisLazuli));
+    public static final DeferredItem<Item> OSMIUM_KNIFE = ITEMS.registerItem("osmium_knife",
+            properties -> mekanismKnifeItem(properties, ToolMaterial.IRON, MekanismToolsConfig.materials.osmium));
+    public static final DeferredItem<Item> REFINED_GLOWSTONE_KNIFE = ITEMS.registerItem("refined_glowstone_knife",
+            properties -> mekanismKnifeItem(properties, ToolMaterial.DIAMOND, MekanismToolsConfig.materials.refinedGlowstone));
+    public static final DeferredItem<Item> REFINED_OBSIDIAN_KNIFE = ITEMS.registerItem("refined_obsidian_knife",
+            properties -> mekanismKnifeItem(properties, ToolMaterial.NETHERITE, MekanismToolsConfig.materials.refinedObsidian));
+    public static final DeferredItem<Item> STEEL_KNIFE = ITEMS.registerItem("steel_knife",
+            properties -> mekanismKnifeItem(properties, ToolMaterial.DIAMOND, MekanismToolsConfig.materials.steel));
 
-    private static KnifeItem mekanismKnifeItem(Tier tier, MaterialCreator material) {
-        return new KnifeItem(tier, material.getAttackDamageBonus() - 1.0F, -2.0F, new Item.Properties().durability(material.getUses()));
+    private static KnifeItem mekanismKnifeItem(Item.Properties properties, ToolMaterial tier, MaterialCreator material) {
+        ToolMaterial actual = new ToolMaterial(tier.incorrectBlocksForDrops(), material.getDurability(), material.getSpeed(),
+                material.getAttackDamageBonus(), material.getEnchantmentValue(), material.getRepairItems());
+        return new KnifeItem(actual, actual.applyToolProperties(properties, vectorwing.farmersdelight.common.tag.ModTags.Blocks.MINEABLE_WITH_KNIFE, tier.attackDamageBonus() - 1.0F, -2.0F, 0.0F)
+                .component(net.minecraft.core.component.DataComponents.WEAPON, new net.minecraft.world.item.component.Weapon(0)));
     }
 
     public static void register(IEventBus eventBus) {

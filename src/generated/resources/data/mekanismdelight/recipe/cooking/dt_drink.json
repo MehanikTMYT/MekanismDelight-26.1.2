@@ -1,0 +1,19 @@
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 100,
+  "experience": 2.0,
+  "ingredients": [
+    "mekanismgenerators:fusion_fuel_bucket"
+  ],
+  "recipe_book_tab": "drinks",
+  "result": {
+    "id": "mekanismdelight:dt_drink"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "registry": "minecraft:item",
+      "value": "mekanismdelight:dt_drink"
+    }
+  ]
+}

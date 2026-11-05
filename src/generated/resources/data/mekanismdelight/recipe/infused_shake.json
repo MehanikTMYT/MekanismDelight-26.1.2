@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:sugar",
+    "#c:alloys/advanced"
+  ],
+  "result": {
+    "id": "mekanismdelight:infused_shake"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "registry": "minecraft:item",
+      "value": "mekanismdelight:infused_shake"
+    }
+  ]
+}

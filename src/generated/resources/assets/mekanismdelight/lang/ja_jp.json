@@ -51,5 +51,6 @@
   "tooltip.mekanismdelight.alloy_shake.6": "6種類の負の効果を除去",
   "tooltip.mekanismdelight.alloy_shake.8": "8種類の負の効果を除去",
   "tooltip.mekanismdelight.alloy_shake.all": "全種類の負の効果を除去",
-  "tooltip.mekanismdelight.radioactive_food": "警告：高レベルの放射線を持つ"
+  "tooltip.mekanismdelight.radioactive_food": "警告：高レベルの放射線を持つ",
+  "item.mekanismdelight.sps_pie": "SPSパイ"
 }

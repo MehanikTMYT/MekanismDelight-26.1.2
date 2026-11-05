@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "farmersdelight:cooked_rice",
+    "#c:dusts/salt"
+  ],
+  "result": {
+    "count": 2,
+    "id": "mekanismdelight:salted_rice_ball"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "registry": "minecraft:item",
+      "value": "mekanismdelight:salted_rice_ball"
+    }
+  ]
+}

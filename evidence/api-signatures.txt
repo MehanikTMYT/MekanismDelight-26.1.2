@@ -1,0 +1,182 @@
+Compiled from "ConsumableItem.java"
+public class vectorwing.farmersdelight.common.item.ConsumableItem extends net.minecraft.world.item.Item {
+  public vectorwing.farmersdelight.common.item.ConsumableItem(net.minecraft.world.item.Item$Properties);
+  public vectorwing.farmersdelight.common.item.ConsumableItem(net.minecraft.world.item.Item$Properties, boolean);
+  public vectorwing.farmersdelight.common.item.ConsumableItem(net.minecraft.world.item.Item$Properties, boolean, boolean);
+  public net.minecraft.world.item.ItemStack finishUsingItem(net.minecraft.world.item.ItemStack, net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity);
+  public void affectConsumer(net.minecraft.world.item.ItemStack, net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity);
+  public void appendHoverText(net.minecraft.world.item.ItemStack, net.minecraft.world.item.Item$TooltipContext, net.minecraft.world.item.component.TooltipDisplay, java.util.function.Consumer<net.minecraft.network.chat.Component>, net.minecraft.world.item.TooltipFlag);
+}
+Compiled from "DrinkableItem.java"
+public class vectorwing.farmersdelight.common.item.DrinkableItem extends vectorwing.farmersdelight.common.item.ConsumableItem {
+  public vectorwing.farmersdelight.common.item.DrinkableItem(net.minecraft.world.item.Item$Properties);
+  public vectorwing.farmersdelight.common.item.DrinkableItem(net.minecraft.world.item.Item$Properties, boolean);
+  public vectorwing.farmersdelight.common.item.DrinkableItem(net.minecraft.world.item.Item$Properties, boolean, boolean);
+}
+Compiled from "KnifeItem.java"
+public class vectorwing.farmersdelight.common.item.KnifeItem extends net.minecraft.world.item.Item {
+  public static final net.neoforged.neoforge.common.ItemAbility KNIFE_DIG;
+  public static final net.neoforged.neoforge.common.ItemAbility KNIFE_HARVEST;
+  public static final java.util.Set<net.neoforged.neoforge.common.ItemAbility> KNIFE_ACTIONS;
+  public vectorwing.farmersdelight.common.item.KnifeItem(net.minecraft.world.item.ToolMaterial, net.minecraft.world.item.Item$Properties);
+  public boolean canDestroyBlock(net.minecraft.world.item.ItemStack, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.entity.LivingEntity);
+  public void hurtEnemy(net.minecraft.world.item.ItemStack, net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.LivingEntity);
+  public void postHurtEnemy(net.minecraft.world.item.ItemStack, net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.LivingEntity);
+  public boolean isPrimaryItemFor(net.minecraft.world.item.ItemStack, net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment>);
+  public boolean supportsEnchantment(net.minecraft.world.item.ItemStack, net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment>);
+  public boolean canPerformAction(net.minecraft.world.item.ItemInstance, net.neoforged.neoforge.common.ItemAbility);
+  public net.minecraft.world.InteractionResult useOn(net.minecraft.world.item.context.UseOnContext);
+  static {};
+}
+Compiled from "MekanismToolsConfig.java"
+public class mekanism.tools.common.config.MekanismToolsConfig {
+  public static final mekanism.tools.common.config.ToolsMaterialConfig materials;
+  public static final mekanism.tools.common.config.ToolsConfig tools;
+  public static final mekanism.tools.common.config.ToolsClientConfig toolsClient;
+  public static void registerConfigs(net.neoforged.fml.ModContainer);
+  public static void onConfigLoad(net.neoforged.fml.event.config.ModConfigEvent);
+  public static java.util.Collection<mekanism.common.config.IMekanismConfig> getConfigs();
+  static {};
+}
+Compiled from "ToolsMaterialConfig.java"
+public class mekanism.tools.common.config.ToolsMaterialConfig extends mekanism.common.config.BaseMekanismConfig {
+  public final mekanism.tools.common.material.VanillaPaxelMaterialCreator wood;
+  public final mekanism.tools.common.material.VanillaPaxelMaterialCreator stone;
+  public final mekanism.tools.common.material.VanillaPaxelMaterialCreator iron;
+  public final mekanism.tools.common.material.VanillaPaxelMaterialCreator diamond;
+  public final mekanism.tools.common.material.VanillaPaxelMaterialCreator gold;
+  public final mekanism.tools.common.material.VanillaPaxelMaterialCreator netherite;
+  public final mekanism.tools.common.material.MaterialCreator bronze;
+  public final mekanism.tools.common.material.MaterialCreator lapisLazuli;
+  public final mekanism.tools.common.material.MaterialCreator osmium;
+  public final mekanism.tools.common.material.MaterialCreator refinedGlowstone;
+  public final mekanism.tools.common.material.MaterialCreator refinedObsidian;
+  public final mekanism.tools.common.material.MaterialCreator steel;
+  mekanism.tools.common.config.ToolsMaterialConfig();
+  public java.lang.String getFileName();
+  public java.lang.String getTranslation();
+  public net.neoforged.neoforge.common.ModConfigSpec getConfigSpec();
+  public net.neoforged.fml.config.ModConfig$Type getConfigType();
+}
+Compiled from "MaterialCreator.java"
+public class mekanism.tools.common.material.MaterialCreator implements mekanism.tools.common.material.BaseMekanismMaterial {
+  public mekanism.tools.common.material.MaterialCreator(mekanism.common.config.IMekanismConfig, net.neoforged.neoforge.common.ModConfigSpec$Builder, mekanism.tools.common.material.BaseMekanismMaterial);
+  public int getShieldDurability();
+  public float getSwordDamage();
+  public float getSwordAtkSpeed();
+  public float getShovelDamage();
+  public float getShovelAtkSpeed();
+  public float getAxeDamage();
+  public float getAxeAtkSpeed();
+  public float getPickaxeDamage();
+  public float getPickaxeAtkSpeed();
+  public float getHoeDamage();
+  public float getHoeAtkSpeed();
+  public int getPaxelDurability();
+  public float getPaxelEfficiency();
+  public float getPaxelDamage();
+  public float getPaxelAtkSpeed();
+  public int getDurability();
+  public float getSpeed();
+  public float getAttackDamageBonus();
+  public net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> incorrectBlocksForDrops();
+  public int getDurabilityForType(net.minecraft.world.item.equipment.ArmorType);
+  public int getDefense(net.minecraft.world.item.equipment.ArmorType);
+  public int getEnchantmentValue();
+  public boolean burnsInFire();
+  public float toughness();
+  public net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent> equipSound();
+  public net.minecraft.tags.TagKey<net.minecraft.world.item.Item> getRepairItems();
+  public java.lang.String getRegistryPrefix();
+  public int getPaxelEnchantability();
+  public float knockbackResistance();
+  public net.minecraft.resources.ResourceKey<net.minecraft.world.item.equipment.EquipmentAsset> equipmentAsset();
+  public net.minecraft.world.item.component.ItemAttributeModifiers createAttributes(net.minecraft.world.item.equipment.ArmorType);
+}
+Compiled from "FoodProperties.java"
+public class net.minecraft.world.food.FoodProperties$Builder {
+  public net.minecraft.world.food.FoodProperties$Builder();
+  public net.minecraft.world.food.FoodProperties$Builder nutrition(int);
+  public net.minecraft.world.food.FoodProperties$Builder saturationModifier(float);
+  public net.minecraft.world.food.FoodProperties$Builder alwaysEdible();
+  public net.minecraft.world.food.FoodProperties build();
+}
+Compiled from "Consumable.java"
+public class net.minecraft.world.item.component.Consumable$Builder {
+  public net.minecraft.world.item.component.Consumable$Builder consumeSeconds(float);
+  public net.minecraft.world.item.component.Consumable$Builder animation(net.minecraft.world.item.ItemUseAnimation);
+  public net.minecraft.world.item.component.Consumable$Builder sound(net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent>);
+  public net.minecraft.world.item.component.Consumable$Builder soundAfterConsume(net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent>);
+  public net.minecraft.world.item.component.Consumable$Builder hasConsumeParticles(boolean);
+  public net.minecraft.world.item.component.Consumable$Builder onConsume(net.minecraft.world.item.consume_effects.ConsumeEffect);
+  public net.minecraft.world.item.component.Consumable build();
+}
+Compiled from "Item.java"
+public class net.minecraft.world.item.Item$Properties implements net.neoforged.neoforge.common.extensions.IItemPropertiesExtensions {
+  public net.minecraft.world.item.Item$Properties();
+  public net.minecraft.world.item.Item$Properties setNoCombineRepair();
+  public net.minecraft.world.item.Item$Properties food(net.minecraft.world.food.FoodProperties);
+  public net.minecraft.world.item.Item$Properties food(net.minecraft.world.food.FoodProperties, net.minecraft.world.item.component.Consumable);
+  public net.minecraft.world.item.Item$Properties usingConvertsTo(net.minecraft.world.item.Item);
+  public net.minecraft.world.item.Item$Properties useCooldown(float);
+  public net.minecraft.world.item.Item$Properties stacksTo(int);
+  public net.minecraft.world.item.Item$Properties durability(int);
+  public net.minecraft.world.item.Item$Properties craftRemainder(net.minecraft.world.item.Item);
+  public net.minecraft.world.item.Item$Properties craftRemainder(net.minecraft.world.item.ItemStackTemplate);
+  public net.minecraft.world.item.Item$Properties rarity(net.minecraft.world.item.Rarity);
+  public net.minecraft.world.item.Item$Properties fireResistant();
+  public net.minecraft.world.item.Item$Properties jukeboxPlayable(net.minecraft.resources.ResourceKey<net.minecraft.world.item.JukeboxSong>);
+  public net.minecraft.world.item.Item$Properties enchantable(int);
+  public net.minecraft.world.item.Item$Properties repairable(net.minecraft.world.item.Item);
+  public net.minecraft.world.item.Item$Properties repairable(net.minecraft.tags.TagKey<net.minecraft.world.item.Item>);
+  public net.minecraft.world.item.Item$Properties equippable(net.minecraft.world.entity.EquipmentSlot);
+  public net.minecraft.world.item.Item$Properties equippableUnswappable(net.minecraft.world.entity.EquipmentSlot);
+  public net.minecraft.world.item.Item$Properties tool(net.minecraft.world.item.ToolMaterial, net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block>, float, float, float);
+  public net.minecraft.world.item.Item$Properties pickaxe(net.minecraft.world.item.ToolMaterial, float, float);
+  public net.minecraft.world.item.Item$Properties axe(net.minecraft.world.item.ToolMaterial, float, float);
+  public net.minecraft.world.item.Item$Properties hoe(net.minecraft.world.item.ToolMaterial, float, float);
+  public net.minecraft.world.item.Item$Properties shovel(net.minecraft.world.item.ToolMaterial, float, float);
+  public net.minecraft.world.item.Item$Properties sword(net.minecraft.world.item.ToolMaterial, float, float);
+  public net.minecraft.world.item.Item$Properties spear(net.minecraft.world.item.ToolMaterial, float, float, float, float, float, float, float, float, float);
+  public net.minecraft.world.item.Item$Properties spawnEgg(net.minecraft.world.entity.EntityType<?>);
+  public net.minecraft.world.item.Item$Properties humanoidArmor(net.minecraft.world.item.equipment.ArmorMaterial, net.minecraft.world.item.equipment.ArmorType);
+  public net.minecraft.world.item.Item$Properties wolfArmor(net.minecraft.world.item.equipment.ArmorMaterial);
+  public net.minecraft.world.item.Item$Properties horseArmor(net.minecraft.world.item.equipment.ArmorMaterial);
+  public net.minecraft.world.item.Item$Properties nautilusArmor(net.minecraft.world.item.equipment.ArmorMaterial);
+  public net.minecraft.world.item.Item$Properties trimMaterial(net.minecraft.resources.ResourceKey<net.minecraft.world.item.equipment.trim.TrimMaterial>);
+  public net.minecraft.world.item.Item$Properties requiredFeatures(net.minecraft.world.flag.FeatureFlag...);
+  public net.minecraft.world.item.Item$Properties requiredFeatures(net.minecraft.world.flag.FeatureFlagSet);
+  public net.minecraft.world.item.Item$Properties setId(net.minecraft.resources.ResourceKey<net.minecraft.world.item.Item>);
+  public net.minecraft.world.item.Item$Properties overrideDescription(java.lang.String);
+  public net.minecraft.world.item.Item$Properties useBlockDescriptionPrefix();
+  public net.minecraft.world.item.Item$Properties useItemDescriptionPrefix();
+  protected java.lang.String effectiveDescriptionId();
+  public net.minecraft.resources.Identifier effectiveModel();
+  public <T> net.minecraft.world.item.Item$Properties component(net.minecraft.core.component.DataComponentType<T>, T);
+  public <T> net.minecraft.world.item.Item$Properties delayedComponent(net.minecraft.core.component.DataComponentType<T>, net.minecraft.core.component.DataComponentInitializers$SingleComponentInitializer<T>);
+  public <T> net.minecraft.world.item.Item$Properties delayedHolderComponent(net.minecraft.core.component.DataComponentType<net.minecraft.core.Holder<T>>, net.minecraft.resources.ResourceKey<T>);
+  public net.minecraft.world.item.Item$Properties attributes(net.minecraft.world.item.component.ItemAttributeModifiers);
+  static {};
+}
+Compiled from "DeferredRegister.java"
+public class net.neoforged.neoforge.registries.DeferredRegister$Items extends net.neoforged.neoforge.registries.DeferredRegister<net.minecraft.world.item.Item> {
+  protected net.neoforged.neoforge.registries.DeferredRegister$Items(java.lang.String);
+  public <I extends net.minecraft.world.item.Item> net.neoforged.neoforge.registries.DeferredItem<I> register(java.lang.String, java.util.function.Function<net.minecraft.resources.Identifier, ? extends I>);
+  public <I extends net.minecraft.world.item.Item> net.neoforged.neoforge.registries.DeferredItem<I> register(java.lang.String, java.util.function.Supplier<? extends I>);
+  public net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.BlockItem> registerSimpleBlockItem(java.lang.String, java.util.function.Supplier<? extends net.minecraft.world.level.block.Block>, java.util.function.Supplier<net.minecraft.world.item.Item$Properties>);
+  public net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.BlockItem> registerSimpleBlockItem(java.lang.String, java.util.function.Supplier<? extends net.minecraft.world.level.block.Block>, java.util.function.UnaryOperator<net.minecraft.world.item.Item$Properties>);
+  public net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.BlockItem> registerSimpleBlockItem(java.lang.String, java.util.function.Supplier<? extends net.minecraft.world.level.block.Block>);
+  public net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.BlockItem> registerSimpleBlockItem(net.minecraft.core.Holder<net.minecraft.world.level.block.Block>, java.util.function.Supplier<net.minecraft.world.item.Item$Properties>);
+  public net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.BlockItem> registerSimpleBlockItem(net.minecraft.core.Holder<net.minecraft.world.level.block.Block>, java.util.function.UnaryOperator<net.minecraft.world.item.Item$Properties>);
+  public net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.BlockItem> registerSimpleBlockItem(net.minecraft.core.Holder<net.minecraft.world.level.block.Block>);
+  public <I extends net.minecraft.world.item.Item> net.neoforged.neoforge.registries.DeferredItem<I> registerItem(java.lang.String, java.util.function.Function<net.minecraft.world.item.Item$Properties, ? extends I>, java.util.function.Supplier<net.minecraft.world.item.Item$Properties>);
+  public <I extends net.minecraft.world.item.Item> net.neoforged.neoforge.registries.DeferredItem<I> registerItem(java.lang.String, java.util.function.Function<net.minecraft.world.item.Item$Properties, ? extends I>, java.util.function.UnaryOperator<net.minecraft.world.item.Item$Properties>);
+  public <I extends net.minecraft.world.item.Item> net.neoforged.neoforge.registries.DeferredItem<I> registerItem(java.lang.String, java.util.function.Function<net.minecraft.world.item.Item$Properties, ? extends I>);
+  public net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.Item> registerSimpleItem(java.lang.String, java.util.function.Supplier<net.minecraft.world.item.Item$Properties>);
+  public net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.Item> registerSimpleItem(java.lang.String, java.util.function.UnaryOperator<net.minecraft.world.item.Item$Properties>);
+  public net.neoforged.neoforge.registries.DeferredItem<net.minecraft.world.item.Item> registerSimpleItem(java.lang.String);
+  protected <I extends net.minecraft.world.item.Item> net.neoforged.neoforge.registries.DeferredItem<I> createHolder(net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<net.minecraft.world.item.Item>>, net.minecraft.resources.Identifier);
+  protected net.neoforged.neoforge.registries.DeferredHolder createHolder(net.minecraft.resources.ResourceKey, net.minecraft.resources.Identifier);
+  public net.neoforged.neoforge.registries.DeferredHolder register(java.lang.String, java.util.function.Function);
+  public net.neoforged.neoforge.registries.DeferredHolder register(java.lang.String, java.util.function.Supplier);
+}

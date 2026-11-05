@@ -1,0 +1,22 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    "mekanism:robit"
+  ],
+  "result": [
+    {
+      "item": {
+        "id": "mekanismdelight:formerly_robit",
+        "count": 2
+      }
+    }
+  ],
+  "tool": "#c:tools/knife",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "registry": "minecraft:item",
+      "value": "mekanismdelight:formerly_robit"
+    }
+  ]
+}

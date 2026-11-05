@@ -51,5 +51,6 @@
   "tooltip.mekanismdelight.alloy_shake.6": "Clears 6 Harmful Effect",
   "tooltip.mekanismdelight.alloy_shake.8": "Clears 8 Harmful Effect",
   "tooltip.mekanismdelight.alloy_shake.all": "Clears ALL Harmful Effect",
-  "tooltip.mekanismdelight.radioactive_food": "Warning: Contains high levels of radiation"
+  "tooltip.mekanismdelight.radioactive_food": "Warning: Contains high levels of radiation",
+  "item.mekanismdelight.sps_pie": "SPS Pie"
 }

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "#c:alloys/supreme"
+  ],
+  "result": {
+    "id": "mekanismdelight:thermonuclear_jelly"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "registry": "minecraft:item",
+      "value": "mekanismdelight:thermonuclear_jelly"
+    }
+  ]
+}

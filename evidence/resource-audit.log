@@ -1,0 +1,40 @@
+MODEL REFERENCES MISSING (optional addons included): [
+  [
+    "assets/mekanismdelight/models/item/thermonuclear_jelly.json",
+    "mekanism_extras:item/alloy_thermonuclear"
+  ],
+  [
+    "assets/mekanismdelight/models/item/radiance_jelly.json",
+    "mekanism_extras:item/alloy_radiance"
+  ],
+  [
+    "assets/mekanismdelight/models/item/spectrum_jelly.json",
+    "mekanism_extras:item/alloy_spectrum"
+  ],
+  [
+    "assets/mekanismdelight/models/item/creative_jelly.json",
+    "evolvedmekanism:item/alloy_creative"
+  ],
+  [
+    "assets/mekanismdelight/models/item/subatomic_jelly.json",
+    "evolvedmekanism:item/alloy_subatomic"
+  ],
+  [
+    "assets/mekanismdelight/models/item/hypercharged_jelly.json",
+    "evolvedmekanism:item/alloy_hypercharged"
+  ],
+  [
+    "assets/mekanismdelight/models/item/shining_jelly.json",
+    "mekanism_extras:item/alloy_shining"
+  ],
+  [
+    "assets/mekanismdelight/models/item/exoversal_jelly.json",
+    "evolvedmekanism:item/alloy_exoversal"
+  ],
+  [
+    "assets/mekanismdelight/models/item/singular_jelly.json",
+    "evolvedmekanism:item/alloy_singular"
+  ]
+]
+ORIGINAL ASSET/LICENSE HASH PASS: 38
+RESOURCE PASS: items= 45 recipes= 42 json= 144

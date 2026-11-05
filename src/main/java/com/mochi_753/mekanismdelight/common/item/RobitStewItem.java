@@ -15,6 +15,6 @@ public class RobitStewItem extends ConsumableItem {
 
     @Override
     public void affectConsumer(ItemStack stack, Level level, LivingEntity consumer) {
-        consumer.hurt(consumer.damageSources().starve(), 2.0F);
+        if (level instanceof net.minecraft.server.level.ServerLevel server) consumer.hurtServer(server, consumer.damageSources().starve(), 2.0F);
     }
 }

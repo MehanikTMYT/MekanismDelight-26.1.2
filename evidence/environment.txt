@@ -1,0 +1,4 @@
+Sandbox permits workspace writes only. /root/.codex/skills is read-only.
+Creating AF_INET sockets returns EPERM. Xvfb UNIX sockets also fail.
+Gradle 9.2.1 --offline fails before project configuration: Could not determine a usable wildcard IP.
+No sandbox escalation available in this session. No production files, upstream dependency source, or Compendium were modified.

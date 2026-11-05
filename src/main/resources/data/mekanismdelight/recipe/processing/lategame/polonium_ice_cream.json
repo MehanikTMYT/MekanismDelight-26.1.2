@@ -1,0 +1,30 @@
+{
+  "type": "mekanism:reaction",
+  "duration": 100,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "registry": "minecraft:item",
+      "value": "mekanismdelight:polonium_ice_cream"
+    }
+  ],
+  "fluid_input": {
+    "amount": 1000,
+    "ingredient": "#minecraft:water"
+  },
+  "chemical_input": {
+    "amount": 1000,
+    "chemical": "mekanism:polonium"
+  },
+  "chemical_output": {
+    "amount": 1000,
+    "id": "mekanism:spent_nuclear_waste"
+  },
+  "item_input": {
+    "ingredient": "minecraft:glass_bottle",
+    "count": 1
+  },
+  "item_output": {
+    "id": "mekanismdelight:polonium_ice_cream"
+  }
+}

@@ -1,7 +1,7 @@
 package com.mochi_753.mekanismdelight.common.block;
 
 import com.mochi_753.mekanismdelight.common.compat.mekanism.MekanismDelightItems;
-import net.minecraft.MethodsReturnNonnullByDefault;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -19,7 +19,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.Supplier;
 
-@MethodsReturnNonnullByDefault
+
 @ParametersAreNonnullByDefault
 public class AlloyJellyMedleyBlock extends FeastBlock {
     public static final IntegerProperty JELLY_SERVINGS = IntegerProperty.create("servings", 0, 3);

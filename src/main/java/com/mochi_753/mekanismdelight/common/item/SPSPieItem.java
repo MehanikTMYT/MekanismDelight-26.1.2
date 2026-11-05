@@ -25,7 +25,7 @@ public class SPSPieItem extends ConsumableItem {
     @Override
     public @NotNull ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity consumer) {
         // 今だけ！1%の確率で反物質ペレットが手に入るおまけ付き！
-        if (consumer instanceof Player player && level.getRandom().nextInt(100) == 0) {
+        if (!level.isClientSide() && consumer instanceof Player player && level.getRandom().nextInt(100) == 0) {
             ItemStack antimatterPelletItem = new ItemStack(MekanismItems.ANTIMATTER_PELLET.get());
             if (!player.getInventory().add(antimatterPelletItem)) {
                 player.drop(antimatterPelletItem, false);

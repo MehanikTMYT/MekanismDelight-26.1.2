@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:foods/bread",
+    "farmersdelight:beef_patty",
+    "#c:foods/leafy_green",
+    "#c:pellets/plutonium"
+  ],
+  "result": {
+    "id": "mekanismdelight:plutonium_hamburger"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "registry": "minecraft:item",
+      "value": "mekanismdelight:plutonium_hamburger"
+    }
+  ]
+}

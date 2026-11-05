@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "#c:alloys/infinite"
+  ],
+  "result": {
+    "id": "mekanismdelight:spectrum_jelly"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "registry": "minecraft:item",
+      "value": "mekanismdelight:spectrum_jelly"
+    }
+  ]
+}

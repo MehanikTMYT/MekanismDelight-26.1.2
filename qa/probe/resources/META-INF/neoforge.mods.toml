@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[11,)"
+license="MIT"
+[[mods]]
+modId="md_port_probe"
+version="1"
+displayName="MekanismDelight QA Probe"

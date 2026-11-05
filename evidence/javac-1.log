@@ -1,0 +1,103 @@
+src/main/java/com/mochi_753/mekanismdelight/common/block/AlloyJellyMedleyBlock.java:4: error: cannot find symbol
+import net.minecraft.MethodsReturnNonnullByDefault;
+                    ^
+  symbol:   class MethodsReturnNonnullByDefault
+  location: package net.minecraft
+src/main/java/com/mochi_753/mekanismdelight/common/block/AlloyJellyMedleyBlock.java:22: error: cannot find symbol
+@MethodsReturnNonnullByDefault
+ ^
+  symbol: class MethodsReturnNonnullByDefault
+src/main/java/com/mochi_753/mekanismdelight/common/FoodValues.java:9: error: cannot find symbol
+            new FoodProperties.Builder().nutrition(6).saturationMod(0.75F).build();
+                                                     ^
+  symbol:   method saturationMod(float)
+  location: class Builder
+src/main/java/com/mochi_753/mekanismdelight/common/FoodValues.java:11: error: cannot find symbol
+            new FoodProperties.Builder().nutrition(9999999 * 2).saturationMod(0.5F).alwaysEat().build();
+                                                               ^
+  symbol:   method saturationMod(float)
+  location: class Builder
+src/main/java/com/mochi_753/mekanismdelight/common/FoodValues.java:13: error: cannot find symbol
+            new FoodProperties.Builder().nutrition(2).saturationMod(1.0F).build();
+                                                     ^
+  symbol:   method saturationMod(float)
+  location: class Builder
+src/main/java/com/mochi_753/mekanismdelight/common/FoodValues.java:15: error: cannot find symbol
+            new FoodProperties.Builder().alwaysEat().build();
+                                        ^
+  symbol:   method alwaysEat()
+  location: class Builder
+src/main/java/com/mochi_753/mekanismdelight/common/FoodValues.java:17: error: cannot find symbol
+            new FoodProperties.Builder().nutrition(4).saturationMod(1.0F).build();
+                                                     ^
+  symbol:   method saturationMod(float)
+  location: class Builder
+src/main/java/com/mochi_753/mekanismdelight/common/FoodValues.java:19: error: cannot find symbol
+            new FoodProperties.Builder().nutrition(8).saturationMod(0.75F).alwaysEat().build();
+                                                     ^
+  symbol:   method saturationMod(float)
+  location: class Builder
+src/main/java/com/mochi_753/mekanismdelight/common/FoodValues.java:21: error: cannot find symbol
+            new FoodProperties.Builder().nutrition(16).saturationMod(0.75F).build();
+                                                      ^
+  symbol:   method saturationMod(float)
+  location: class Builder
+src/main/java/com/mochi_753/mekanismdelight/common/FoodValues.java:23: error: cannot find symbol
+            new FoodProperties.Builder().nutrition(4).saturationMod(0.5F).build();
+                                                     ^
+  symbol:   method saturationMod(float)
+  location: class Builder
+src/main/java/com/mochi_753/mekanismdelight/common/FoodValues.java:25: error: cannot find symbol
+            new FoodProperties.Builder().nutrition(12).saturationMod(0.75F).build();
+                                                      ^
+  symbol:   method saturationMod(float)
+  location: class Builder
+src/main/java/com/mochi_753/mekanismdelight/common/FoodValues.java:27: error: cannot find symbol
+            new FoodProperties.Builder().nutrition(16).saturationMod(0.5F).build();
+                                                      ^
+  symbol:   method saturationMod(float)
+  location: class Builder
+src/main/java/com/mochi_753/mekanismdelight/common/item/alloy/AlloyShakeItem.java:43: error: cannot find symbol
+            if (effect.getEffect().value().getCategory().equals(MobEffectCategory.HARMFUL) && effect.getCures().contains(net.neoforged.neoforge.common.EffectCures.MILK)) {
+                                                                                                                                                      ^
+  symbol:   class EffectCures
+  location: package net.neoforged.neoforge.common
+src/main/java/com/mochi_753/mekanismdelight/common/item/alloy/AlloyShakeItem.java:43: error: cannot find symbol
+            if (effect.getEffect().value().getCategory().equals(MobEffectCategory.HARMFUL) && effect.getCures().contains(net.neoforged.neoforge.common.EffectCures.MILK)) {
+                                                                                                    ^
+  symbol:   method getCures()
+  location: variable effect of type MobEffectInstance
+src/main/java/com/mochi_753/mekanismdelight/common/item/alloy/AlloyShakeItem.java:60: error: random has protected access in Level
+            int effectIndex = level.random.nextInt(compatibleEffects.size());
+                                   ^
+src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismtools/MekanismToolsDelightItems.java:23: error: cannot find symbol
+            properties -> mekanismKnifeItem(properties, ToolMaterial.IRON, MekanismToolsConfig.tools.bronze));
+                                                                                                    ^
+  symbol:   variable bronze
+  location: variable tools of type ToolsConfig
+src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismtools/MekanismToolsDelightItems.java:25: error: cannot find symbol
+            properties -> mekanismKnifeItem(properties, ToolMaterial.STONE, MekanismToolsConfig.tools.lapisLazuli));
+                                                                                                     ^
+  symbol:   variable lapisLazuli
+  location: variable tools of type ToolsConfig
+src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismtools/MekanismToolsDelightItems.java:27: error: cannot find symbol
+            properties -> mekanismKnifeItem(properties, ToolMaterial.IRON, MekanismToolsConfig.tools.osmium));
+                                                                                                    ^
+  symbol:   variable osmium
+  location: variable tools of type ToolsConfig
+src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismtools/MekanismToolsDelightItems.java:29: error: cannot find symbol
+            properties -> mekanismKnifeItem(properties, ToolMaterial.DIAMOND, MekanismToolsConfig.tools.refinedGlowstone));
+                                                                                                       ^
+  symbol:   variable refinedGlowstone
+  location: variable tools of type ToolsConfig
+src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismtools/MekanismToolsDelightItems.java:31: error: cannot find symbol
+            properties -> mekanismKnifeItem(properties, ToolMaterial.NETHERITE, MekanismToolsConfig.tools.refinedObsidian));
+                                                                                                         ^
+  symbol:   variable refinedObsidian
+  location: variable tools of type ToolsConfig
+src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismtools/MekanismToolsDelightItems.java:33: error: cannot find symbol
+            properties -> mekanismKnifeItem(properties, ToolMaterial.DIAMOND, MekanismToolsConfig.tools.steel));
+                                                                                                       ^
+  symbol:   variable steel
+  location: variable tools of type ToolsConfig
+21 errors

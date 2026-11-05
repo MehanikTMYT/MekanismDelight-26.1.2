@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mekanism:robit",
+    "#c:alloys/advanced",
+    "#c:alloys/elite",
+    "#c:alloys/ultimate"
+  ],
+  "result": {
+    "id": "mekanismdelight:alloy_jelly_medley"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "registry": "minecraft:item",
+      "value": "mekanismdelight:alloy_jelly_medley"
+    }
+  ]
+}

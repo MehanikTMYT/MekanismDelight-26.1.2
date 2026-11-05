@@ -1,0 +1,359 @@
+Compiled from "ConsumableItem.java"
+public class vectorwing.farmersdelight.common.item.ConsumableItem extends net.minecraft.world.item.Item {
+  public vectorwing.farmersdelight.common.item.ConsumableItem(net.minecraft.world.item.Item$Properties);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #1                  // Method net/minecraft/world/item/Item."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+         5: aload_0
+         6: iconst_1
+         7: putfield      #7                  // Field hasFoodEffectTooltip:Z
+        10: aload_0
+        11: iconst_0
+        12: putfield      #13                 // Field hasCustomTooltip:Z
+        15: return
+
+  public vectorwing.farmersdelight.common.item.ConsumableItem(net.minecraft.world.item.Item$Properties, boolean);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #1                  // Method net/minecraft/world/item/Item."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+         5: aload_0
+         6: iload_2
+         7: putfield      #7                  // Field hasFoodEffectTooltip:Z
+        10: aload_0
+        11: iconst_0
+        12: putfield      #13                 // Field hasCustomTooltip:Z
+        15: return
+
+  public vectorwing.farmersdelight.common.item.ConsumableItem(net.minecraft.world.item.Item$Properties, boolean, boolean);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #1                  // Method net/minecraft/world/item/Item."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+         5: aload_0
+         6: iload_2
+         7: putfield      #7                  // Field hasFoodEffectTooltip:Z
+        10: aload_0
+        11: iload_3
+        12: putfield      #13                 // Field hasCustomTooltip:Z
+        15: return
+
+  public net.minecraft.world.item.ItemStack finishUsingItem(net.minecraft.world.item.ItemStack, net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity);
+    Code:
+         0: aload_2
+         1: invokevirtual #16                 // Method net/minecraft/world/level/Level.isClientSide:()Z
+         4: ifne          14
+         7: aload_0
+         8: aload_1
+         9: aload_2
+        10: aload_3
+        11: invokevirtual #22                 // Method affectConsumer:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)V
+        14: aload_0
+        15: aload_1
+        16: aload_2
+        17: aload_3
+        18: invokespecial #26                 // Method net/minecraft/world/item/Item.finishUsingItem:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/item/ItemStack;
+        21: areturn
+
+  public void affectConsumer(net.minecraft.world.item.ItemStack, net.minecraft.world.level.Level, net.minecraft.world.entity.LivingEntity);
+    Code:
+         0: return
+
+  public void appendHoverText(net.minecraft.world.item.ItemStack, net.minecraft.world.item.Item$TooltipContext, net.minecraft.world.item.component.TooltipDisplay, java.util.function.Consumer<net.minecraft.network.chat.Component>, net.minecraft.world.item.TooltipFlag);
+    Code:
+         0: getstatic     #30                 // Field vectorwing/farmersdelight/common/Configuration.ENABLE_FOOD_EFFECT_TOOLTIP:Ljava/util/function/Supplier;
+         3: invokeinterface #36,  1           // InterfaceMethod java/util/function/Supplier.get:()Ljava/lang/Object;
+         8: checkcast     #42                 // class java/lang/Boolean
+        11: invokevirtual #44                 // Method java/lang/Boolean.booleanValue:()Z
+        14: ifeq          76
+        17: aload_0
+        18: getfield      #13                 // Field hasCustomTooltip:Z
+        21: ifeq          56
+        24: aload         4
+        26: getstatic     #47                 // Field net/minecraft/core/registries/BuiltInRegistries.ITEM:Lnet/minecraft/core/DefaultedRegistry;
+        29: aload_0
+        30: invokeinterface #53,  2           // InterfaceMethod net/minecraft/core/DefaultedRegistry.getKey:(Ljava/lang/Object;)Lnet/minecraft/resources/Identifier;
+        35: invokevirtual #59                 // Method net/minecraft/resources/Identifier.getPath:()Ljava/lang/String;
+        38: iconst_0
+        39: anewarray     #65                 // class java/lang/Object
+        42: invokestatic  #67                 // Method vectorwing/farmersdelight/common/utility/TextUtils.tooltip:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+        45: getstatic     #73                 // Field net/minecraft/ChatFormatting.BLUE:Lnet/minecraft/ChatFormatting;
+        48: invokevirtual #79                 // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+        51: invokeinterface #85,  2           // InterfaceMethod java/util/function/Consumer.accept:(Ljava/lang/Object;)V
+        56: aload_0
+        57: getfield      #7                  // Field hasFoodEffectTooltip:Z
+        60: ifeq          76
+        63: aload_1
+        64: aload         4
+        66: fconst_1
+        67: aload_2
+        68: invokeinterface #91,  1           // InterfaceMethod net/minecraft/world/item/Item$TooltipContext.tickRate:()F
+        73: invokestatic  #97                 // Method vectorwing/farmersdelight/common/utility/TextUtils.addFoodEffectTooltip:(Lnet/minecraft/world/item/ItemStack;Ljava/util/function/Consumer;FF)V
+        76: return
+}
+Compiled from "DrinkableItem.java"
+public class vectorwing.farmersdelight.common.item.DrinkableItem extends vectorwing.farmersdelight.common.item.ConsumableItem {
+  public vectorwing.farmersdelight.common.item.DrinkableItem(net.minecraft.world.item.Item$Properties);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: invokespecial #1                  // Method vectorwing/farmersdelight/common/item/ConsumableItem."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+         5: return
+
+  public vectorwing.farmersdelight.common.item.DrinkableItem(net.minecraft.world.item.Item$Properties, boolean);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: invokespecial #7                  // Method vectorwing/farmersdelight/common/item/ConsumableItem."<init>":(Lnet/minecraft/world/item/Item$Properties;Z)V
+         6: return
+
+  public vectorwing.farmersdelight.common.item.DrinkableItem(net.minecraft.world.item.Item$Properties, boolean, boolean);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: iload_2
+         3: iload_3
+         4: invokespecial #10                 // Method vectorwing/farmersdelight/common/item/ConsumableItem."<init>":(Lnet/minecraft/world/item/Item$Properties;ZZ)V
+         7: return
+}
+Compiled from "KnifeItem.java"
+public class vectorwing.farmersdelight.common.item.KnifeItem extends net.minecraft.world.item.Item {
+  public static final net.neoforged.neoforge.common.ItemAbility KNIFE_DIG;
+
+  public static final net.neoforged.neoforge.common.ItemAbility KNIFE_HARVEST;
+
+  public static final java.util.Set<net.neoforged.neoforge.common.ItemAbility> KNIFE_ACTIONS;
+
+  public vectorwing.farmersdelight.common.item.KnifeItem(net.minecraft.world.item.ToolMaterial, net.minecraft.world.item.Item$Properties);
+    Code:
+         0: aload_0
+         1: aload_2
+         2: invokespecial #1                  // Method net/minecraft/world/item/Item."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+         5: return
+
+  public boolean canDestroyBlock(net.minecraft.world.item.ItemStack, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.entity.LivingEntity);
+    Code:
+         0: aload         5
+         2: instanceof    #7                  // class net/minecraft/world/entity/player/Player
+         5: ifeq          23
+         8: aload         5
+        10: checkcast     #7                  // class net/minecraft/world/entity/player/Player
+        13: astore        6
+        15: aload         6
+        17: invokevirtual #9                  // Method net/minecraft/world/entity/player/Player.isCreative:()Z
+        20: ifne          27
+        23: iconst_1
+        24: goto          28
+        27: iconst_0
+        28: ireturn
+
+  public void hurtEnemy(net.minecraft.world.item.ItemStack, net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.LivingEntity);
+    Code:
+         0: return
+
+  public void postHurtEnemy(net.minecraft.world.item.ItemStack, net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.LivingEntity);
+    Code:
+         0: aload_1
+         1: iconst_1
+         2: aload_3
+         3: getstatic     #13                 // Field net/minecraft/world/entity/EquipmentSlot.MAINHAND:Lnet/minecraft/world/entity/EquipmentSlot;
+         6: invokevirtual #19                 // Method net/minecraft/world/item/ItemStack.hurtAndBreak:(ILnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;)V
+         9: return
+
+  public boolean isPrimaryItemFor(net.minecraft.world.item.ItemStack, net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment>);
+    Code:
+         0: aload_2
+         1: getstatic     #25                 // Field net/minecraft/world/item/enchantment/Enchantments.SWEEPING_EDGE:Lnet/minecraft/resources/ResourceKey;
+         4: invokeinterface #31,  2           // InterfaceMethod net/minecraft/core/Holder.is:(Lnet/minecraft/resources/ResourceKey;)Z
+         9: ifeq          14
+        12: iconst_0
+        13: ireturn
+        14: aload_0
+        15: aload_1
+        16: aload_2
+        17: invokespecial #37                 // Method net/minecraft/world/item/Item.isPrimaryItemFor:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/core/Holder;)Z
+        20: ireturn
+
+  public boolean supportsEnchantment(net.minecraft.world.item.ItemStack, net.minecraft.core.Holder<net.minecraft.world.item.enchantment.Enchantment>);
+    Code:
+         0: aload_2
+         1: getstatic     #25                 // Field net/minecraft/world/item/enchantment/Enchantments.SWEEPING_EDGE:Lnet/minecraft/resources/ResourceKey;
+         4: invokeinterface #31,  2           // InterfaceMethod net/minecraft/core/Holder.is:(Lnet/minecraft/resources/ResourceKey;)Z
+         9: ifeq          14
+        12: iconst_0
+        13: ireturn
+        14: aload_0
+        15: aload_1
+        16: aload_2
+        17: invokespecial #41                 // Method net/minecraft/world/item/Item.supportsEnchantment:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/core/Holder;)Z
+        20: ireturn
+
+  public boolean canPerformAction(net.minecraft.world.item.ItemInstance, net.neoforged.neoforge.common.ItemAbility);
+    Code:
+         0: getstatic     #44                 // Field KNIFE_ACTIONS:Ljava/util/Set;
+         3: aload_2
+         4: invokeinterface #50,  2           // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+         9: ireturn
+
+  public net.minecraft.world.InteractionResult useOn(net.minecraft.world.item.context.UseOnContext);
+    Code:
+         0: aload_1
+         1: invokevirtual #56                 // Method net/minecraft/world/item/context/UseOnContext.getLevel:()Lnet/minecraft/world/level/Level;
+         4: astore_2
+         5: aload_1
+         6: invokevirtual #62                 // Method net/minecraft/world/item/context/UseOnContext.getItemInHand:()Lnet/minecraft/world/item/ItemStack;
+         9: astore_3
+        10: aload_1
+        11: invokevirtual #66                 // Method net/minecraft/world/item/context/UseOnContext.getClickedPos:()Lnet/minecraft/core/BlockPos;
+        14: astore        4
+        16: aload_2
+        17: aload         4
+        19: invokevirtual #70                 // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+        22: astore        5
+        24: aload_1
+        25: invokevirtual #76                 // Method net/minecraft/world/item/context/UseOnContext.getClickedFace:()Lnet/minecraft/core/Direction;
+        28: astore        6
+        30: aload         5
+        32: invokevirtual #80                 // Method net/minecraft/world/level/block/state/BlockState.getBlock:()Lnet/minecraft/world/level/block/Block;
+        35: getstatic     #86                 // Field net/minecraft/world/level/block/Blocks.PUMPKIN:Lnet/minecraft/world/level/block/Block;
+        38: if_acmpne     300
+        41: aload_3
+        42: getstatic     #92                 // Field vectorwing/farmersdelight/common/tag/ModTags$Items.KNIVES:Lnet/minecraft/tags/TagKey;
+        45: invokevirtual #98                 // Method net/minecraft/world/item/ItemStack.is:(Lnet/minecraft/tags/TagKey;)Z
+        48: ifeq          300
+        51: aload_1
+        52: invokevirtual #101                // Method net/minecraft/world/item/context/UseOnContext.getPlayer:()Lnet/minecraft/world/entity/player/Player;
+        55: astore        7
+        57: aload         7
+        59: ifnull        283
+        62: aload_2
+        63: invokevirtual #105                // Method net/minecraft/world/level/Level.isClientSide:()Z
+        66: ifne          283
+        69: aload         6
+        71: invokevirtual #108                // Method net/minecraft/core/Direction.getAxis:()Lnet/minecraft/core/Direction$Axis;
+        74: getstatic     #114                // Field net/minecraft/core/Direction$Axis.Y:Lnet/minecraft/core/Direction$Axis;
+        77: if_acmpne     91
+        80: aload         7
+        82: invokevirtual #120                // Method net/minecraft/world/entity/player/Player.getDirection:()Lnet/minecraft/core/Direction;
+        85: invokevirtual #123                // Method net/minecraft/core/Direction.getOpposite:()Lnet/minecraft/core/Direction;
+        88: goto          93
+        91: aload         6
+        93: astore        8
+        95: aload_2
+        96: aconst_null
+        97: aload         4
+        99: getstatic     #126                // Field net/minecraft/sounds/SoundEvents.PUMPKIN_CARVE:Lnet/minecraft/sounds/SoundEvent;
+       102: getstatic     #132                // Field net/minecraft/sounds/SoundSource.BLOCKS:Lnet/minecraft/sounds/SoundSource;
+       105: fconst_1
+       106: fconst_1
+       107: invokevirtual #138                // Method net/minecraft/world/level/Level.playSound:(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+       110: aload_2
+       111: aload         4
+       113: getstatic     #142                // Field net/minecraft/world/level/block/Blocks.CARVED_PUMPKIN:Lnet/minecraft/world/level/block/Block;
+       116: invokevirtual #145                // Method net/minecraft/world/level/block/Block.defaultBlockState:()Lnet/minecraft/world/level/block/state/BlockState;
+       119: getstatic     #151                // Field net/minecraft/world/level/block/CarvedPumpkinBlock.FACING:Lnet/minecraft/world/level/block/state/properties/EnumProperty;
+       122: aload         8
+       124: invokevirtual #157                // Method net/minecraft/world/level/block/state/BlockState.setValue:(Lnet/minecraft/world/level/block/state/properties/Property;Ljava/lang/Comparable;)Ljava/lang/Object;
+       127: checkcast     #81                 // class net/minecraft/world/level/block/state/BlockState
+       130: bipush        11
+       132: invokevirtual #161                // Method net/minecraft/world/level/Level.setBlock:(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z
+       135: pop
+       136: new           #165                // class net/minecraft/world/entity/item/ItemEntity
+       139: dup
+       140: aload_2
+       141: aload         4
+       143: invokevirtual #167                // Method net/minecraft/core/BlockPos.getX:()I
+       146: i2d
+       147: ldc2_w        #173                // double 0.5d
+       150: dadd
+       151: aload         8
+       153: invokevirtual #175                // Method net/minecraft/core/Direction.getStepX:()I
+       156: i2d
+       157: ldc2_w        #178                // double 0.65d
+       160: dmul
+       161: dadd
+       162: aload         4
+       164: invokevirtual #180                // Method net/minecraft/core/BlockPos.getY:()I
+       167: i2d
+       168: ldc2_w        #183                // double 0.1d
+       171: dadd
+       172: aload         4
+       174: invokevirtual #185                // Method net/minecraft/core/BlockPos.getZ:()I
+       177: i2d
+       178: ldc2_w        #173                // double 0.5d
+       181: dadd
+       182: aload         8
+       184: invokevirtual #188                // Method net/minecraft/core/Direction.getStepZ:()I
+       187: i2d
+       188: ldc2_w        #178                // double 0.65d
+       191: dmul
+       192: dadd
+       193: new           #20                 // class net/minecraft/world/item/ItemStack
+       196: dup
+       197: getstatic     #191                // Field net/minecraft/world/item/Items.PUMPKIN_SEEDS:Lnet/minecraft/world/item/Item;
+       200: iconst_4
+       201: invokespecial #197                // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;I)V
+       204: invokespecial #200                // Method net/minecraft/world/entity/item/ItemEntity."<init>":(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)V
+       207: astore        9
+       209: aload         9
+       211: ldc2_w        #203                // double 0.05d
+       214: aload         8
+       216: invokevirtual #175                // Method net/minecraft/core/Direction.getStepX:()I
+       219: i2d
+       220: dmul
+       221: aload_2
+       222: invokevirtual #205                // Method net/minecraft/world/level/Level.getRandom:()Lnet/minecraft/util/RandomSource;
+       225: invokeinterface #209,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextDouble:()D
+       230: ldc2_w        #215                // double 0.02d
+       233: dmul
+       234: dadd
+       235: ldc2_w        #203                // double 0.05d
+       238: ldc2_w        #203                // double 0.05d
+       241: aload         8
+       243: invokevirtual #188                // Method net/minecraft/core/Direction.getStepZ:()I
+       246: i2d
+       247: dmul
+       248: aload_2
+       249: invokevirtual #205                // Method net/minecraft/world/level/Level.getRandom:()Lnet/minecraft/util/RandomSource;
+       252: invokeinterface #209,  1          // InterfaceMethod net/minecraft/util/RandomSource.nextDouble:()D
+       257: ldc2_w        #215                // double 0.02d
+       260: dmul
+       261: dadd
+       262: invokevirtual #217                // Method net/minecraft/world/entity/item/ItemEntity.setDeltaMovement:(DDD)V
+       265: aload_2
+       266: aload         9
+       268: invokevirtual #221                // Method net/minecraft/world/level/Level.addFreshEntity:(Lnet/minecraft/world/entity/Entity;)Z
+       271: pop
+       272: aload_3
+       273: iconst_1
+       274: aload         7
+       276: aload_1
+       277: invokevirtual #225                // Method net/minecraft/world/item/context/UseOnContext.getHand:()Lnet/minecraft/world/InteractionHand;
+       280: invokevirtual #229                // Method net/minecraft/world/item/ItemStack.hurtAndBreak:(ILnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/InteractionHand;)V
+       283: aload_2
+       284: invokevirtual #105                // Method net/minecraft/world/level/Level.isClientSide:()Z
+       287: ifeq          296
+       290: getstatic     #232                // Field net/minecraft/world/InteractionResult.SUCCESS:Lnet/minecraft/world/InteractionResult$Success;
+       293: goto          299
+       296: getstatic     #238                // Field net/minecraft/world/InteractionResult.SUCCESS_SERVER:Lnet/minecraft/world/InteractionResult$Success;
+       299: areturn
+       300: getstatic     #241                // Field net/minecraft/world/InteractionResult.PASS:Lnet/minecraft/world/InteractionResult$Pass;
+       303: areturn
+
+  static {};
+    Code:
+         0: ldc           #245                // String knife_dig
+         2: invokestatic  #247                // Method net/neoforged/neoforge/common/ItemAbility.get:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ItemAbility;
+         5: putstatic     #253                // Field KNIFE_DIG:Lnet/neoforged/neoforge/common/ItemAbility;
+         8: ldc_w         #257                // String knife_harvest
+        11: invokestatic  #247                // Method net/neoforged/neoforge/common/ItemAbility.get:(Ljava/lang/String;)Lnet/neoforged/neoforge/common/ItemAbility;
+        14: putstatic     #259                // Field KNIFE_HARVEST:Lnet/neoforged/neoforge/common/ItemAbility;
+        17: getstatic     #262                // Field net/neoforged/neoforge/common/ItemAbilities.SHEARS_CARVE:Lnet/neoforged/neoforge/common/ItemAbility;
+        20: getstatic     #253                // Field KNIFE_DIG:Lnet/neoforged/neoforge/common/ItemAbility;
+        23: getstatic     #259                // Field KNIFE_HARVEST:Lnet/neoforged/neoforge/common/ItemAbility;
+        26: invokestatic  #267                // InterfaceMethod java/util/Set.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Set;
+        29: putstatic     #44                 // Field KNIFE_ACTIONS:Ljava/util/Set;
+        32: return
+}

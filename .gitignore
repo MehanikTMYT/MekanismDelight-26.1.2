@@ -16,3 +16,6 @@ port-libs/
 .gradle-home/
 qa/server*/
 qa/client/
+
+__pycache__/
+evidence/client-launch.log

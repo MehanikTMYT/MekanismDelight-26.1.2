@@ -1,0 +1,864 @@
+2026-11-05T17:16:11.248225830Z main WARN Advanced terminal features are not available in this environment
+[20:16:11] [main/INFO] [ne.ne.fm.st.Entrypoint/]: JVM Uptime at startup: 150ms
+[20:16:11] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Starting FancyModLoader version 11.0.15 (CLIENT in PROD)
+[20:16:11] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Game directory: /root/home/forks/MekanismDelight-26.1.2/qa/client
+[20:16:11] [main/INFO] [ne.ne.fm.lo.EarlyServiceDiscovery/]: Found 2 early service jars (out of 92) in 80ms
+[20:16:11] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Early Services:
+[20:16:11] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /root/home/forks/worktrees/oceans-delight-26.1.2/qa/client/libraries/net/neoforged/fancymodloader/earlydisplay/11.0.15/earlydisplay-11.0.15.jar
+[20:16:11] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /root/home/forks/worktrees/oceans-delight-26.1.2/qa/client/libraries/net/neoforged/fancymodloader/loader/11.0.15/loader-11.0.15.jar
+[20:16:11] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[20:16:12] [main/ERROR] [EARLYDISPLAY/]: ERROR DISPLAY
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+
+
+missing software! (we will try basic console input)
+ ___________
+/           \ 
+| tiny file |
+|  dialogs  |
+\_____  ____/
+      \|
+tiny file dialogs on UNIX needs:
+   applescript or kdialog or yad or Xdialog
+or zenity (or matedialog or shellementary or qarma)
+or python (2 or 3) + tkinter + python-dbus (optional)
+or dialog (opens console if needed) ** Disabled by default **
+or xterm + bash (opens console for basic input)
+or existing console for basic input.
+
+
+Minecraft: NeoForge
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will try and open https://links.neoforged.net/early-display-errors in your default browser
+y/n: 
+
+
+Failed to initialize the mod loading system and display.
+
+
+Failure details:
+We are unable to initialize the graphics system.
+glfwInit failed.
+
+
+If you click yes, we will t

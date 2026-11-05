@@ -1,0 +1,4648 @@
+diff --git a/.gitignore b/.gitignore
+index 6c78c95..88f1e6f 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -11,4 +11,11 @@ run
+ runs
+ run-client
+ run-server
+-run-data
+\ No newline at end of file
++run-data
++port-libs/
++.gradle-home/
++qa/server*/
++qa/client/
++
++__pycache__/
++evidence/client-launch.log
+diff --git a/build.gradle b/build.gradle
+index e31d196..4f10b1f 100644
+--- a/build.gradle
++++ b/build.gradle
+@@ -1,152 +1,25 @@
+-plugins {
+-    id 'eclipse'
+-    id 'idea'
+-    id 'maven-publish'
+-    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+-    id 'org.parchmentmc.librarian.forgegradle' version '1.+'
+-    id 'org.spongepowered.mixin' version '0.7.+'
+-}
+-
+-version = mod_version
+-group = mod_group_id
+-
+-base {
+-    archivesName = "MekanismDelight-${minecraft_version}"
+-}
+-
+-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+-
+-println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
+-minecraft {
+-    mappings channel: mapping_channel, version: mapping_version
+-    copyIdeResources = true
+-
+-    runs {
+-        configureEach {
+-            workingDirectory project.file('run')
+-            property 'forge.logging.markers', 'REGISTRIES'
+-            property 'forge.logging.console.level', 'debug'
+-
+-            mods {
+-                "${mod_id}" {
+-                    source sourceSets.main
+-                }
+-            }
+-        }
+-
+-        client {
+-            workingDirectory project.file('run-client')
+-            property 'forge.enabledGameTestNamespaces', mod_id
+-        }
+-
+-        server {
+-            workingDirectory project.file('run-server')
+-            property 'forge.enabledGameTestNamespaces', mod_id
+-            args '--nogui'
+-        }
+-
+-        gameTestServer {
+-            property 'forge.enabledGameTestNamespaces', mod_id
+-        }
+-
+-        data {
+-            workingDirectory project.file('run-data')
+-            args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
+-        }
+-    }
+-}
+-
+-sourceSets.main.resources { srcDir 'src/generated/resources' }
+-
+-repositories {
+-    maven {
+-        name = 'CurseMaven'
+-        url = 'https://cursemaven.com'
+-        content {
+-            includeGroup 'curse.maven'
+-        }
+-    }
+-    maven {
+-        name = 'ModMaven'
+-        url = 'https://modmaven.dev/'
+-    }
+-}
+-
+-dependencies {
+-    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+-
+-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor' // Mixin
+-
+-    implementation fg.deobf('curse.maven:farmers-delight-398521:6917255') // Farmer's Delight
+-
+-    // Mekanism
+-    implementation fg.deobf("mekanism:Mekanism:${mekanism_version}")
+-    implementation fg.deobf("mekanism:Mekanism:${mekanism_version}:additions")
+-    implementation fg.deobf("mekanism:Mekanism:${mekanism_version}:generators")
+-    implementation fg.deobf("mekanism:Mekanism:${mekanism_version}:tools")
+-
+-    implementation fg.deobf("curse.maven:mekanism-extras-1026040:6936409") // Mekanism Extras
+-    implementation fg.deobf("curse.maven:iglee-library-541199:6987117") // Iglee's Library
+-    implementation fg.deobf("curse.maven:evolved-mekanism-1230085:7321385") // Evolved Mekanism
+-
+-    runtimeOnly fg.deobf("curse.maven:jei-238222:7270446") // JEI
+-    runtimeOnly fg.deobf("curse.maven:jade-324717:6855440") // Jade
+-    runtimeOnly fg.deobf("curse.maven:appleskin-248787:4770828") // AppleSkin
+-}
+-
+-tasks.named('processResources', ProcessResources).configure {
+-    var replaceProperties = [
+-            minecraft_version            : minecraft_version,
+-            minecraft_version_range      : minecraft_version_range,
+-            forge_version                : forge_version,
+-            forge_version_range          : forge_version_range,
+-            loader_version_range         : loader_version_range,
+-            mod_id                       : mod_id,
+-            mod_name                     : mod_name,
+-            mod_license                  : mod_license,
+-            mod_version                  : mod_version,
+-            mod_authors                  : mod_authors,
+-            mod_description              : mod_description,
+-            farmers_delight_version_range: farmers_delight_version_range,
+-            mekanism_version_range       : mekanism_version_range,
+-
+-    ]
+-    inputs.properties replaceProperties
+-
+-    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+-        expand replaceProperties + [project: project]
+-    }
+-}
+-
+-tasks.named('jar', Jar).configure {
+-    manifest {
+-        attributes([
+-                'Specification-Title'     : mod_id,
+-                'Specification-Vendor'    : mod_authors,
+-                'Specification-Version'   : '1',
+-                'Implementation-Title'    : project.name,
+-                'Implementation-Version'  : project.jar.archiveVersion,
+-                'Implementation-Vendor'   : mod_authors,
+-                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+-        ])
++buildscript {
++    repositories { maven { url = 'https://maven.neoforged.net/releases' }; mavenCentral(); gradlePluginPortal() }
++    dependencies {
++        if (!project.hasProperty('platformClasspath')) classpath 'net.neoforged.gradle:userdev:7.1.38'
+     }
+-
+-    finalizedBy 'reobfJar'
+-}
+-
+-publishing {
+-    publications {
+-        register('mavenJava', MavenPublication) {
+-            artifact jar
+-        }
+-    }
+-    repositories {
+-        maven {
+-            url "file://${project.projectDir}/mcmodsrepo"
+-        }
+-    }
+-}
+-
+-tasks.withType(JavaCompile).configureEach {
+-    options.encoding = 'UTF-8'
+ }
++plugins { id 'java-library' }
++if (!providers.gradleProperty('platformClasspath').isPresent()) {
++    apply plugin: 'net.neoforged.gradle.userdev'
++}
++java.toolchain.languageVersion = JavaLanguageVersion.of(25)
++version = '1.1.3-26.1.2-port.1'
++group = 'com.mochi_753.mekanismdelight'
++base { archivesName = 'mekanismdelight' }
++repositories { mavenLocal(); mavenCentral() }
++if (providers.gradleProperty('platformClasspath').isPresent()) {
++    dependencies { compileOnly files(file(providers.gradleProperty('platformClasspath').get()).readLines()) }
++} else {
++    dependencies { implementation 'net.neoforged:neoforge:26.1.2.122' }
++    runs { configureEach { modSource project.sourceSets.main }; client {}; server { argument '--nogui' } }
++}
++dependencies { compileOnly fileTree('port-libs') { include '*.jar' } }
++sourceSets.main.resources.srcDir 'src/generated/resources'
++tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
++jar { from('LICENSE'); from('NOTICE'); from('LICENSES') { into 'LICENSES' } }
+diff --git a/gradle.properties b/gradle.properties
+index e91a45b..97a2ab5 100644
+--- a/gradle.properties
++++ b/gradle.properties
+@@ -1,22 +1,3 @@
+-org.gradle.jvmargs=-Xmx3G
++org.gradle.jvmargs=-Xmx1G
+ org.gradle.daemon=false
+-
+-minecraft_version=1.20.1
+-minecraft_version_range=[1.20.1,1.21)
+-forge_version=47.4.0
+-forge_version_range=[47,)
+-loader_version_range=[47,)
+-mapping_channel=parchment
+-mapping_version=2023.09.03-1.20.1
+-
+-mod_id=mekanismdelight
+-mod_name=Mekanism Delight
+-mod_license=MIT
+-mod_version=1.1.3
+-mod_group_id=com.mochi_753.mekanism_delight
+-mod_authors=Mochi_753
+-mod_description=This mod creates compatibility between Farmer\'s Delight and Mekanism.
+-
+-farmers_delight_version_range=[1.2,)
+-mekanism_version=1.20.1-10.4.16.80
+-mekanism_version_range=[10.4,)
+\ No newline at end of file
++org.gradle.workers.max=1
+diff --git a/gradle/wrapper/gradle-wrapper.properties b/gradle/wrapper/gradle-wrapper.properties
+index 2617362..cd4b7aa 100644
+--- a/gradle/wrapper/gradle-wrapper.properties
++++ b/gradle/wrapper/gradle-wrapper.properties
+@@ -1,6 +1,6 @@
+ distributionBase=GRADLE_USER_HOME
+ distributionPath=wrapper/dists
+-distributionUrl=https\://services.gradle.org/distributions/gradle-8.8-bin.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.2.1-bin.zip
+ networkTimeout=10000
+ zipStoreBase=GRADLE_USER_HOME
+ zipStorePath=wrapper/dists
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/datagen/DataGenerators.java b/legacy-datagen/DataGenerators.java
+similarity index 93%
+rename from src/main/java/com/mochi_753/mekanismdelight/datagen/DataGenerators.java
+rename to legacy-datagen/DataGenerators.java
+index ad4f6e5..20e1e30 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/datagen/DataGenerators.java
++++ b/legacy-datagen/DataGenerators.java
+@@ -6,8 +6,8 @@ import net.minecraft.data.DataGenerator;
+ import net.minecraft.data.PackOutput;
+ import net.minecraftforge.common.data.ExistingFileHelper;
+ import net.minecraftforge.data.event.GatherDataEvent;
+-import net.minecraftforge.eventbus.api.SubscribeEvent;
+-import net.minecraftforge.fml.common.Mod;
++import net.neoforged.bus.api.SubscribeEvent;
++import net.neoforged.fml.common.Mod;
+ 
+ import java.util.concurrent.CompletableFuture;
+ 
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/datagen/MekanismDelightBlockStateProvider.java b/legacy-datagen/MekanismDelightBlockStateProvider.java
+similarity index 100%
+rename from src/main/java/com/mochi_753/mekanismdelight/datagen/MekanismDelightBlockStateProvider.java
+rename to legacy-datagen/MekanismDelightBlockStateProvider.java
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/datagen/MekanismDelightLanguageProvider.java b/legacy-datagen/MekanismDelightLanguageProvider.java
+similarity index 100%
+rename from src/main/java/com/mochi_753/mekanismdelight/datagen/MekanismDelightLanguageProvider.java
+rename to legacy-datagen/MekanismDelightLanguageProvider.java
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/datagen/MekanismDelightRecipeProvider.java b/legacy-datagen/MekanismDelightRecipeProvider.java
+similarity index 99%
+rename from src/main/java/com/mochi_753/mekanismdelight/datagen/MekanismDelightRecipeProvider.java
+rename to legacy-datagen/MekanismDelightRecipeProvider.java
+index 3c4e51c..f05e117 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/datagen/MekanismDelightRecipeProvider.java
++++ b/legacy-datagen/MekanismDelightRecipeProvider.java
+@@ -23,7 +23,7 @@ import net.minecraft.world.item.crafting.Ingredient;
+ import net.minecraftforge.common.Tags;
+ import net.minecraftforge.common.crafting.ConditionalRecipe;
+ import net.minecraftforge.common.crafting.conditions.ItemExistsCondition;
+-import net.minecraftforge.registries.ForgeRegistries;
++import net.neoforged.neoforge.registries.ForgeRegistries;
+ import vectorwing.farmersdelight.client.recipebook.CookingPotRecipeBookTab;
+ import vectorwing.farmersdelight.common.registry.ModItems;
+ import vectorwing.farmersdelight.common.tag.ForgeTags;
+diff --git a/settings.gradle b/settings.gradle
+index bda20c4..0e0032b 100644
+--- a/settings.gradle
++++ b/settings.gradle
+@@ -1,17 +1,2 @@
+-pluginManagement {
+-    repositories {
+-        gradlePluginPortal()
+-        maven {
+-            name = 'MinecraftForge'
+-            url = 'https://maven.minecraftforge.net/'
+-        }
+-        maven {
+-            name = 'ParchmentMC'
+-            url = 'https://maven.parchmentmc.org'
+-        }
+-    }
+-}
+-
+-plugins {
+-    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.7.0'
+-}
+\ No newline at end of file
++pluginManagement { repositories { gradlePluginPortal(); maven { url = 'https://maven.neoforged.net/releases' } } }
++rootProject.name = 'MekanismDelight'
+diff --git a/src/generated/resources/assets/mekanismdelight/lang/en_us.json b/src/generated/resources/assets/mekanismdelight/lang/en_us.json
+index 008958d..5165665 100644
+--- a/src/generated/resources/assets/mekanismdelight/lang/en_us.json
++++ b/src/generated/resources/assets/mekanismdelight/lang/en_us.json
+@@ -51,5 +51,6 @@
+   "tooltip.mekanismdelight.alloy_shake.6": "Clears 6 Harmful Effect",
+   "tooltip.mekanismdelight.alloy_shake.8": "Clears 8 Harmful Effect",
+   "tooltip.mekanismdelight.alloy_shake.all": "Clears ALL Harmful Effect",
+-  "tooltip.mekanismdelight.radioactive_food": "Warning: Contains high levels of radiation"
+-}
+\ No newline at end of file
++  "tooltip.mekanismdelight.radioactive_food": "Warning: Contains high levels of radiation",
++  "item.mekanismdelight.sps_pie": "SPS Pie"
++}
+diff --git a/src/generated/resources/assets/mekanismdelight/lang/ja_jp.json b/src/generated/resources/assets/mekanismdelight/lang/ja_jp.json
+index 18ce453..f79e001 100644
+--- a/src/generated/resources/assets/mekanismdelight/lang/ja_jp.json
++++ b/src/generated/resources/assets/mekanismdelight/lang/ja_jp.json
+@@ -51,5 +51,6 @@
+   "tooltip.mekanismdelight.alloy_shake.6": "6種類の負の効果を除去",
+   "tooltip.mekanismdelight.alloy_shake.8": "8種類の負の効果を除去",
+   "tooltip.mekanismdelight.alloy_shake.all": "全種類の負の効果を除去",
+-  "tooltip.mekanismdelight.radioactive_food": "警告：高レベルの放射線を持つ"
+-}
+\ No newline at end of file
++  "tooltip.mekanismdelight.radioactive_food": "警告：高レベルの放射線を持つ",
++  "item.mekanismdelight.sps_pie": "SPSパイ"
++}
+diff --git a/src/generated/resources/data/mekanismdelight/advancements/recipes/cooking/dt_drink.json b/src/generated/resources/data/mekanismdelight/advancement/recipes/cooking/dt_drink.json
+similarity index 75%
+rename from src/generated/resources/data/mekanismdelight/advancements/recipes/cooking/dt_drink.json
+rename to src/generated/resources/data/mekanismdelight/advancement/recipes/cooking/dt_drink.json
+index 05157bd..27a4f3a 100644
+--- a/src/generated/resources/data/mekanismdelight/advancements/recipes/cooking/dt_drink.json
++++ b/src/generated/resources/data/mekanismdelight/advancement/recipes/cooking/dt_drink.json
+@@ -5,9 +5,7 @@
+       "conditions": {
+         "items": [
+           {
+-            "items": [
+-              "mekanismgenerators:fusion_fuel_bucket"
+-            ]
++            "items": "mekanismgenerators:fusion_fuel_bucket"
+           }
+         ]
+       },
+@@ -31,5 +29,10 @@
+       "mekanismdelight:cooking/dt_drink"
+     ]
+   },
+-  "sends_telemetry_event": true
+-}
+\ No newline at end of file
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:mod_loaded",
++      "modid": "mekanismgenerators"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/advancements/recipes/cooking/robit_stew.json b/src/generated/resources/data/mekanismdelight/advancement/recipes/cooking/robit_stew.json
+similarity index 78%
+rename from src/generated/resources/data/mekanismdelight/advancements/recipes/cooking/robit_stew.json
+rename to src/generated/resources/data/mekanismdelight/advancement/recipes/cooking/robit_stew.json
+index 255ab5e..64c73c5 100644
+--- a/src/generated/resources/data/mekanismdelight/advancements/recipes/cooking/robit_stew.json
++++ b/src/generated/resources/data/mekanismdelight/advancement/recipes/cooking/robit_stew.json
+@@ -5,9 +5,7 @@
+       "conditions": {
+         "items": [
+           {
+-            "items": [
+-              "mekanism:robit"
+-            ]
++            "items": "mekanism:robit"
+           }
+         ]
+       },
+@@ -31,5 +29,10 @@
+       "mekanismdelight:cooking/robit_stew"
+     ]
+   },
+-  "sends_telemetry_event": true
+-}
+\ No newline at end of file
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:mod_loaded",
++      "modid": "mekanism"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/alloy_jelly_medley.json b/src/generated/resources/data/mekanismdelight/recipe/alloy_jelly_medley.json
+new file mode 100644
+index 0000000..92588bc
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/alloy_jelly_medley.json
+@@ -0,0 +1,20 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "mekanism:robit",
++    "#c:alloys/advanced",
++    "#c:alloys/elite",
++    "#c:alloys/ultimate"
++  ],
++  "result": {
++    "id": "mekanismdelight:alloy_jelly_medley"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:alloy_jelly_medley"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/atomic_shake.json b/src/generated/resources/data/mekanismdelight/recipe/atomic_shake.json
+new file mode 100644
+index 0000000..a673eb1
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/atomic_shake.json
+@@ -0,0 +1,19 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "minecraft:sugar",
++    "#c:alloys/ultimate"
++  ],
++  "result": {
++    "id": "mekanismdelight:atomic_shake"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:atomic_shake"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/better_gold_knife.json b/src/generated/resources/data/mekanismdelight/recipe/better_gold_knife.json
+new file mode 100644
+index 0000000..5bdb7be
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/better_gold_knife.json
+@@ -0,0 +1,23 @@
++{
++  "type": "minecraft:crafting_shaped",
++  "category": "equipment",
++  "key": {
++    "m": "#c:ingots/better_gold",
++    "s": "minecraft:stick"
++  },
++  "pattern": [
++    "m",
++    "s"
++  ],
++  "result": {
++    "id": "mekanismdelight:better_gold_knife"
++  },
++  "show_notification": true,
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:better_gold_knife"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/bronze_knife.json b/src/generated/resources/data/mekanismdelight/recipe/bronze_knife.json
+new file mode 100644
+index 0000000..9aadb77
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/bronze_knife.json
+@@ -0,0 +1,23 @@
++{
++  "type": "minecraft:crafting_shaped",
++  "category": "equipment",
++  "key": {
++    "m": "#c:ingots/bronze",
++    "s": "minecraft:stick"
++  },
++  "pattern": [
++    "m",
++    "s"
++  ],
++  "result": {
++    "id": "mekanismdelight:bronze_knife"
++  },
++  "show_notification": true,
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:bronze_knife"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/cooking/dt_drink.json b/src/generated/resources/data/mekanismdelight/recipe/cooking/dt_drink.json
+new file mode 100644
+index 0000000..289841e
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/cooking/dt_drink.json
+@@ -0,0 +1,19 @@
++{
++  "type": "farmersdelight:cooking",
++  "cookingtime": 100,
++  "experience": 2.0,
++  "ingredients": [
++    "mekanismgenerators:fusion_fuel_bucket"
++  ],
++  "recipe_book_tab": "drinks",
++  "result": {
++    "id": "mekanismdelight:dt_drink"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:dt_drink"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/cooking/robit_stew.json b/src/generated/resources/data/mekanismdelight/recipe/cooking/robit_stew.json
+new file mode 100644
+index 0000000..3b7bfc8
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/cooking/robit_stew.json
+@@ -0,0 +1,22 @@
++{
++  "type": "farmersdelight:cooking",
++  "cookingtime": 200,
++  "experience": 1.0,
++  "ingredients": [
++    "mekanismdelight:formerly_robit",
++    "mekanismdelight:formerly_robit",
++    "minecraft:carrot",
++    "minecraft:potato"
++  ],
++  "recipe_book_tab": "meals",
++  "result": {
++    "id": "mekanismdelight:robit_stew"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:robit_stew"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/creative_jelly.json b/src/generated/resources/data/mekanismdelight/recipe/creative_jelly.json
+new file mode 100644
+index 0000000..a5af4a3
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/creative_jelly.json
+@@ -0,0 +1,18 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "#c:alloys/creative"
++  ],
++  "result": {
++    "id": "mekanismdelight:creative_jelly"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:creative_jelly"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/creative_shake.json b/src/generated/resources/data/mekanismdelight/recipe/creative_shake.json
+new file mode 100644
+index 0000000..5a3b146
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/creative_shake.json
+@@ -0,0 +1,19 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "minecraft:sugar",
++    "#c:alloys/creative"
++  ],
++  "result": {
++    "id": "mekanismdelight:creative_shake"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:creative_shake"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/cutting/robit.json b/src/generated/resources/data/mekanismdelight/recipe/cutting/robit.json
+new file mode 100644
+index 0000000..15a13e4
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/cutting/robit.json
+@@ -0,0 +1,22 @@
++{
++  "type": "farmersdelight:cutting",
++  "ingredients": [
++    "mekanism:robit"
++  ],
++  "result": [
++    {
++      "item": {
++        "id": "mekanismdelight:formerly_robit",
++        "count": 2
++      }
++    }
++  ],
++  "tool": "#c:tools/knife",
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:formerly_robit"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/exoversal_jelly.json b/src/generated/resources/data/mekanismdelight/recipe/exoversal_jelly.json
+new file mode 100644
+index 0000000..13f52b5
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/exoversal_jelly.json
+@@ -0,0 +1,18 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "#c:alloys/multiversal"
++  ],
++  "result": {
++    "id": "mekanismdelight:exoversal_jelly"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:exoversal_jelly"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/exoversal_shake.json b/src/generated/resources/data/mekanismdelight/recipe/exoversal_shake.json
+new file mode 100644
+index 0000000..f68dde4
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/exoversal_shake.json
+@@ -0,0 +1,19 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "minecraft:sugar",
++    "#c:alloys/multiversal"
++  ],
++  "result": {
++    "id": "mekanismdelight:exoversal_shake"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:exoversal_shake"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/hypercharged_jelly.json b/src/generated/resources/data/mekanismdelight/recipe/hypercharged_jelly.json
+new file mode 100644
+index 0000000..bd1d26d
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/hypercharged_jelly.json
+@@ -0,0 +1,18 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "#c:alloys/overclocked"
++  ],
++  "result": {
++    "id": "mekanismdelight:hypercharged_jelly"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:hypercharged_jelly"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/hypercharged_shake.json b/src/generated/resources/data/mekanismdelight/recipe/hypercharged_shake.json
+new file mode 100644
+index 0000000..f1a3a0f
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/hypercharged_shake.json
+@@ -0,0 +1,19 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "minecraft:sugar",
++    "#c:alloys/overclocked"
++  ],
++  "result": {
++    "id": "mekanismdelight:hypercharged_shake"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:hypercharged_shake"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/infused_shake.json b/src/generated/resources/data/mekanismdelight/recipe/infused_shake.json
+new file mode 100644
+index 0000000..64b7248
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/infused_shake.json
+@@ -0,0 +1,19 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "minecraft:sugar",
++    "#c:alloys/advanced"
++  ],
++  "result": {
++    "id": "mekanismdelight:infused_shake"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:infused_shake"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/lapis_lazuli_knife.json b/src/generated/resources/data/mekanismdelight/recipe/lapis_lazuli_knife.json
+new file mode 100644
+index 0000000..01bda38
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/lapis_lazuli_knife.json
+@@ -0,0 +1,23 @@
++{
++  "type": "minecraft:crafting_shaped",
++  "category": "equipment",
++  "key": {
++    "m": "#c:gems/lapis",
++    "s": "minecraft:stick"
++  },
++  "pattern": [
++    "m",
++    "s"
++  ],
++  "result": {
++    "id": "mekanismdelight:lapis_lazuli_knife"
++  },
++  "show_notification": true,
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:lapis_lazuli_knife"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/osmium_knife.json b/src/generated/resources/data/mekanismdelight/recipe/osmium_knife.json
+new file mode 100644
+index 0000000..015017d
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/osmium_knife.json
+@@ -0,0 +1,23 @@
++{
++  "type": "minecraft:crafting_shaped",
++  "category": "equipment",
++  "key": {
++    "m": "#c:ingots/osmium",
++    "s": "minecraft:stick"
++  },
++  "pattern": [
++    "m",
++    "s"
++  ],
++  "result": {
++    "id": "mekanismdelight:osmium_knife"
++  },
++  "show_notification": true,
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:osmium_knife"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/plaslitherite_knife.json b/src/generated/resources/data/mekanismdelight/recipe/plaslitherite_knife.json
+new file mode 100644
+index 0000000..15911db
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/plaslitherite_knife.json
+@@ -0,0 +1,23 @@
++{
++  "type": "minecraft:crafting_shaped",
++  "category": "equipment",
++  "key": {
++    "m": "#c:ingots/plaslitherite",
++    "s": "minecraft:stick"
++  },
++  "pattern": [
++    "m",
++    "s"
++  ],
++  "result": {
++    "id": "mekanismdelight:plaslitherite_knife"
++  },
++  "show_notification": true,
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:plaslitherite_knife"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/plutonium_hamburger.json b/src/generated/resources/data/mekanismdelight/recipe/plutonium_hamburger.json
+new file mode 100644
+index 0000000..171a77f
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/plutonium_hamburger.json
+@@ -0,0 +1,20 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "#c:foods/bread",
++    "farmersdelight:beef_patty",
++    "#c:foods/leafy_green",
++    "#c:pellets/plutonium"
++  ],
++  "result": {
++    "id": "mekanismdelight:plutonium_hamburger"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:plutonium_hamburger"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/polonium_hamburger.json b/src/generated/resources/data/mekanismdelight/recipe/polonium_hamburger.json
+new file mode 100644
+index 0000000..39f4041
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/polonium_hamburger.json
+@@ -0,0 +1,20 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "#c:foods/bread",
++    "farmersdelight:beef_patty",
++    "#c:foods/leafy_green",
++    "#c:pellets/polonium"
++  ],
++  "result": {
++    "id": "mekanismdelight:polonium_hamburger"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:polonium_hamburger"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/radiance_jelly.json b/src/generated/resources/data/mekanismdelight/recipe/radiance_jelly.json
+new file mode 100644
+index 0000000..0fd7adf
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/radiance_jelly.json
+@@ -0,0 +1,18 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "#c:alloys/absolute"
++  ],
++  "result": {
++    "id": "mekanismdelight:radiance_jelly"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:radiance_jelly"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/radiance_shake.json b/src/generated/resources/data/mekanismdelight/recipe/radiance_shake.json
+new file mode 100644
+index 0000000..a3f4419
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/radiance_shake.json
+@@ -0,0 +1,19 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "minecraft:sugar",
++    "#c:alloys/absolute"
++  ],
++  "result": {
++    "id": "mekanismdelight:radiance_shake"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:radiance_shake"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/refined_glowstone_knife.json b/src/generated/resources/data/mekanismdelight/recipe/refined_glowstone_knife.json
+new file mode 100644
+index 0000000..70e0eab
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/refined_glowstone_knife.json
+@@ -0,0 +1,23 @@
++{
++  "type": "minecraft:crafting_shaped",
++  "category": "equipment",
++  "key": {
++    "m": "#c:ingots/refined_glowstone",
++    "s": "minecraft:stick"
++  },
++  "pattern": [
++    "m",
++    "s"
++  ],
++  "result": {
++    "id": "mekanismdelight:refined_glowstone_knife"
++  },
++  "show_notification": true,
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:refined_glowstone_knife"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/refined_obsidian_knife.json b/src/generated/resources/data/mekanismdelight/recipe/refined_obsidian_knife.json
+new file mode 100644
+index 0000000..00c027b
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/refined_obsidian_knife.json
+@@ -0,0 +1,23 @@
++{
++  "type": "minecraft:crafting_shaped",
++  "category": "equipment",
++  "key": {
++    "m": "#c:ingots/refined_obsidian",
++    "s": "minecraft:stick"
++  },
++  "pattern": [
++    "m",
++    "s"
++  ],
++  "result": {
++    "id": "mekanismdelight:refined_obsidian_knife"
++  },
++  "show_notification": true,
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:refined_obsidian_knife"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/refined_redstone_knife.json b/src/generated/resources/data/mekanismdelight/recipe/refined_redstone_knife.json
+new file mode 100644
+index 0000000..7661e0e
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/refined_redstone_knife.json
+@@ -0,0 +1,23 @@
++{
++  "type": "minecraft:crafting_shaped",
++  "category": "equipment",
++  "key": {
++    "m": "#c:ingots/refined_redstone",
++    "s": "minecraft:stick"
++  },
++  "pattern": [
++    "m",
++    "s"
++  ],
++  "result": {
++    "id": "mekanismdelight:refined_redstone_knife"
++  },
++  "show_notification": true,
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:refined_redstone_knife"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/reinforced_shake.json b/src/generated/resources/data/mekanismdelight/recipe/reinforced_shake.json
+new file mode 100644
+index 0000000..522202e
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/reinforced_shake.json
+@@ -0,0 +1,19 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "minecraft:sugar",
++    "#c:alloys/elite"
++  ],
++  "result": {
++    "id": "mekanismdelight:reinforced_shake"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:reinforced_shake"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/salted_rice_ball.json b/src/generated/resources/data/mekanismdelight/recipe/salted_rice_ball.json
+new file mode 100644
+index 0000000..7239558
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/salted_rice_ball.json
+@@ -0,0 +1,19 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "farmersdelight:cooked_rice",
++    "#c:dusts/salt"
++  ],
++  "result": {
++    "count": 2,
++    "id": "mekanismdelight:salted_rice_ball"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:salted_rice_ball"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/sawdust_hamburger.json b/src/generated/resources/data/mekanismdelight/recipe/sawdust_hamburger.json
+new file mode 100644
+index 0000000..ae0a479
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/sawdust_hamburger.json
+@@ -0,0 +1,20 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "#c:foods/bread",
++    "farmersdelight:beef_patty",
++    "#c:foods/leafy_green",
++    "#c:dusts/wood"
++  ],
++  "result": {
++    "id": "mekanismdelight:sawdust_hamburger"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:sawdust_hamburger"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/shining_jelly.json b/src/generated/resources/data/mekanismdelight/recipe/shining_jelly.json
+new file mode 100644
+index 0000000..0c65446
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/shining_jelly.json
+@@ -0,0 +1,18 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "#c:alloys/cosmic"
++  ],
++  "result": {
++    "id": "mekanismdelight:shining_jelly"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:shining_jelly"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/shining_shake.json b/src/generated/resources/data/mekanismdelight/recipe/shining_shake.json
+new file mode 100644
+index 0000000..71e5132
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/shining_shake.json
+@@ -0,0 +1,19 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "minecraft:sugar",
++    "#c:alloys/cosmic"
++  ],
++  "result": {
++    "id": "mekanismdelight:shining_shake"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:shining_shake"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/singular_jelly.json b/src/generated/resources/data/mekanismdelight/recipe/singular_jelly.json
+new file mode 100644
+index 0000000..63af8c1
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/singular_jelly.json
+@@ -0,0 +1,18 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "#c:alloys/dense"
++  ],
++  "result": {
++    "id": "mekanismdelight:singular_jelly"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:singular_jelly"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/singular_shake.json b/src/generated/resources/data/mekanismdelight/recipe/singular_shake.json
+new file mode 100644
+index 0000000..03dd474
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/singular_shake.json
+@@ -0,0 +1,19 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "minecraft:sugar",
++    "#c:alloys/dense"
++  ],
++  "result": {
++    "id": "mekanismdelight:singular_shake"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:singular_shake"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/spectrum_jelly.json b/src/generated/resources/data/mekanismdelight/recipe/spectrum_jelly.json
+new file mode 100644
+index 0000000..93b2ada
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/spectrum_jelly.json
+@@ -0,0 +1,18 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "#c:alloys/infinite"
++  ],
++  "result": {
++    "id": "mekanismdelight:spectrum_jelly"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:spectrum_jelly"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/spectrum_shake.json b/src/generated/resources/data/mekanismdelight/recipe/spectrum_shake.json
+new file mode 100644
+index 0000000..35e5944
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/spectrum_shake.json
+@@ -0,0 +1,19 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "minecraft:sugar",
++    "#c:alloys/infinite"
++  ],
++  "result": {
++    "id": "mekanismdelight:spectrum_shake"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:spectrum_shake"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/sps_pie.json b/src/generated/resources/data/mekanismdelight/recipe/sps_pie.json
+new file mode 100644
+index 0000000..983914d
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/sps_pie.json
+@@ -0,0 +1,26 @@
++{
++  "type": "minecraft:crafting_shaped",
++  "category": "misc",
++  "key": {
++    "O": "farmersdelight:pie_crust",
++    "c": "mekanism:sps_casing",
++    "p": "mekanism:sps_port",
++    "s": "mekanism:supercharged_coil"
++  },
++  "pattern": [
++    "ccc",
++    "psp",
++    "cOc"
++  ],
++  "result": {
++    "id": "mekanismdelight:sps_pie"
++  },
++  "show_notification": true,
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:sps_pie"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/steel_knife.json b/src/generated/resources/data/mekanismdelight/recipe/steel_knife.json
+new file mode 100644
+index 0000000..ec9a42c
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/steel_knife.json
+@@ -0,0 +1,23 @@
++{
++  "type": "minecraft:crafting_shaped",
++  "category": "equipment",
++  "key": {
++    "m": "#c:ingots/steel",
++    "s": "minecraft:stick"
++  },
++  "pattern": [
++    "m",
++    "s"
++  ],
++  "result": {
++    "id": "mekanismdelight:steel_knife"
++  },
++  "show_notification": true,
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:steel_knife"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/subatomic_jelly.json b/src/generated/resources/data/mekanismdelight/recipe/subatomic_jelly.json
+new file mode 100644
+index 0000000..0557098
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/subatomic_jelly.json
+@@ -0,0 +1,18 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "#c:alloys/quantum"
++  ],
++  "result": {
++    "id": "mekanismdelight:subatomic_jelly"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:subatomic_jelly"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/subatomic_shake.json b/src/generated/resources/data/mekanismdelight/recipe/subatomic_shake.json
+new file mode 100644
+index 0000000..b1c7f95
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/subatomic_shake.json
+@@ -0,0 +1,19 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "minecraft:sugar",
++    "#c:alloys/quantum"
++  ],
++  "result": {
++    "id": "mekanismdelight:subatomic_shake"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:subatomic_shake"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/thermonuclear_jelly.json b/src/generated/resources/data/mekanismdelight/recipe/thermonuclear_jelly.json
+new file mode 100644
+index 0000000..8206779
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/thermonuclear_jelly.json
+@@ -0,0 +1,18 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "#c:alloys/supreme"
++  ],
++  "result": {
++    "id": "mekanismdelight:thermonuclear_jelly"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:thermonuclear_jelly"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipe/thermonuclear_shake.json b/src/generated/resources/data/mekanismdelight/recipe/thermonuclear_shake.json
+new file mode 100644
+index 0000000..abfc612
+--- /dev/null
++++ b/src/generated/resources/data/mekanismdelight/recipe/thermonuclear_shake.json
+@@ -0,0 +1,19 @@
++{
++  "type": "minecraft:crafting_shapeless",
++  "category": "misc",
++  "ingredients": [
++    "minecraft:glass_bottle",
++    "minecraft:sugar",
++    "#c:alloys/supreme"
++  ],
++  "result": {
++    "id": "mekanismdelight:thermonuclear_shake"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:thermonuclear_shake"
++    }
++  ]
++}
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/alloy_jelly_medley.json b/src/generated/resources/data/mekanismdelight/recipes/alloy_jelly_medley.json
+deleted file mode 100644
+index 16b9195..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/alloy_jelly_medley.json
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:alloy_jelly_medley"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "mekanism:robit"
+-          },
+-          {
+-            "tag": "forge:alloys/advanced"
+-          },
+-          {
+-            "tag": "forge:alloys/elite"
+-          },
+-          {
+-            "tag": "forge:alloys/ultimate"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:alloy_jelly_medley"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/atomic_shake.json b/src/generated/resources/data/mekanismdelight/recipes/atomic_shake.json
+deleted file mode 100644
+index a484a38..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/atomic_shake.json
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:atomic_shake"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "item": "minecraft:sugar"
+-          },
+-          {
+-            "tag": "forge:alloys/ultimate"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:atomic_shake"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/better_gold_knife.json b/src/generated/resources/data/mekanismdelight/recipes/better_gold_knife.json
+deleted file mode 100644
+index d277e79..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/better_gold_knife.json
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:better_gold_knife"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shaped",
+-        "category": "equipment",
+-        "key": {
+-          "m": {
+-            "tag": "forge:ingots/better_gold"
+-          },
+-          "s": {
+-            "item": "minecraft:stick"
+-          }
+-        },
+-        "pattern": [
+-          "m",
+-          "s"
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:better_gold_knife"
+-        },
+-        "show_notification": true
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/bronze_knife.json b/src/generated/resources/data/mekanismdelight/recipes/bronze_knife.json
+deleted file mode 100644
+index 705fe76..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/bronze_knife.json
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:bronze_knife"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shaped",
+-        "category": "equipment",
+-        "key": {
+-          "m": {
+-            "tag": "forge:ingots/bronze"
+-          },
+-          "s": {
+-            "item": "minecraft:stick"
+-          }
+-        },
+-        "pattern": [
+-          "m",
+-          "s"
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:bronze_knife"
+-        },
+-        "show_notification": true
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/cooking/dt_drink.json b/src/generated/resources/data/mekanismdelight/recipes/cooking/dt_drink.json
+deleted file mode 100644
+index fa2d9d6..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/cooking/dt_drink.json
++++ /dev/null
+@@ -1,14 +0,0 @@
+-{
+-  "type": "farmersdelight:cooking",
+-  "cookingtime": 100,
+-  "experience": 2.0,
+-  "ingredients": [
+-    {
+-      "item": "mekanismgenerators:fusion_fuel_bucket"
+-    }
+-  ],
+-  "recipe_book_tab": "drinks",
+-  "result": {
+-    "item": "mekanismdelight:dt_drink"
+-  }
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/cooking/robit_stew.json b/src/generated/resources/data/mekanismdelight/recipes/cooking/robit_stew.json
+deleted file mode 100644
+index 40ad838..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/cooking/robit_stew.json
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{
+-  "type": "farmersdelight:cooking",
+-  "cookingtime": 200,
+-  "experience": 1.0,
+-  "ingredients": [
+-    {
+-      "item": "mekanismdelight:formerly_robit"
+-    },
+-    {
+-      "item": "mekanismdelight:formerly_robit"
+-    },
+-    {
+-      "item": "minecraft:carrot"
+-    },
+-    {
+-      "item": "minecraft:potato"
+-    }
+-  ],
+-  "recipe_book_tab": "meals",
+-  "result": {
+-    "item": "mekanismdelight:robit_stew"
+-  }
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/creative_jelly.json b/src/generated/resources/data/mekanismdelight/recipes/creative_jelly.json
+deleted file mode 100644
+index c6cfb39..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/creative_jelly.json
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:creative_jelly"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "tag": "forge:alloys/creative"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:creative_jelly"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/creative_shake.json b/src/generated/resources/data/mekanismdelight/recipes/creative_shake.json
+deleted file mode 100644
+index 2e0d2c0..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/creative_shake.json
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:creative_shake"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "item": "minecraft:sugar"
+-          },
+-          {
+-            "tag": "forge:alloys/creative"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:creative_shake"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/cutting/robit.json b/src/generated/resources/data/mekanismdelight/recipes/cutting/robit.json
+deleted file mode 100644
+index 9a2b4b9..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/cutting/robit.json
++++ /dev/null
+@@ -1,17 +0,0 @@
+-{
+-  "type": "farmersdelight:cutting",
+-  "ingredients": [
+-    {
+-      "item": "mekanism:robit"
+-    }
+-  ],
+-  "result": [
+-    {
+-      "count": 2,
+-      "item": "mekanismdelight:formerly_robit"
+-    }
+-  ],
+-  "tool": {
+-    "tag": "forge:tools/knives"
+-  }
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/exoversal_jelly.json b/src/generated/resources/data/mekanismdelight/recipes/exoversal_jelly.json
+deleted file mode 100644
+index 7454bec..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/exoversal_jelly.json
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:exoversal_jelly"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "tag": "forge:alloys/multiversal"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:exoversal_jelly"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/exoversal_shake.json b/src/generated/resources/data/mekanismdelight/recipes/exoversal_shake.json
+deleted file mode 100644
+index db30719..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/exoversal_shake.json
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:exoversal_shake"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "item": "minecraft:sugar"
+-          },
+-          {
+-            "tag": "forge:alloys/multiversal"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:exoversal_shake"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/hypercharged_jelly.json b/src/generated/resources/data/mekanismdelight/recipes/hypercharged_jelly.json
+deleted file mode 100644
+index 01b621d..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/hypercharged_jelly.json
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:hypercharged_jelly"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "tag": "forge:alloys/overclocked"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:hypercharged_jelly"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/hypercharged_shake.json b/src/generated/resources/data/mekanismdelight/recipes/hypercharged_shake.json
+deleted file mode 100644
+index 8da215f..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/hypercharged_shake.json
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:hypercharged_shake"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "item": "minecraft:sugar"
+-          },
+-          {
+-            "tag": "forge:alloys/overclocked"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:hypercharged_shake"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/infused_shake.json b/src/generated/resources/data/mekanismdelight/recipes/infused_shake.json
+deleted file mode 100644
+index c5ee6f4..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/infused_shake.json
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:infused_shake"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "item": "minecraft:sugar"
+-          },
+-          {
+-            "tag": "forge:alloys/advanced"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:infused_shake"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/lapis_lazuli_knife.json b/src/generated/resources/data/mekanismdelight/recipes/lapis_lazuli_knife.json
+deleted file mode 100644
+index 08ca22e..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/lapis_lazuli_knife.json
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:lapis_lazuli_knife"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shaped",
+-        "category": "equipment",
+-        "key": {
+-          "m": {
+-            "tag": "forge:gems/lapis"
+-          },
+-          "s": {
+-            "item": "minecraft:stick"
+-          }
+-        },
+-        "pattern": [
+-          "m",
+-          "s"
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:lapis_lazuli_knife"
+-        },
+-        "show_notification": true
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/osmium_knife.json b/src/generated/resources/data/mekanismdelight/recipes/osmium_knife.json
+deleted file mode 100644
+index 0d60b52..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/osmium_knife.json
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:osmium_knife"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shaped",
+-        "category": "equipment",
+-        "key": {
+-          "m": {
+-            "tag": "forge:ingots/osmium"
+-          },
+-          "s": {
+-            "item": "minecraft:stick"
+-          }
+-        },
+-        "pattern": [
+-          "m",
+-          "s"
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:osmium_knife"
+-        },
+-        "show_notification": true
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/plaslitherite_knife.json b/src/generated/resources/data/mekanismdelight/recipes/plaslitherite_knife.json
+deleted file mode 100644
+index e665412..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/plaslitherite_knife.json
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:plaslitherite_knife"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shaped",
+-        "category": "equipment",
+-        "key": {
+-          "m": {
+-            "tag": "forge:ingots/plaslitherite"
+-          },
+-          "s": {
+-            "item": "minecraft:stick"
+-          }
+-        },
+-        "pattern": [
+-          "m",
+-          "s"
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:plaslitherite_knife"
+-        },
+-        "show_notification": true
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/plutonium_hamburger.json b/src/generated/resources/data/mekanismdelight/recipes/plutonium_hamburger.json
+deleted file mode 100644
+index 9c2d65a..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/plutonium_hamburger.json
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:plutonium_hamburger"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "tag": "forge:bread"
+-          },
+-          {
+-            "item": "farmersdelight:beef_patty"
+-          },
+-          {
+-            "tag": "forge:salad_ingredients"
+-          },
+-          {
+-            "tag": "forge:pellets/plutonium"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:plutonium_hamburger"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/polonium_hamburger.json b/src/generated/resources/data/mekanismdelight/recipes/polonium_hamburger.json
+deleted file mode 100644
+index 3e607cd..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/polonium_hamburger.json
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:polonium_hamburger"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "tag": "forge:bread"
+-          },
+-          {
+-            "item": "farmersdelight:beef_patty"
+-          },
+-          {
+-            "tag": "forge:salad_ingredients"
+-          },
+-          {
+-            "tag": "forge:pellets/polonium"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:polonium_hamburger"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/radiance_jelly.json b/src/generated/resources/data/mekanismdelight/recipes/radiance_jelly.json
+deleted file mode 100644
+index 82f9509..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/radiance_jelly.json
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:radiance_jelly"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "tag": "forge:alloys/absolute"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:radiance_jelly"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/radiance_shake.json b/src/generated/resources/data/mekanismdelight/recipes/radiance_shake.json
+deleted file mode 100644
+index 7793e4d..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/radiance_shake.json
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:radiance_shake"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "item": "minecraft:sugar"
+-          },
+-          {
+-            "tag": "forge:alloys/absolute"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:radiance_shake"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/refined_glowstone_knife.json b/src/generated/resources/data/mekanismdelight/recipes/refined_glowstone_knife.json
+deleted file mode 100644
+index 6385eb7..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/refined_glowstone_knife.json
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:refined_glowstone_knife"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shaped",
+-        "category": "equipment",
+-        "key": {
+-          "m": {
+-            "tag": "forge:ingots/refined_glowstone"
+-          },
+-          "s": {
+-            "item": "minecraft:stick"
+-          }
+-        },
+-        "pattern": [
+-          "m",
+-          "s"
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:refined_glowstone_knife"
+-        },
+-        "show_notification": true
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/refined_obsidian_knife.json b/src/generated/resources/data/mekanismdelight/recipes/refined_obsidian_knife.json
+deleted file mode 100644
+index eed6ab3..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/refined_obsidian_knife.json
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:refined_obsidian_knife"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shaped",
+-        "category": "equipment",
+-        "key": {
+-          "m": {
+-            "tag": "forge:ingots/refined_obsidian"
+-          },
+-          "s": {
+-            "item": "minecraft:stick"
+-          }
+-        },
+-        "pattern": [
+-          "m",
+-          "s"
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:refined_obsidian_knife"
+-        },
+-        "show_notification": true
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/refined_redstone_knife.json b/src/generated/resources/data/mekanismdelight/recipes/refined_redstone_knife.json
+deleted file mode 100644
+index dd8ac32..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/refined_redstone_knife.json
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:refined_redstone_knife"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shaped",
+-        "category": "equipment",
+-        "key": {
+-          "m": {
+-            "tag": "forge:ingots/refined_redstone"
+-          },
+-          "s": {
+-            "item": "minecraft:stick"
+-          }
+-        },
+-        "pattern": [
+-          "m",
+-          "s"
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:refined_redstone_knife"
+-        },
+-        "show_notification": true
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/reinforced_shake.json b/src/generated/resources/data/mekanismdelight/recipes/reinforced_shake.json
+deleted file mode 100644
+index eff61df..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/reinforced_shake.json
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:reinforced_shake"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "item": "minecraft:sugar"
+-          },
+-          {
+-            "tag": "forge:alloys/elite"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:reinforced_shake"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/salted_rice_ball.json b/src/generated/resources/data/mekanismdelight/recipes/salted_rice_ball.json
+deleted file mode 100644
+index 54c80c6..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/salted_rice_ball.json
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:salted_rice_ball"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "farmersdelight:cooked_rice"
+-          },
+-          {
+-            "tag": "forge:dusts/salt"
+-          }
+-        ],
+-        "result": {
+-          "count": 2,
+-          "item": "mekanismdelight:salted_rice_ball"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/sawdust_hamburger.json b/src/generated/resources/data/mekanismdelight/recipes/sawdust_hamburger.json
+deleted file mode 100644
+index 0d183f2..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/sawdust_hamburger.json
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:sawdust_hamburger"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "tag": "forge:bread"
+-          },
+-          {
+-            "item": "farmersdelight:beef_patty"
+-          },
+-          {
+-            "tag": "forge:salad_ingredients"
+-          },
+-          {
+-            "tag": "forge:dusts/wood"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:sawdust_hamburger"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/shining_jelly.json b/src/generated/resources/data/mekanismdelight/recipes/shining_jelly.json
+deleted file mode 100644
+index 8e253c3..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/shining_jelly.json
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:shining_jelly"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "tag": "forge:alloys/cosmic"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:shining_jelly"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/shining_shake.json b/src/generated/resources/data/mekanismdelight/recipes/shining_shake.json
+deleted file mode 100644
+index fbfa5f3..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/shining_shake.json
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:shining_shake"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "item": "minecraft:sugar"
+-          },
+-          {
+-            "tag": "forge:alloys/cosmic"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:shining_shake"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/singular_jelly.json b/src/generated/resources/data/mekanismdelight/recipes/singular_jelly.json
+deleted file mode 100644
+index 5ef842e..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/singular_jelly.json
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:singular_jelly"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "tag": "forge:alloys/dense"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:singular_jelly"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/singular_shake.json b/src/generated/resources/data/mekanismdelight/recipes/singular_shake.json
+deleted file mode 100644
+index f2cbee1..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/singular_shake.json
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:singular_shake"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "item": "minecraft:sugar"
+-          },
+-          {
+-            "tag": "forge:alloys/dense"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:singular_shake"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/spectrum_jelly.json b/src/generated/resources/data/mekanismdelight/recipes/spectrum_jelly.json
+deleted file mode 100644
+index 5e6ad3f..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/spectrum_jelly.json
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:spectrum_jelly"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "tag": "forge:alloys/infinite"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:spectrum_jelly"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/spectrum_shake.json b/src/generated/resources/data/mekanismdelight/recipes/spectrum_shake.json
+deleted file mode 100644
+index e1630d5..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/spectrum_shake.json
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:spectrum_shake"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "item": "minecraft:sugar"
+-          },
+-          {
+-            "tag": "forge:alloys/infinite"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:spectrum_shake"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/sps_pie.json b/src/generated/resources/data/mekanismdelight/recipes/sps_pie.json
+deleted file mode 100644
+index 6e22387..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/sps_pie.json
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:sps_pie"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shaped",
+-        "category": "misc",
+-        "key": {
+-          "O": {
+-            "item": "farmersdelight:pie_crust"
+-          },
+-          "c": {
+-            "item": "mekanism:sps_casing"
+-          },
+-          "p": {
+-            "item": "mekanism:sps_port"
+-          },
+-          "s": {
+-            "item": "mekanism:supercharged_coil"
+-          }
+-        },
+-        "pattern": [
+-          "ccc",
+-          "psp",
+-          "cOc"
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:sps_pie"
+-        },
+-        "show_notification": true
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/steel_knife.json b/src/generated/resources/data/mekanismdelight/recipes/steel_knife.json
+deleted file mode 100644
+index 14a9c9f..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/steel_knife.json
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:steel_knife"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shaped",
+-        "category": "equipment",
+-        "key": {
+-          "m": {
+-            "tag": "forge:ingots/steel"
+-          },
+-          "s": {
+-            "item": "minecraft:stick"
+-          }
+-        },
+-        "pattern": [
+-          "m",
+-          "s"
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:steel_knife"
+-        },
+-        "show_notification": true
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/subatomic_jelly.json b/src/generated/resources/data/mekanismdelight/recipes/subatomic_jelly.json
+deleted file mode 100644
+index 1bd5fd4..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/subatomic_jelly.json
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:subatomic_jelly"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "tag": "forge:alloys/quantum"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:subatomic_jelly"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/subatomic_shake.json b/src/generated/resources/data/mekanismdelight/recipes/subatomic_shake.json
+deleted file mode 100644
+index a5f343c..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/subatomic_shake.json
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:subatomic_shake"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "item": "minecraft:sugar"
+-          },
+-          {
+-            "tag": "forge:alloys/quantum"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:subatomic_shake"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/thermonuclear_jelly.json b/src/generated/resources/data/mekanismdelight/recipes/thermonuclear_jelly.json
+deleted file mode 100644
+index dbd42a4..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/thermonuclear_jelly.json
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:thermonuclear_jelly"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "tag": "forge:alloys/supreme"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:thermonuclear_jelly"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/generated/resources/data/mekanismdelight/recipes/thermonuclear_shake.json b/src/generated/resources/data/mekanismdelight/recipes/thermonuclear_shake.json
+deleted file mode 100644
+index 52628e8..0000000
+--- a/src/generated/resources/data/mekanismdelight/recipes/thermonuclear_shake.json
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{
+-  "type": "forge:conditional",
+-  "recipes": [
+-    {
+-      "conditions": [
+-        {
+-          "type": "forge:item_exists",
+-          "item": "mekanismdelight:thermonuclear_shake"
+-        }
+-      ],
+-      "recipe": {
+-        "type": "minecraft:crafting_shapeless",
+-        "category": "misc",
+-        "ingredients": [
+-          {
+-            "item": "minecraft:glass_bottle"
+-          },
+-          {
+-            "item": "minecraft:sugar"
+-          },
+-          {
+-            "tag": "forge:alloys/supreme"
+-          }
+-        ],
+-        "result": {
+-          "item": "mekanismdelight:thermonuclear_shake"
+-        }
+-      }
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/MekanismDelight.java b/src/main/java/com/mochi_753/mekanismdelight/MekanismDelight.java
+index e56f8f0..bc3e4b9 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/MekanismDelight.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/MekanismDelight.java
+@@ -7,9 +7,9 @@ import com.mochi_753.mekanismdelight.common.compat.mekanismgenerators.MekanismGe
+ import com.mochi_753.mekanismdelight.common.compat.mekanismtools.MekanismToolsCompat;
+ import com.mochi_753.mekanismdelight.common.register.MekanismDelightCreativeTab;
+ import com.mojang.logging.LogUtils;
+-import net.minecraftforge.eventbus.api.IEventBus;
+-import net.minecraftforge.fml.common.Mod;
+-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
++import net.neoforged.bus.api.IEventBus;
++import net.neoforged.fml.common.Mod;
++
+ import org.slf4j.Logger;
+ 
+ @Mod(MekanismDelight.MOD_ID)
+@@ -17,14 +17,7 @@ public class MekanismDelight {
+     public static final String MOD_ID = "mekanismdelight";
+     public static final Logger LOGGER = LogUtils.getLogger();
+ 
+-    @SuppressWarnings({"removal", "unused"})
+-    public MekanismDelight() {
+-        this(FMLJavaModLoadingContext.get());
+-    }
+-
+-    public MekanismDelight(FMLJavaModLoadingContext context) {
+-        IEventBus eventBus = context.getModEventBus();
+-
++    public MekanismDelight(IEventBus eventBus) {
+         MekanismDelightCreativeTab.register(eventBus);
+ 
+         new MekanismCompat(eventBus);
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/FoodValues.java b/src/main/java/com/mochi_753/mekanismdelight/common/FoodValues.java
+index f80514b..65c3c56 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/FoodValues.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/FoodValues.java
+@@ -6,23 +6,37 @@ import vectorwing.farmersdelight.common.registry.ModEffects;
+ 
+ public class FoodValues {
+     public static final FoodProperties ALLOY_SHAKE_FOOD_PROPERTY =
+-            new FoodProperties.Builder().nutrition(6).saturationMod(0.75F).build();
++            new FoodProperties.Builder().nutrition(6).saturationModifier(0.75F).build();
+     public static final FoodProperties ANTIMATTER_STEW_FOOD_PROPERTY =
+-            new FoodProperties.Builder().nutrition(9999999 * 2).saturationMod(0.5F).alwaysEat().build();
++            new FoodProperties.Builder().nutrition(9999999 * 2).saturationModifier(0.5F).alwaysEdible().build();
+     public static final FoodProperties ALLOY_JELLY_FOOD_PROPERTY =
+-            new FoodProperties.Builder().nutrition(2).saturationMod(1.0F).fast().build();
++            new FoodProperties.Builder().nutrition(2).saturationModifier(1.0F).build();
+     public static final FoodProperties DT_DRINK_FOOD_PROPERTY =
+-            new FoodProperties.Builder().alwaysEat().effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT.get(), 6000, 0), 1.0F).build();
++            new FoodProperties.Builder().alwaysEdible().build();
+     public static final FoodProperties POLONIUM_ICE_CREAM_FOOD_PROPERTY =
+-            new FoodProperties.Builder().nutrition(4).saturationMod(1.0F).build();
++            new FoodProperties.Builder().nutrition(4).saturationModifier(1.0F).build();
+     public static final FoodProperties RADIATION_HAMBURGER_FOOD_PROPERTY =
+-            new FoodProperties.Builder().nutrition(8).saturationMod(0.75F).alwaysEat().build();
++            new FoodProperties.Builder().nutrition(8).saturationModifier(0.75F).alwaysEdible().build();
+     public static final FoodProperties ROBIT_STEW_FOOD_PROPERTY =
+-            new FoodProperties.Builder().nutrition(16).saturationMod(0.75F).build();
++            new FoodProperties.Builder().nutrition(16).saturationModifier(0.75F).build();
+     public static final FoodProperties SALTED_RICE_BALL_FOOD_PROPERTY =
+-            new FoodProperties.Builder().nutrition(4).saturationMod(0.5F).effect(() -> new MobEffectInstance(ModEffects.COMFORT.get(), 300, 0), 1.0F).build();
++            new FoodProperties.Builder().nutrition(4).saturationModifier(0.5F).build();
+     public static final FoodProperties SAWDUST_HAMBURGER_FOOD_PROPERTY =
+-            new FoodProperties.Builder().nutrition(12).saturationMod(0.75F).build();
++            new FoodProperties.Builder().nutrition(12).saturationModifier(0.75F).build();
+     public static final FoodProperties SPS_PIE_FOOD_PROPERTY =
+-            new FoodProperties.Builder().nutrition(16).saturationMod(0.5F).build();
++            new FoodProperties.Builder().nutrition(16).saturationModifier(0.5F).build();
++    public static net.minecraft.world.item.component.Consumable consumable(String food) {
++        var builder = net.minecraft.world.item.component.Consumable.builder();
++        if (food.contains("SHAKE") || food.contains("DRINK")) {
++            builder.animation(net.minecraft.world.item.ItemUseAnimation.DRINK)
++                    .sound(net.minecraft.sounds.SoundEvents.GENERIC_DRINK).hasConsumeParticles(false);
++        }
++        if (food.equals("ALLOY_JELLY_FOOD_PROPERTY")) builder.consumeSeconds(0.8F);
++        if (food.equals("DT_DRINK_FOOD_PROPERTY")) builder.onConsume(new net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect(
++                new MobEffectInstance(ModEffects.NOURISHMENT, 6000, 0), 1.0F));
++        if (food.equals("SALTED_RICE_BALL_FOOD_PROPERTY")) builder.onConsume(new net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect(
++                new MobEffectInstance(ModEffects.COMFORT, 300, 0), 1.0F));
++        return builder.build();
++    }
+ }
++
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/block/AlloyJellyMedleyBlock.java b/src/main/java/com/mochi_753/mekanismdelight/common/block/AlloyJellyMedleyBlock.java
+index b70aba0..8319f15 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/block/AlloyJellyMedleyBlock.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/block/AlloyJellyMedleyBlock.java
+@@ -1,7 +1,7 @@
+ package com.mochi_753.mekanismdelight.common.block;
+ 
+ import com.mochi_753.mekanismdelight.common.compat.mekanism.MekanismDelightItems;
+-import net.minecraft.MethodsReturnNonnullByDefault;
++
+ import net.minecraft.core.BlockPos;
+ import net.minecraft.world.item.Item;
+ import net.minecraft.world.item.ItemStack;
+@@ -19,7 +19,7 @@ import java.util.Arrays;
+ import java.util.List;
+ import java.util.function.Supplier;
+ 
+-@MethodsReturnNonnullByDefault
++
+ @ParametersAreNonnullByDefault
+ public class AlloyJellyMedleyBlock extends FeastBlock {
+     public static final IntegerProperty JELLY_SERVINGS = IntegerProperty.create("servings", 0, 3);
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/compat/evolvedmekanism/EvolvedMekanismCompat.java b/src/main/java/com/mochi_753/mekanismdelight/common/compat/evolvedmekanism/EvolvedMekanismCompat.java
+index 85a4568..a395fe1 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/compat/evolvedmekanism/EvolvedMekanismCompat.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/compat/evolvedmekanism/EvolvedMekanismCompat.java
+@@ -1,14 +1,14 @@
+ package com.mochi_753.mekanismdelight.common.compat.evolvedmekanism;
+ 
+-import net.minecraftforge.eventbus.api.IEventBus;
+-import net.minecraftforge.fml.loading.FMLLoader;
++import net.neoforged.bus.api.IEventBus;
++import net.neoforged.fml.ModList;
+ 
+ public class EvolvedMekanismCompat {
+     public EvolvedMekanismCompat(IEventBus eventBus) {
+-        if (FMLLoader.getLoadingModList().getModFileById("evolvedmekanism") != null) {
++        if (ModList.get().getModFileById("evolvedmekanism") != null) {
+             EvolvedMekanismDelightItems.register(eventBus);
+             eventBus.addListener(EvolvedMekanismDelightItems::onBuildCreativeModeTabContents);
+-            if (FMLLoader.getLoadingModList().getModFileById("mekanismtools") != null) {
++            if (ModList.get().getModFileById("mekanismtools") != null && ModList.get().isLoaded("emtools")) {
+                 EvolvedMekanismToolsDelightItems.register(eventBus);
+                 eventBus.addListener(EvolvedMekanismToolsDelightItems::onBuildCreativeModeTabContents);
+             }
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/compat/evolvedmekanism/EvolvedMekanismDelightItems.java b/src/main/java/com/mochi_753/mekanismdelight/common/compat/evolvedmekanism/EvolvedMekanismDelightItems.java
+index b574701..9f0289e 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/compat/evolvedmekanism/EvolvedMekanismDelightItems.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/compat/evolvedmekanism/EvolvedMekanismDelightItems.java
+@@ -6,45 +6,41 @@ import com.mochi_753.mekanismdelight.common.item.alloy.AlloyFoodTier;
+ import com.mochi_753.mekanismdelight.common.item.alloy.AlloyJellyItem;
+ import com.mochi_753.mekanismdelight.common.item.alloy.AlloyShakeItem;
+ import com.mochi_753.mekanismdelight.common.register.MekanismDelightCreativeTab;
+-import mekanism.tools.common.material.MaterialCreator;
++
+ import net.minecraft.core.registries.Registries;
+ import net.minecraft.world.item.Item;
+ import net.minecraft.world.item.Items;
+-import net.minecraft.world.item.Tier;
+-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+-import net.minecraftforge.eventbus.api.IEventBus;
+-import net.minecraftforge.registries.DeferredRegister;
+-import net.minecraftforge.registries.RegistryObject;
+-import vectorwing.farmersdelight.common.item.KnifeItem;
++
++import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
++import net.neoforged.bus.api.IEventBus;
++import net.neoforged.neoforge.registries.DeferredRegister;
++import net.neoforged.neoforge.registries.DeferredItem;
++
+ 
+ @SuppressWarnings("unused")
+ public class EvolvedMekanismDelightItems {
+-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, MekanismDelight.MOD_ID);
+-
+-    public static final RegistryObject<Item> HYPERCHARGED_SHAKE = ITEMS.register("hypercharged_shake",
+-            () -> new AlloyShakeItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY), AlloyFoodTier.HYPERCHARGED));
+-    public static final RegistryObject<Item> SUBATOMIC_SHAKE = ITEMS.register("subatomic_shake",
+-            () -> new AlloyShakeItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY), AlloyFoodTier.SUBATOMIC));
+-    public static final RegistryObject<Item> SINGULAR_SHAKE = ITEMS.register("singular_shake",
+-            () -> new AlloyShakeItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY), AlloyFoodTier.SINGULAR));
+-    public static final RegistryObject<Item> EXOVERSAL_SHAKE = ITEMS.register("exoversal_shake",
+-            () -> new AlloyShakeItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY), AlloyFoodTier.EXOVERSAL));
+-    public static final RegistryObject<Item> CREATIVE_SHAKE = ITEMS.register("creative_shake",
+-            () -> new AlloyShakeItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY), AlloyFoodTier.CREATIVE));
+-    public static final RegistryObject<Item> HYPERCHARGED_JELLY = ITEMS.register("hypercharged_jelly",
+-            () -> new AlloyJellyItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY), AlloyFoodTier.HYPERCHARGED));
+-    public static final RegistryObject<Item> SUBATOMIC_JELLY = ITEMS.register("subatomic_jelly",
+-            () -> new AlloyJellyItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY), AlloyFoodTier.SUBATOMIC));
+-    public static final RegistryObject<Item> SINGULAR_JELLY = ITEMS.register("singular_jelly",
+-            () -> new AlloyJellyItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY), AlloyFoodTier.SINGULAR));
+-    public static final RegistryObject<Item> EXOVERSAL_JELLY = ITEMS.register("exoversal_jelly",
+-            () -> new AlloyJellyItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY), AlloyFoodTier.EXOVERSAL));
+-    public static final RegistryObject<Item> CREATIVE_JELLY = ITEMS.register("creative_jelly",
+-            () -> new AlloyJellyItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY), AlloyFoodTier.CREATIVE));
+-
+-    private static KnifeItem mekanismKnifeItem(Tier tier, MaterialCreator material) {
+-        return new KnifeItem(tier, material.getAttackDamageBonus() - 1.0F, -2.0F, new Item.Properties().durability(material.getUses()));
+-    }
++    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MekanismDelight.MOD_ID);
++
++    public static final DeferredItem<Item> HYPERCHARGED_SHAKE = ITEMS.registerItem("hypercharged_shake",
++            properties -> new AlloyShakeItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY, FoodValues.consumable("ALLOY_SHAKE_FOOD_PROPERTY")), AlloyFoodTier.HYPERCHARGED));
++    public static final DeferredItem<Item> SUBATOMIC_SHAKE = ITEMS.registerItem("subatomic_shake",
++            properties -> new AlloyShakeItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY, FoodValues.consumable("ALLOY_SHAKE_FOOD_PROPERTY")), AlloyFoodTier.SUBATOMIC));
++    public static final DeferredItem<Item> SINGULAR_SHAKE = ITEMS.registerItem("singular_shake",
++            properties -> new AlloyShakeItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY, FoodValues.consumable("ALLOY_SHAKE_FOOD_PROPERTY")), AlloyFoodTier.SINGULAR));
++    public static final DeferredItem<Item> EXOVERSAL_SHAKE = ITEMS.registerItem("exoversal_shake",
++            properties -> new AlloyShakeItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY, FoodValues.consumable("ALLOY_SHAKE_FOOD_PROPERTY")), AlloyFoodTier.EXOVERSAL));
++    public static final DeferredItem<Item> CREATIVE_SHAKE = ITEMS.registerItem("creative_shake",
++            properties -> new AlloyShakeItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY, FoodValues.consumable("ALLOY_SHAKE_FOOD_PROPERTY")), AlloyFoodTier.CREATIVE));
++    public static final DeferredItem<Item> HYPERCHARGED_JELLY = ITEMS.registerItem("hypercharged_jelly",
++            properties -> new AlloyJellyItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY, FoodValues.consumable("ALLOY_JELLY_FOOD_PROPERTY")), AlloyFoodTier.HYPERCHARGED));
++    public static final DeferredItem<Item> SUBATOMIC_JELLY = ITEMS.registerItem("subatomic_jelly",
++            properties -> new AlloyJellyItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY, FoodValues.consumable("ALLOY_JELLY_FOOD_PROPERTY")), AlloyFoodTier.SUBATOMIC));
++    public static final DeferredItem<Item> SINGULAR_JELLY = ITEMS.registerItem("singular_jelly",
++            properties -> new AlloyJellyItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY, FoodValues.consumable("ALLOY_JELLY_FOOD_PROPERTY")), AlloyFoodTier.SINGULAR));
++    public static final DeferredItem<Item> EXOVERSAL_JELLY = ITEMS.registerItem("exoversal_jelly",
++            properties -> new AlloyJellyItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY, FoodValues.consumable("ALLOY_JELLY_FOOD_PROPERTY")), AlloyFoodTier.EXOVERSAL));
++    public static final DeferredItem<Item> CREATIVE_JELLY = ITEMS.registerItem("creative_jelly",
++            properties -> new AlloyJellyItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY, FoodValues.consumable("ALLOY_JELLY_FOOD_PROPERTY")), AlloyFoodTier.CREATIVE));
+ 
+     public static void register(IEventBus eventBus) {
+         ITEMS.register(eventBus);
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/compat/evolvedmekanism/EvolvedMekanismToolsDelightItems.java b/src/main/java/com/mochi_753/mekanismdelight/common/compat/evolvedmekanism/EvolvedMekanismToolsDelightItems.java
+index f23c8ac..e455708 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/compat/evolvedmekanism/EvolvedMekanismToolsDelightItems.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/compat/evolvedmekanism/EvolvedMekanismToolsDelightItems.java
+@@ -2,31 +2,46 @@ package com.mochi_753.mekanismdelight.common.compat.evolvedmekanism;
+ 
+ import com.mochi_753.mekanismdelight.MekanismDelight;
+ import com.mochi_753.mekanismdelight.common.register.MekanismDelightCreativeTab;
+-import fr.iglee42.emtools.config.EMToolsConfig;
++
+ import mekanism.tools.common.material.MaterialCreator;
+ import net.minecraft.core.registries.Registries;
+ import net.minecraft.world.item.Item;
+-import net.minecraft.world.item.Tier;
+-import net.minecraft.world.item.Tiers;
+-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+-import net.minecraftforge.eventbus.api.IEventBus;
+-import net.minecraftforge.registries.DeferredRegister;
+-import net.minecraftforge.registries.RegistryObject;
++import net.minecraft.world.item.ToolMaterial;
++
++
++import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
++import net.neoforged.bus.api.IEventBus;
++import net.neoforged.neoforge.registries.DeferredRegister;
++import net.neoforged.neoforge.registries.DeferredItem;
+ import vectorwing.farmersdelight.common.item.KnifeItem;
+ 
+ @SuppressWarnings("unused")
+ public class EvolvedMekanismToolsDelightItems {
+-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, MekanismDelight.MOD_ID);
++    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MekanismDelight.MOD_ID);
+ 
+-    public static final RegistryObject<Item> BETTER_GOLD_KNIFE = ITEMS.register("better_gold_knife",
+-            () -> mekanismKnifeItem(Tiers.DIAMOND, EMToolsConfig.tools.betterGold));
+-    public static final RegistryObject<Item> PLASLITHERITE_KNIFE = ITEMS.register("plaslitherite_knife",
+-            () -> mekanismKnifeItem(Tiers.NETHERITE, EMToolsConfig.tools.plaslitherite));
+-    public static final RegistryObject<Item> REFINED_REDSTONE_KNIFE = ITEMS.register("refined_redstone_knife",
+-            () -> mekanismKnifeItem(Tiers.NETHERITE, EMToolsConfig.tools.refinedRedstone));
++    public static final DeferredItem<Item> BETTER_GOLD_KNIFE = ITEMS.registerItem("better_gold_knife",
++            properties -> mekanismKnifeItem(properties, ToolMaterial.DIAMOND, evolvedMaterial("betterGold")));
++    public static final DeferredItem<Item> PLASLITHERITE_KNIFE = ITEMS.registerItem("plaslitherite_knife",
++            properties -> mekanismKnifeItem(properties, ToolMaterial.NETHERITE, evolvedMaterial("plaslitherite")));
++    public static final DeferredItem<Item> REFINED_REDSTONE_KNIFE = ITEMS.registerItem("refined_redstone_knife",
++            properties -> mekanismKnifeItem(properties, ToolMaterial.NETHERITE, evolvedMaterial("refinedRedstone")));
+ 
+-    private static KnifeItem mekanismKnifeItem(Tier tier, MaterialCreator material) {
+-        return new KnifeItem(tier, material.getAttackDamageBonus() - 1.0F, -2.0F, new Item.Properties().durability(material.getUses()));
++    private static KnifeItem mekanismKnifeItem(Item.Properties properties, ToolMaterial tier, MaterialCreator material) {
++        ToolMaterial actual = new ToolMaterial(tier.incorrectBlocksForDrops(), material.getDurability(), material.getSpeed(),
++                material.getAttackDamageBonus(), material.getEnchantmentValue(), material.getRepairItems());
++        return new KnifeItem(actual, actual.applyToolProperties(properties, vectorwing.farmersdelight.common.tag.ModTags.Blocks.MINEABLE_WITH_KNIFE, tier.attackDamageBonus() - 1.0F, -2.0F, 0.0F)
++                .component(net.minecraft.core.component.DataComponents.WEAPON, new net.minecraft.world.item.component.Weapon(0)));
++    }
++
++    // Only resolved when Evolved Mekanism Tools is installed. No emtools classes on the base classpath.
++    private static MaterialCreator evolvedMaterial(String field) {
++        try {
++            Class<?> config = Class.forName("fr.iglee42.emtools.config.EMToolsConfig");
++            Object tools = config.getField("tools").get(null);
++            return (MaterialCreator) tools.getClass().getField(field).get(tools);
++        } catch (ReflectiveOperationException | ClassCastException e) {
++            throw new IllegalStateException("Unsupported Evolved Mekanism Tools material API: " + field, e);
++        }
+     }
+ 
+     public static void register(IEventBus eventBus) {
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanism/MekanismCompat.java b/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanism/MekanismCompat.java
+index 723ff0a..be6bbe0 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanism/MekanismCompat.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanism/MekanismCompat.java
+@@ -1,11 +1,11 @@
+ package com.mochi_753.mekanismdelight.common.compat.mekanism;
+ 
+-import net.minecraftforge.eventbus.api.IEventBus;
+-import net.minecraftforge.fml.loading.FMLLoader;
++import net.neoforged.bus.api.IEventBus;
++import net.neoforged.fml.ModList;
+ 
+ public class MekanismCompat {
+     public MekanismCompat(IEventBus eventBus) {
+-        if (FMLLoader.getLoadingModList().getModFileById("mekanism") != null) {
++        if (ModList.get().getModFileById("mekanism") != null) {
+             MekanismDelightBlocks.register(eventBus);
+             MekanismDelightItems.register(eventBus);
+             eventBus.addListener(MekanismDelightItems::onBuildCreativeModeTabContents);
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanism/MekanismDelightBlocks.java b/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanism/MekanismDelightBlocks.java
+index c4cbe5b..4ea271f 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanism/MekanismDelightBlocks.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanism/MekanismDelightBlocks.java
+@@ -5,15 +5,15 @@ import com.mochi_753.mekanismdelight.common.block.AlloyJellyMedleyBlock;
+ import net.minecraft.core.registries.Registries;
+ import net.minecraft.world.level.block.Block;
+ import net.minecraft.world.level.block.state.BlockBehaviour;
+-import net.minecraftforge.eventbus.api.IEventBus;
+-import net.minecraftforge.registries.DeferredRegister;
+-import net.minecraftforge.registries.RegistryObject;
++import net.neoforged.bus.api.IEventBus;
++import net.neoforged.neoforge.registries.DeferredRegister;
++import net.neoforged.neoforge.registries.DeferredBlock;
+ 
+ public class MekanismDelightBlocks {
+-    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, MekanismDelight.MOD_ID);
++    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MekanismDelight.MOD_ID);
+ 
+-    public static final RegistryObject<Block> ALLOY_JELLY_MEDLEY = BLOCKS.register("alloy_jelly_medley",
+-            () -> new AlloyJellyMedleyBlock(BlockBehaviour.Properties.of().strength(2.0F).noOcclusion()));
++    public static final DeferredBlock<Block> ALLOY_JELLY_MEDLEY = BLOCKS.registerBlock("alloy_jelly_medley",
++            properties -> new AlloyJellyMedleyBlock(properties.strength(2.0F).noOcclusion()));
+ 
+     public static void register(IEventBus eventBus) {
+         BLOCKS.register(eventBus);
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanism/MekanismDelightItems.java b/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanism/MekanismDelightItems.java
+index b4749cf..01a0e59 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanism/MekanismDelightItems.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanism/MekanismDelightItems.java
+@@ -14,51 +14,51 @@ import net.minecraft.core.registries.Registries;
+ import net.minecraft.world.item.BlockItem;
+ import net.minecraft.world.item.Item;
+ import net.minecraft.world.item.Items;
+-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+-import net.minecraftforge.eventbus.api.IEventBus;
+-import net.minecraftforge.registries.DeferredRegister;
+-import net.minecraftforge.registries.RegistryObject;
++import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
++import net.neoforged.bus.api.IEventBus;
++import net.neoforged.neoforge.registries.DeferredRegister;
++import net.neoforged.neoforge.registries.DeferredItem;
+ import vectorwing.farmersdelight.common.item.ConsumableItem;
+ 
+ @SuppressWarnings("unused")
+ public class MekanismDelightItems {
+-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, MekanismDelight.MOD_ID);
++    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MekanismDelight.MOD_ID);
+ 
+-    public static final RegistryObject<Item> ALLOY_JELLY_MEDLEY = ITEMS.register("alloy_jelly_medley",
+-            () -> new BlockItem(MekanismDelightBlocks.ALLOY_JELLY_MEDLEY.get(), new Item.Properties().craftRemainder(Items.GLASS_BOTTLE)));
++    public static final DeferredItem<Item> ALLOY_JELLY_MEDLEY = ITEMS.registerItem("alloy_jelly_medley",
++            properties -> new BlockItem(MekanismDelightBlocks.ALLOY_JELLY_MEDLEY.get(), properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE)));
+ 
+-    public static final RegistryObject<Item> FORMERLY_ROBIT = ITEMS.register("formerly_robit",
+-            () -> new Item(new Item.Properties()));
++    public static final DeferredItem<Item> FORMERLY_ROBIT = ITEMS.registerItem("formerly_robit",
++            properties -> new Item(properties));
+ 
+     // Foods
+-    public static final RegistryObject<Item> ROBIT_STEW = ITEMS.register("robit_stew",
+-            () -> new RobitStewItem(new Item.Properties().craftRemainder(Items.BOWL).stacksTo(16).food(FoodValues.ROBIT_STEW_FOOD_PROPERTY)));
+-    public static final RegistryObject<Item> INFUSED_SHAKE = ITEMS.register("infused_shake",
+-            () -> new AlloyShakeItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY), AlloyFoodTier.INFUSED));
+-    public static final RegistryObject<Item> REINFORCED_SHAKE = ITEMS.register("reinforced_shake",
+-            () -> new AlloyShakeItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY), AlloyFoodTier.REINFORCED));
+-    public static final RegistryObject<Item> ATOMIC_SHAKE = ITEMS.register("atomic_shake",
+-            () -> new AlloyShakeItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY), AlloyFoodTier.ATOMIC));
+-    public static final RegistryObject<Item> INFUSED_JELLY = ITEMS.register("infused_jelly",
+-            () -> new AlloyJellyItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY), AlloyFoodTier.INFUSED));
+-    public static final RegistryObject<Item> REINFORCED_JELLY = ITEMS.register("reinforced_jelly",
+-            () -> new AlloyJellyItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY), AlloyFoodTier.REINFORCED));
+-    public static final RegistryObject<Item> ATOMIC_JELLY = ITEMS.register("atomic_jelly",
+-            () -> new AlloyJellyItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY), AlloyFoodTier.ATOMIC));
+-    public static final RegistryObject<Item> POLONIUM_ICE_CREAM = ITEMS.register("polonium_ice_cream",
+-            () -> new RadioactiveFoodItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.POLONIUM_ICE_CREAM_FOOD_PROPERTY), 50.0));
+-    public static final RegistryObject<Item> PLUTONIUM_HAMBURGER = ITEMS.register("plutonium_hamburger",
+-            () -> new RadioactiveFoodItem(new Item.Properties().food(FoodValues.RADIATION_HAMBURGER_FOOD_PROPERTY), 50.0));
+-    public static final RegistryObject<Item> POLONIUM_HAMBURGER = ITEMS.register("polonium_hamburger",
+-            () -> new RadioactiveFoodItem(new Item.Properties().food(FoodValues.RADIATION_HAMBURGER_FOOD_PROPERTY), 50.0));
+-    public static final RegistryObject<Item> SAWDUST_HAMBURGER = ITEMS.register("sawdust_hamburger",
+-            () -> new ConsumableItem(new Item.Properties().food(FoodValues.SAWDUST_HAMBURGER_FOOD_PROPERTY)));
+-    public static final RegistryObject<Item> SALTED_RICE_BALL = ITEMS.register("salted_rice_ball",
+-            () -> new ConsumableItem(new Item.Properties().food(FoodValues.SALTED_RICE_BALL_FOOD_PROPERTY), true));
+-    public static final RegistryObject<Item> SPS_PIE = ITEMS.register("sps_pie",
+-            () -> new SPSPieItem(new Item.Properties().food(FoodValues.SPS_PIE_FOOD_PROPERTY)));
+-    public static final RegistryObject<Item> ANTIMATTER_STEW = ITEMS.register("antimatter_stew",
+-            () -> new AntimatterStewItem(new Item.Properties().craftRemainder(Items.BOWL).stacksTo(16).food(FoodValues.ANTIMATTER_STEW_FOOD_PROPERTY)));
++    public static final DeferredItem<Item> ROBIT_STEW = ITEMS.registerItem("robit_stew",
++            properties -> new RobitStewItem(properties.craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL).stacksTo(16).food(FoodValues.ROBIT_STEW_FOOD_PROPERTY, FoodValues.consumable("ROBIT_STEW_FOOD_PROPERTY"))));
++    public static final DeferredItem<Item> INFUSED_SHAKE = ITEMS.registerItem("infused_shake",
++            properties -> new AlloyShakeItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY, FoodValues.consumable("ALLOY_SHAKE_FOOD_PROPERTY")), AlloyFoodTier.INFUSED));
++    public static final DeferredItem<Item> REINFORCED_SHAKE = ITEMS.registerItem("reinforced_shake",
++            properties -> new AlloyShakeItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY, FoodValues.consumable("ALLOY_SHAKE_FOOD_PROPERTY")), AlloyFoodTier.REINFORCED));
++    public static final DeferredItem<Item> ATOMIC_SHAKE = ITEMS.registerItem("atomic_shake",
++            properties -> new AlloyShakeItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY, FoodValues.consumable("ALLOY_SHAKE_FOOD_PROPERTY")), AlloyFoodTier.ATOMIC));
++    public static final DeferredItem<Item> INFUSED_JELLY = ITEMS.registerItem("infused_jelly",
++            properties -> new AlloyJellyItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY, FoodValues.consumable("ALLOY_JELLY_FOOD_PROPERTY")), AlloyFoodTier.INFUSED));
++    public static final DeferredItem<Item> REINFORCED_JELLY = ITEMS.registerItem("reinforced_jelly",
++            properties -> new AlloyJellyItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY, FoodValues.consumable("ALLOY_JELLY_FOOD_PROPERTY")), AlloyFoodTier.REINFORCED));
++    public static final DeferredItem<Item> ATOMIC_JELLY = ITEMS.registerItem("atomic_jelly",
++            properties -> new AlloyJellyItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY, FoodValues.consumable("ALLOY_JELLY_FOOD_PROPERTY")), AlloyFoodTier.ATOMIC));
++    public static final DeferredItem<Item> POLONIUM_ICE_CREAM = ITEMS.registerItem("polonium_ice_cream",
++            properties -> new RadioactiveFoodItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.POLONIUM_ICE_CREAM_FOOD_PROPERTY, FoodValues.consumable("POLONIUM_ICE_CREAM_FOOD_PROPERTY")), 50.0));
++    public static final DeferredItem<Item> PLUTONIUM_HAMBURGER = ITEMS.registerItem("plutonium_hamburger",
++            properties -> new RadioactiveFoodItem(properties.food(FoodValues.RADIATION_HAMBURGER_FOOD_PROPERTY, FoodValues.consumable("RADIATION_HAMBURGER_FOOD_PROPERTY")), 50.0));
++    public static final DeferredItem<Item> POLONIUM_HAMBURGER = ITEMS.registerItem("polonium_hamburger",
++            properties -> new RadioactiveFoodItem(properties.food(FoodValues.RADIATION_HAMBURGER_FOOD_PROPERTY, FoodValues.consumable("RADIATION_HAMBURGER_FOOD_PROPERTY")), 50.0));
++    public static final DeferredItem<Item> SAWDUST_HAMBURGER = ITEMS.registerItem("sawdust_hamburger",
++            properties -> new ConsumableItem(properties.food(FoodValues.SAWDUST_HAMBURGER_FOOD_PROPERTY, FoodValues.consumable("SAWDUST_HAMBURGER_FOOD_PROPERTY"))));
++    public static final DeferredItem<Item> SALTED_RICE_BALL = ITEMS.registerItem("salted_rice_ball",
++            properties -> new ConsumableItem(properties.food(FoodValues.SALTED_RICE_BALL_FOOD_PROPERTY, FoodValues.consumable("SALTED_RICE_BALL_FOOD_PROPERTY")), true));
++    public static final DeferredItem<Item> SPS_PIE = ITEMS.registerItem("sps_pie",
++            properties -> new SPSPieItem(properties.food(FoodValues.SPS_PIE_FOOD_PROPERTY, FoodValues.consumable("SPS_PIE_FOOD_PROPERTY"))));
++    public static final DeferredItem<Item> ANTIMATTER_STEW = ITEMS.registerItem("antimatter_stew",
++            properties -> new AntimatterStewItem(properties.craftRemainder(Items.BOWL).usingConvertsTo(Items.BOWL).stacksTo(16).food(FoodValues.ANTIMATTER_STEW_FOOD_PROPERTY, FoodValues.consumable("ANTIMATTER_STEW_FOOD_PROPERTY"))));
+ 
+     public static void register(IEventBus eventBus) {
+         ITEMS.register(eventBus);
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanism_extras/MekanismExtrasCompat.java b/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanism_extras/MekanismExtrasCompat.java
+index f6acf71..f4b55bc 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanism_extras/MekanismExtrasCompat.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanism_extras/MekanismExtrasCompat.java
+@@ -1,11 +1,11 @@
+ package com.mochi_753.mekanismdelight.common.compat.mekanism_extras;
+ 
+-import net.minecraftforge.eventbus.api.IEventBus;
+-import net.minecraftforge.fml.loading.FMLLoader;
++import net.neoforged.bus.api.IEventBus;
++import net.neoforged.fml.ModList;
+ 
+ public class MekanismExtrasCompat {
+     public MekanismExtrasCompat(IEventBus eventBus) {
+-        if (FMLLoader.getLoadingModList().getModFileById("mekanism_extras") != null) {
++        if (ModList.get().getModFileById("mekanism_extras") != null) {
+             MekanismExtrasDelightItems.register(eventBus);
+             eventBus.addListener(MekanismExtrasDelightItems::onBuildCreativeModeTabContents);
+         }
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanism_extras/MekanismExtrasDelightItems.java b/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanism_extras/MekanismExtrasDelightItems.java
+index 6819a10..07d4dad 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanism_extras/MekanismExtrasDelightItems.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanism_extras/MekanismExtrasDelightItems.java
+@@ -9,32 +9,32 @@ import com.mochi_753.mekanismdelight.common.register.MekanismDelightCreativeTab;
+ import net.minecraft.core.registries.Registries;
+ import net.minecraft.world.item.Item;
+ import net.minecraft.world.item.Items;
+-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+-import net.minecraftforge.eventbus.api.IEventBus;
+-import net.minecraftforge.registries.DeferredRegister;
+-import net.minecraftforge.registries.RegistryObject;
++import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
++import net.neoforged.bus.api.IEventBus;
++import net.neoforged.neoforge.registries.DeferredRegister;
++import net.neoforged.neoforge.registries.DeferredItem;
+ 
+ @SuppressWarnings("unused")
+ public class MekanismExtrasDelightItems {
+-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, MekanismDelight.MOD_ID);
++    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MekanismDelight.MOD_ID);
+ 
+-    public static final RegistryObject<Item> RADIANCE_SHAKE = ITEMS.register("radiance_shake",
+-            () -> new AlloyShakeItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY), AlloyFoodTier.RADIANCE));
+-    public static final RegistryObject<Item> THERMONUCLEAR_SHAKE = ITEMS.register("thermonuclear_shake",
+-            () -> new AlloyShakeItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY), AlloyFoodTier.THERMONUCLEAR));
+-    public static final RegistryObject<Item> SHINING_SHAKE = ITEMS.register("shining_shake",
+-            () -> new AlloyShakeItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY), AlloyFoodTier.SHINING));
+-    public static final RegistryObject<Item> SPECTRUM_SHAKE = ITEMS.register("spectrum_shake",
+-            () -> new AlloyShakeItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY), AlloyFoodTier.SPECTRUM));
++    public static final DeferredItem<Item> RADIANCE_SHAKE = ITEMS.registerItem("radiance_shake",
++            properties -> new AlloyShakeItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY, FoodValues.consumable("ALLOY_SHAKE_FOOD_PROPERTY")), AlloyFoodTier.RADIANCE));
++    public static final DeferredItem<Item> THERMONUCLEAR_SHAKE = ITEMS.registerItem("thermonuclear_shake",
++            properties -> new AlloyShakeItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY, FoodValues.consumable("ALLOY_SHAKE_FOOD_PROPERTY")), AlloyFoodTier.THERMONUCLEAR));
++    public static final DeferredItem<Item> SHINING_SHAKE = ITEMS.registerItem("shining_shake",
++            properties -> new AlloyShakeItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY, FoodValues.consumable("ALLOY_SHAKE_FOOD_PROPERTY")), AlloyFoodTier.SHINING));
++    public static final DeferredItem<Item> SPECTRUM_SHAKE = ITEMS.registerItem("spectrum_shake",
++            properties -> new AlloyShakeItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_SHAKE_FOOD_PROPERTY, FoodValues.consumable("ALLOY_SHAKE_FOOD_PROPERTY")), AlloyFoodTier.SPECTRUM));
+ 
+-    public static final RegistryObject<Item> RADIANCE_JELLY = ITEMS.register("radiance_jelly",
+-            () -> new AlloyJellyItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY), AlloyFoodTier.RADIANCE));
+-    public static final RegistryObject<Item> THERMONUCLEAR_JELLY = ITEMS.register("thermonuclear_jelly",
+-            () -> new AlloyJellyItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY), AlloyFoodTier.THERMONUCLEAR));
+-    public static final RegistryObject<Item> SHINING_JELLY = ITEMS.register("shining_jelly",
+-            () -> new AlloyJellyItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY), AlloyFoodTier.SHINING));
+-    public static final RegistryObject<Item> SPECTRUM_JELLY = ITEMS.register("spectrum_jelly",
+-            () -> new AlloyJellyItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY), AlloyFoodTier.SPECTRUM));
++    public static final DeferredItem<Item> RADIANCE_JELLY = ITEMS.registerItem("radiance_jelly",
++            properties -> new AlloyJellyItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY, FoodValues.consumable("ALLOY_JELLY_FOOD_PROPERTY")), AlloyFoodTier.RADIANCE));
++    public static final DeferredItem<Item> THERMONUCLEAR_JELLY = ITEMS.registerItem("thermonuclear_jelly",
++            properties -> new AlloyJellyItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY, FoodValues.consumable("ALLOY_JELLY_FOOD_PROPERTY")), AlloyFoodTier.THERMONUCLEAR));
++    public static final DeferredItem<Item> SHINING_JELLY = ITEMS.registerItem("shining_jelly",
++            properties -> new AlloyJellyItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY, FoodValues.consumable("ALLOY_JELLY_FOOD_PROPERTY")), AlloyFoodTier.SHINING));
++    public static final DeferredItem<Item> SPECTRUM_JELLY = ITEMS.registerItem("spectrum_jelly",
++            properties -> new AlloyJellyItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.ALLOY_JELLY_FOOD_PROPERTY, FoodValues.consumable("ALLOY_JELLY_FOOD_PROPERTY")), AlloyFoodTier.SPECTRUM));
+ 
+     public static void register(IEventBus eventBus) {
+         ITEMS.register(eventBus);
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismgenerators/MekanismGeneratorsCompat.java b/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismgenerators/MekanismGeneratorsCompat.java
+index 41ad9d7..d7a9638 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismgenerators/MekanismGeneratorsCompat.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismgenerators/MekanismGeneratorsCompat.java
+@@ -1,11 +1,11 @@
+ package com.mochi_753.mekanismdelight.common.compat.mekanismgenerators;
+ 
+-import net.minecraftforge.eventbus.api.IEventBus;
+-import net.minecraftforge.fml.loading.FMLLoader;
++import net.neoforged.bus.api.IEventBus;
++import net.neoforged.fml.ModList;
+ 
+ public class MekanismGeneratorsCompat {
+     public MekanismGeneratorsCompat(IEventBus eventBus) {
+-        if (FMLLoader.getLoadingModList().getModFileById("mekanismgenerators") != null) {
++        if (ModList.get().getModFileById("mekanismgenerators") != null) {
+             MekanismGeneratorsDelightItems.register(eventBus);
+             eventBus.addListener(MekanismGeneratorsDelightItems::onBuildCreativeModeTabContents);
+         }
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismgenerators/MekanismGeneratorsDelightItems.java b/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismgenerators/MekanismGeneratorsDelightItems.java
+index fe2c7bd..1de5472 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismgenerators/MekanismGeneratorsDelightItems.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismgenerators/MekanismGeneratorsDelightItems.java
+@@ -7,20 +7,20 @@ import com.mochi_753.mekanismdelight.common.register.MekanismDelightCreativeTab;
+ import net.minecraft.core.registries.Registries;
+ import net.minecraft.world.item.Item;
+ import net.minecraft.world.item.Items;
+-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+-import net.minecraftforge.eventbus.api.IEventBus;
+-import net.minecraftforge.registries.DeferredRegister;
+-import net.minecraftforge.registries.RegistryObject;
++import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
++import net.neoforged.bus.api.IEventBus;
++import net.neoforged.neoforge.registries.DeferredRegister;
++import net.neoforged.neoforge.registries.DeferredItem;
+ import vectorwing.farmersdelight.common.item.DrinkableItem;
+ 
+ @SuppressWarnings("unused")
+ public class MekanismGeneratorsDelightItems {
+-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, MekanismDelight.MOD_ID);
++    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MekanismDelight.MOD_ID);
+ 
+-    public static final RegistryObject<Item> FISSION_FUEL_DRINK = ITEMS.register("fissile_fuel_drink",
+-            () -> new RadioactiveDrinkItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16), 20));
+-    public static final RegistryObject<Item> DT_DRINK = ITEMS.register("dt_drink",
+-            () -> new DrinkableItem(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.DT_DRINK_FOOD_PROPERTY), true));
++    public static final DeferredItem<Item> FISSION_FUEL_DRINK = ITEMS.registerItem("fissile_fuel_drink",
++            properties -> new RadioactiveDrinkItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).component(net.minecraft.core.component.DataComponents.CONSUMABLE, FoodValues.consumable("FISSILE_DRINK")), 20));
++    public static final DeferredItem<Item> DT_DRINK = ITEMS.registerItem("dt_drink",
++            properties -> new DrinkableItem(properties.craftRemainder(Items.GLASS_BOTTLE).usingConvertsTo(Items.GLASS_BOTTLE).stacksTo(16).food(FoodValues.DT_DRINK_FOOD_PROPERTY, FoodValues.consumable("DT_DRINK_FOOD_PROPERTY")), true));
+ 
+     public static void register(IEventBus eventBus) {
+         ITEMS.register(eventBus);
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismtools/MekanismToolsCompat.java b/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismtools/MekanismToolsCompat.java
+index ff5e72e..28b82b9 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismtools/MekanismToolsCompat.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismtools/MekanismToolsCompat.java
+@@ -1,11 +1,11 @@
+ package com.mochi_753.mekanismdelight.common.compat.mekanismtools;
+ 
+-import net.minecraftforge.eventbus.api.IEventBus;
+-import net.minecraftforge.fml.loading.FMLLoader;
++import net.neoforged.bus.api.IEventBus;
++import net.neoforged.fml.ModList;
+ 
+ public class MekanismToolsCompat {
+     public MekanismToolsCompat(IEventBus eventBus) {
+-        if (FMLLoader.getLoadingModList().getModFileById("mekanismtools") != null) {
++        if (ModList.get().getModFileById("mekanismtools") != null) {
+             MekanismToolsDelightItems.register(eventBus);
+             eventBus.addListener(MekanismToolsDelightItems::onBuildCreativeModeTabContents);
+         }
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismtools/MekanismToolsDelightItems.java b/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismtools/MekanismToolsDelightItems.java
+index 299694a..2875dc0 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismtools/MekanismToolsDelightItems.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/compat/mekanismtools/MekanismToolsDelightItems.java
+@@ -6,33 +6,37 @@ import mekanism.tools.common.config.MekanismToolsConfig;
+ import mekanism.tools.common.material.MaterialCreator;
+ import net.minecraft.core.registries.Registries;
+ import net.minecraft.world.item.Item;
+-import net.minecraft.world.item.Tier;
+-import net.minecraft.world.item.Tiers;
+-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+-import net.minecraftforge.eventbus.api.IEventBus;
+-import net.minecraftforge.registries.DeferredRegister;
+-import net.minecraftforge.registries.RegistryObject;
++import net.minecraft.world.item.ToolMaterial;
++
++
++import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
++import net.neoforged.bus.api.IEventBus;
++import net.neoforged.neoforge.registries.DeferredRegister;
++import net.neoforged.neoforge.registries.DeferredItem;
+ import vectorwing.farmersdelight.common.item.KnifeItem;
+ 
+ @SuppressWarnings("unused")
+ public class MekanismToolsDelightItems {
+-    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, MekanismDelight.MOD_ID);
+-
+-    public static final RegistryObject<Item> BRONZE_KNIFE = ITEMS.register("bronze_knife",
+-            () -> mekanismKnifeItem(Tiers.IRON, MekanismToolsConfig.tools.bronze));
+-    public static final RegistryObject<Item> LAPIS_LAZULI_KNIFE = ITEMS.register("lapis_lazuli_knife",
+-            () -> mekanismKnifeItem(Tiers.STONE, MekanismToolsConfig.tools.lapisLazuli));
+-    public static final RegistryObject<Item> OSMIUM_KNIFE = ITEMS.register("osmium_knife",
+-            () -> mekanismKnifeItem(Tiers.IRON, MekanismToolsConfig.tools.osmium));
+-    public static final RegistryObject<Item> REFINED_GLOWSTONE_KNIFE = ITEMS.register("refined_glowstone_knife",
+-            () -> mekanismKnifeItem(Tiers.DIAMOND, MekanismToolsConfig.tools.refinedGlowstone));
+-    public static final RegistryObject<Item> REFINED_OBSIDIAN_KNIFE = ITEMS.register("refined_obsidian_knife",
+-            () -> mekanismKnifeItem(Tiers.NETHERITE, MekanismToolsConfig.tools.refinedObsidian));
+-    public static final RegistryObject<Item> STEEL_KNIFE = ITEMS.register("steel_knife",
+-            () -> mekanismKnifeItem(Tiers.DIAMOND, MekanismToolsConfig.tools.steel));
+-
+-    private static KnifeItem mekanismKnifeItem(Tier tier, MaterialCreator material) {
+-        return new KnifeItem(tier, material.getAttackDamageBonus() - 1.0F, -2.0F, new Item.Properties().durability(material.getUses()));
++    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MekanismDelight.MOD_ID);
++
++    public static final DeferredItem<Item> BRONZE_KNIFE = ITEMS.registerItem("bronze_knife",
++            properties -> mekanismKnifeItem(properties, ToolMaterial.IRON, MekanismToolsConfig.materials.bronze));
++    public static final DeferredItem<Item> LAPIS_LAZULI_KNIFE = ITEMS.registerItem("lapis_lazuli_knife",
++            properties -> mekanismKnifeItem(properties, ToolMaterial.STONE, MekanismToolsConfig.materials.lapisLazuli));
++    public static final DeferredItem<Item> OSMIUM_KNIFE = ITEMS.registerItem("osmium_knife",
++            properties -> mekanismKnifeItem(properties, ToolMaterial.IRON, MekanismToolsConfig.materials.osmium));
++    public static final DeferredItem<Item> REFINED_GLOWSTONE_KNIFE = ITEMS.registerItem("refined_glowstone_knife",
++            properties -> mekanismKnifeItem(properties, ToolMaterial.DIAMOND, MekanismToolsConfig.materials.refinedGlowstone));
++    public static final DeferredItem<Item> REFINED_OBSIDIAN_KNIFE = ITEMS.registerItem("refined_obsidian_knife",
++            properties -> mekanismKnifeItem(properties, ToolMaterial.NETHERITE, MekanismToolsConfig.materials.refinedObsidian));
++    public static final DeferredItem<Item> STEEL_KNIFE = ITEMS.registerItem("steel_knife",
++            properties -> mekanismKnifeItem(properties, ToolMaterial.DIAMOND, MekanismToolsConfig.materials.steel));
++
++    private static KnifeItem mekanismKnifeItem(Item.Properties properties, ToolMaterial tier, MaterialCreator material) {
++        ToolMaterial actual = new ToolMaterial(tier.incorrectBlocksForDrops(), material.getDurability(), material.getSpeed(),
++                material.getAttackDamageBonus(), material.getEnchantmentValue(), material.getRepairItems());
++        return new KnifeItem(actual, actual.applyToolProperties(properties, vectorwing.farmersdelight.common.tag.ModTags.Blocks.MINEABLE_WITH_KNIFE, tier.attackDamageBonus() - 1.0F, -2.0F, 0.0F)
++                .component(net.minecraft.core.component.DataComponents.WEAPON, new net.minecraft.world.item.component.Weapon(0)));
+     }
+ 
+     public static void register(IEventBus eventBus) {
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/item/RadioactiveDrinkItem.java b/src/main/java/com/mochi_753/mekanismdelight/common/item/RadioactiveDrinkItem.java
+index 34e1072..58dcb03 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/item/RadioactiveDrinkItem.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/item/RadioactiveDrinkItem.java
+@@ -25,12 +25,13 @@ public class RadioactiveDrinkItem extends DrinkableItem {
+ 
+     @Override
+     public void affectConsumer(ItemStack stack, Level level, LivingEntity consumer) {
+-        consumer.getCapability(Capabilities.RADIATION_ENTITY).ifPresent(c -> c.radiate(this.radiationDose));
++        var radiation = consumer.getCapability(Capabilities.RADIATION_ENTITY);
++        if (radiation != null) radiation.radiate(this.radiationDose);
+     }
+ 
+     @Override
+-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag isAdvanced) {
++    public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag isAdvanced) {
+         MutableComponent component = Component.translatable("tooltip.mekanismdelight.radioactive_food");
+-        tooltip.add(component.withStyle(ChatFormatting.RED));
++        tooltip.accept(component.withStyle(ChatFormatting.RED));
+     }
+ }
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/item/RadioactiveFoodItem.java b/src/main/java/com/mochi_753/mekanismdelight/common/item/RadioactiveFoodItem.java
+index 42c996c..8af0ffc 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/item/RadioactiveFoodItem.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/item/RadioactiveFoodItem.java
+@@ -25,12 +25,13 @@ public class RadioactiveFoodItem extends ConsumableItem {
+ 
+     @Override
+     public void affectConsumer(ItemStack stack, Level level, LivingEntity consumer) {
+-        consumer.getCapability(Capabilities.RADIATION_ENTITY).ifPresent(c -> c.radiate(this.radiationDose));
++        var radiation = consumer.getCapability(Capabilities.RADIATION_ENTITY);
++        if (radiation != null) radiation.radiate(this.radiationDose);
+     }
+ 
+     @Override
+-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag isAdvanced) {
++    public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag isAdvanced) {
+         MutableComponent component = Component.translatable("tooltip.mekanismdelight.radioactive_food");
+-        tooltip.add(component.withStyle(ChatFormatting.RED));
++        tooltip.accept(component.withStyle(ChatFormatting.RED));
+     }
+ }
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/item/RobitStewItem.java b/src/main/java/com/mochi_753/mekanismdelight/common/item/RobitStewItem.java
+index dad689b..245f7d8 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/item/RobitStewItem.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/item/RobitStewItem.java
+@@ -15,6 +15,6 @@ public class RobitStewItem extends ConsumableItem {
+ 
+     @Override
+     public void affectConsumer(ItemStack stack, Level level, LivingEntity consumer) {
+-        consumer.hurt(consumer.damageSources().starve(), 2.0F);
++        if (level instanceof net.minecraft.server.level.ServerLevel server) consumer.hurtServer(server, consumer.damageSources().starve(), 2.0F);
+     }
+ }
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/item/SPSPieItem.java b/src/main/java/com/mochi_753/mekanismdelight/common/item/SPSPieItem.java
+index a4f7d3b..f318973 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/item/SPSPieItem.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/item/SPSPieItem.java
+@@ -25,7 +25,7 @@ public class SPSPieItem extends ConsumableItem {
+     @Override
+     public @NotNull ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity consumer) {
+         // 今だけ！1%の確率で反物質ペレットが手に入るおまけ付き！
+-        if (consumer instanceof Player player && level.getRandom().nextInt(100) == 0) {
++        if (!level.isClientSide() && consumer instanceof Player player && level.getRandom().nextInt(100) == 0) {
+             ItemStack antimatterPelletItem = new ItemStack(MekanismItems.ANTIMATTER_PELLET.get());
+             if (!player.getInventory().add(antimatterPelletItem)) {
+                 player.drop(antimatterPelletItem, false);
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/item/alloy/AlloyJellyItem.java b/src/main/java/com/mochi_753/mekanismdelight/common/item/alloy/AlloyJellyItem.java
+index 919ebbf..6349f1f 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/item/alloy/AlloyJellyItem.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/item/alloy/AlloyJellyItem.java
+@@ -21,7 +21,7 @@ public class AlloyJellyItem extends ConsumableItem {
+     @SuppressWarnings("DuplicateBranchesInSwitch")
+     @Override
+     public @NotNull Component getName(ItemStack pStack) {
+-        MutableComponent component = (MutableComponent) super.getName(pStack);
++        MutableComponent component = super.getName(pStack).copy();
+         return component.withStyle(style -> switch (this.tier) {
+             // Mekanism
+             case INFUSED -> style.withColor(ChatFormatting.YELLOW);
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/item/alloy/AlloyShakeItem.java b/src/main/java/com/mochi_753/mekanismdelight/common/item/alloy/AlloyShakeItem.java
+index c283aed..c1b3eb0 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/item/alloy/AlloyShakeItem.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/item/alloy/AlloyShakeItem.java
+@@ -11,8 +11,6 @@ import net.minecraft.world.item.ItemStack;
+ import net.minecraft.world.item.Items;
+ import net.minecraft.world.item.TooltipFlag;
+ import net.minecraft.world.level.Level;
+-import net.minecraftforge.common.MinecraftForge;
+-import net.minecraftforge.event.entity.living.MobEffectEvent;
+ import org.jetbrains.annotations.NotNull;
+ import org.jetbrains.annotations.Nullable;
+ import vectorwing.farmersdelight.common.Configuration;
+@@ -36,11 +34,11 @@ public class AlloyShakeItem extends DrinkableItem {
+     @Override
+     public void affectConsumer(ItemStack stack, Level level, LivingEntity consumer) {
+         Iterator<MobEffectInstance> effectIterator = consumer.getActiveEffects().iterator();
+-        ArrayList<MobEffect> compatibleEffects = new ArrayList<>();
++        ArrayList<net.minecraft.core.Holder<MobEffect>> compatibleEffects = new ArrayList<>();
+ 
+         while (effectIterator.hasNext()) {
+             MobEffectInstance effect = effectIterator.next();
+-            if (effect.getEffect().getCategory().equals(MobEffectCategory.HARMFUL) && effect.isCurativeItem(new ItemStack(Items.MILK_BUCKET))) {
++            if (effect.getEffect().value().getCategory().equals(MobEffectCategory.HARMFUL)) {
+                 compatibleEffects.add(effect.getEffect());
+             }
+         }
+@@ -57,19 +55,19 @@ public class AlloyShakeItem extends DrinkableItem {
+         };
+ 
+         for (int i = 0; i < removalEffectsCount && !compatibleEffects.isEmpty(); i++) {
+-            int effectIndex = level.random.nextInt(compatibleEffects.size());
+-            MobEffect effect = compatibleEffects.remove(effectIndex);
++            int effectIndex = level.getRandom().nextInt(compatibleEffects.size());
++            net.minecraft.core.Holder<MobEffect> effect = compatibleEffects.remove(effectIndex);
+             MobEffectInstance effectInstance = consumer.getEffect(effect);
+ 
+-            if (effectInstance != null && !MinecraftForge.EVENT_BUS.post(new MobEffectEvent.Remove(consumer, effectInstance))) {
++            if (effectInstance != null) {
+                 consumer.removeEffect(effectInstance.getEffect());
+             }
+         }
+     }
+ 
+     @Override
+-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag isAdvanced) {
+-        if (Configuration.FOOD_EFFECT_TOOLTIP.get()) {
++    public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag isAdvanced) {
++        if (Configuration.ENABLE_FOOD_EFFECT_TOOLTIP.get()) {
+             MutableComponent component = switch (this.tier) {
+                 case INFUSED -> Component.translatable("tooltip.mekanismdelight.alloy_shake.1");
+                 case REINFORCED -> Component.translatable("tooltip.mekanismdelight.alloy_shake.2");
+@@ -80,14 +78,14 @@ public class AlloyShakeItem extends DrinkableItem {
+                 case SHINING, SINGULAR -> Component.translatable("tooltip.mekanismdelight.alloy_shake.10");
+                 case SPECTRUM, EXOVERSAL, CREATIVE -> Component.translatable("tooltip.mekanismdelight.alloy_shake.all");
+             };
+-            tooltip.add(component.withStyle(ChatFormatting.BLUE));
++            tooltip.accept(component.withStyle(ChatFormatting.BLUE));
+         }
+     }
+ 
+     @SuppressWarnings("DuplicateBranchesInSwitch")
+     @Override
+     public @NotNull Component getName(ItemStack pStack) {
+-        MutableComponent component = (MutableComponent) super.getName(pStack);
++        MutableComponent component = super.getName(pStack).copy();
+         return component.withStyle(style -> switch (this.tier) {
+             // Mekanism
+             case INFUSED -> style.withColor(ChatFormatting.YELLOW);
+diff --git a/src/main/java/com/mochi_753/mekanismdelight/common/register/MekanismDelightCreativeTab.java b/src/main/java/com/mochi_753/mekanismdelight/common/register/MekanismDelightCreativeTab.java
+index 7cdc122..842594a 100644
+--- a/src/main/java/com/mochi_753/mekanismdelight/common/register/MekanismDelightCreativeTab.java
++++ b/src/main/java/com/mochi_753/mekanismdelight/common/register/MekanismDelightCreativeTab.java
+@@ -6,17 +6,17 @@ import net.minecraft.core.registries.Registries;
+ import net.minecraft.network.chat.Component;
+ import net.minecraft.world.item.CreativeModeTab;
+ import net.minecraft.world.item.ItemStack;
+-import net.minecraftforge.eventbus.api.IEventBus;
+-import net.minecraftforge.registries.DeferredRegister;
+-import net.minecraftforge.registries.RegistryObject;
++import net.neoforged.bus.api.IEventBus;
++import net.neoforged.neoforge.registries.DeferredRegister;
++import net.neoforged.neoforge.registries.DeferredHolder;
+ 
+ public class MekanismDelightCreativeTab {
+     private static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MekanismDelight.MOD_ID);
+ 
+-    public static final RegistryObject<CreativeModeTab> TAB_MEKANISM_DELIGHT = CREATIVE_MODE_TABS.register(MekanismDelight.MOD_ID,
++    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB_MEKANISM_DELIGHT = CREATIVE_MODE_TABS.register(MekanismDelight.MOD_ID,
+             () -> CreativeModeTab.builder()
+                     .title(Component.translatable("itemGroup.mekanismdelight"))
+-                    .icon(() -> new ItemStack(MekanismDelightItems.POLONIUM_HAMBURGER.get()))
++                    .icon(() -> new ItemStack(net.neoforged.fml.ModList.get().isLoaded("mekanism") ? MekanismDelightItems.POLONIUM_HAMBURGER.get() : net.minecraft.world.item.Items.GLASS_BOTTLE))
+                     .build());
+ 
+     public static void register(IEventBus eventBus) {
+diff --git a/src/main/resources/META-INF/mods.toml b/src/main/resources/META-INF/mods.toml
+deleted file mode 100644
+index c40d64a..0000000
+--- a/src/main/resources/META-INF/mods.toml
++++ /dev/null
+@@ -1,76 +0,0 @@
+-modLoader = "javafml"
+-loaderVersion = "${loader_version_range}"
+-license = "${mod_license}"
+-
+-[[mods]]
+-modId = "${mod_id}"
+-version = "${mod_version}"
+-displayName = "${mod_name}"
+-authors = "${mod_authors}"
+-description = '''${mod_description}'''
+-logoFile = "logo.png"
+-logoBlur = false
+-credits = "This mod includes code and assets from Mekanism, Mekanism Extras, Evolved Mekanism and Farmer's Delight, which are also licensed under the MIT License. Special thanks to the developers of these excellent mods."
+-
+-[[dependencies.${ mod_id }]]
+-modId = "forge"
+-mandatory = true
+-versionRange = "${forge_version_range}"
+-ordering = "NONE"
+-side = "BOTH"
+-
+-[[dependencies.${ mod_id }]]
+-modId = "minecraft"
+-mandatory = true
+-versionRange = "${minecraft_version_range}"
+-ordering = "NONE"
+-side = "BOTH"
+-
+-[[dependencies.${ mod_id }]]
+-modId = "farmersdelight"
+-mandatory = true
+-versionRange = "${farmers_delight_version_range}"
+-ordering = "NONE"
+-side = "BOTH"
+-
+-[[dependencies.${ mod_id }]]
+-modId = "mekanism"
+-mandatory = false
+-versionRange = "${mekanism_version_range}"
+-ordering = "NONE"
+-side = "BOTH"
+-
+-[[dependencies.${ mod_id }]]
+-modId = "mekanismadditions"
+-mandatory = false
+-versionRange = "${mekanism_version_range}"
+-ordering = "NONE"
+-side = "BOTH"
+-
+-[[dependencies.${ mod_id }]]
+-modId = "mekanismgenerators"
+-mandatory = false
+-versionRange = "${mekanism_version_range}"
+-ordering = "NONE"
+-side = "BOTH"
+-
+-[[dependencies.${ mod_id }]]
+-modId = "mekanismtools"
+-mandatory = false
+-versionRange = "${mekanism_version_range}"
+-ordering = "NONE"
+-side = "BOTH"
+-
+-[[dependencies.${ mod_id }]]
+-modId = "mekanism_extras"
+-mandatory = false
+-versionRange = "[1.4,)"
+-ordering = "NONE"
+-side = "BOTH"
+-
+-[[dependencies.${ mod_id }]]
+-modId = "evolvedmekanism"
+-mandatory = false
+-versionRange = "[1.2,)"
+-ordering = "NONE"
+-side = "BOTH"
+\ No newline at end of file
+diff --git a/src/main/resources/META-INF/neoforge.mods.toml b/src/main/resources/META-INF/neoforge.mods.toml
+new file mode 100644
+index 0000000..dea9cb1
+--- /dev/null
++++ b/src/main/resources/META-INF/neoforge.mods.toml
+@@ -0,0 +1,73 @@
++modLoader="javafml"
++loaderVersion="[11,)"
++license="MIT"
++[[mods]]
++modId="mekanismdelight"
++version="1.1.3-26.1.2-port.1"
++displayName="MekanismDelight"
++authors="mochi-753"
++description="Integration foods and knives for Farmer's Delight and Mekanism."
++logoFile="logo.png"
++
++[[dependencies.mekanismdelight]]
++modId="neoforge"
++type="required"
++versionRange="[26.1.2.122,26.2)"
++ordering="AFTER"
++side="BOTH"
++
++[[dependencies.mekanismdelight]]
++modId="minecraft"
++type="required"
++versionRange="[26.1.2,26.1.3)"
++ordering="AFTER"
++side="BOTH"
++
++[[dependencies.mekanismdelight]]
++modId="farmersdelight"
++type="required"
++versionRange="[1.3.3,)"
++ordering="AFTER"
++side="BOTH"
++
++[[dependencies.mekanismdelight]]
++modId="mekanism"
++type="optional"
++versionRange="[10.8,)"
++ordering="AFTER"
++side="BOTH"
++
++[[dependencies.mekanismdelight]]
++modId="mekanismtools"
++type="optional"
++versionRange="[10.8,)"
++ordering="AFTER"
++side="BOTH"
++
++[[dependencies.mekanismdelight]]
++modId="mekanismgenerators"
++type="optional"
++versionRange="[10.8,)"
++ordering="AFTER"
++side="BOTH"
++
++[[dependencies.mekanismdelight]]
++modId="mekanism_extras"
++type="optional"
++versionRange=""
++ordering="AFTER"
++side="BOTH"
++
++[[dependencies.mekanismdelight]]
++modId="evolvedmekanism"
++type="optional"
++versionRange=""
++ordering="AFTER"
++side="BOTH"
++
++[[dependencies.mekanismdelight]]
++modId="emtools"
++type="optional"
++versionRange=""
++ordering="AFTER"
++side="BOTH"
+diff --git a/src/main/resources/assets/mekanismdelight/items/alloy_jelly_medley.json b/src/main/resources/assets/mekanismdelight/items/alloy_jelly_medley.json
+new file mode 100644
+index 0000000..3433a27
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/alloy_jelly_medley.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/alloy_jelly_medley"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/antimatter_stew.json b/src/main/resources/assets/mekanismdelight/items/antimatter_stew.json
+new file mode 100644
+index 0000000..bcbd5f5
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/antimatter_stew.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/antimatter_stew"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/atomic_jelly.json b/src/main/resources/assets/mekanismdelight/items/atomic_jelly.json
+new file mode 100644
+index 0000000..13910f3
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/atomic_jelly.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/atomic_jelly"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/atomic_shake.json b/src/main/resources/assets/mekanismdelight/items/atomic_shake.json
+new file mode 100644
+index 0000000..a54f8c6
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/atomic_shake.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/atomic_shake"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/better_gold_knife.json b/src/main/resources/assets/mekanismdelight/items/better_gold_knife.json
+new file mode 100644
+index 0000000..320e8fc
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/better_gold_knife.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/better_gold_knife"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/bronze_knife.json b/src/main/resources/assets/mekanismdelight/items/bronze_knife.json
+new file mode 100644
+index 0000000..dd44c59
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/bronze_knife.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/bronze_knife"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/creative_jelly.json b/src/main/resources/assets/mekanismdelight/items/creative_jelly.json
+new file mode 100644
+index 0000000..34b535c
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/creative_jelly.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/creative_jelly"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/creative_shake.json b/src/main/resources/assets/mekanismdelight/items/creative_shake.json
+new file mode 100644
+index 0000000..9153726
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/creative_shake.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/creative_shake"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/dt_drink.json b/src/main/resources/assets/mekanismdelight/items/dt_drink.json
+new file mode 100644
+index 0000000..b4a6109
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/dt_drink.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/dt_drink"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/exoversal_jelly.json b/src/main/resources/assets/mekanismdelight/items/exoversal_jelly.json
+new file mode 100644
+index 0000000..ed4e436
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/exoversal_jelly.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/exoversal_jelly"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/exoversal_shake.json b/src/main/resources/assets/mekanismdelight/items/exoversal_shake.json
+new file mode 100644
+index 0000000..9e75425
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/exoversal_shake.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/exoversal_shake"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/fissile_fuel_drink.json b/src/main/resources/assets/mekanismdelight/items/fissile_fuel_drink.json
+new file mode 100644
+index 0000000..ac84d15
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/fissile_fuel_drink.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/fissile_fuel_drink"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/formerly_robit.json b/src/main/resources/assets/mekanismdelight/items/formerly_robit.json
+new file mode 100644
+index 0000000..03fb236
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/formerly_robit.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/formerly_robit"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/hypercharged_jelly.json b/src/main/resources/assets/mekanismdelight/items/hypercharged_jelly.json
+new file mode 100644
+index 0000000..385a9ea
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/hypercharged_jelly.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/hypercharged_jelly"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/hypercharged_shake.json b/src/main/resources/assets/mekanismdelight/items/hypercharged_shake.json
+new file mode 100644
+index 0000000..21af2b6
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/hypercharged_shake.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/hypercharged_shake"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/infused_jelly.json b/src/main/resources/assets/mekanismdelight/items/infused_jelly.json
+new file mode 100644
+index 0000000..a892775
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/infused_jelly.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/infused_jelly"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/infused_shake.json b/src/main/resources/assets/mekanismdelight/items/infused_shake.json
+new file mode 100644
+index 0000000..693db79
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/infused_shake.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/infused_shake"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/lapis_lazuli_knife.json b/src/main/resources/assets/mekanismdelight/items/lapis_lazuli_knife.json
+new file mode 100644
+index 0000000..843e71d
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/lapis_lazuli_knife.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/lapis_lazuli_knife"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/osmium_knife.json b/src/main/resources/assets/mekanismdelight/items/osmium_knife.json
+new file mode 100644
+index 0000000..ecb3631
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/osmium_knife.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/osmium_knife"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/plaslitherite_knife.json b/src/main/resources/assets/mekanismdelight/items/plaslitherite_knife.json
+new file mode 100644
+index 0000000..e657d1d
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/plaslitherite_knife.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/plaslitherite_knife"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/plutonium_hamburger.json b/src/main/resources/assets/mekanismdelight/items/plutonium_hamburger.json
+new file mode 100644
+index 0000000..29087e9
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/plutonium_hamburger.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/plutonium_hamburger"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/polonium_hamburger.json b/src/main/resources/assets/mekanismdelight/items/polonium_hamburger.json
+new file mode 100644
+index 0000000..a097cb2
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/polonium_hamburger.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/polonium_hamburger"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/polonium_ice_cream.json b/src/main/resources/assets/mekanismdelight/items/polonium_ice_cream.json
+new file mode 100644
+index 0000000..d6e8383
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/polonium_ice_cream.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/polonium_ice_cream"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/radiance_jelly.json b/src/main/resources/assets/mekanismdelight/items/radiance_jelly.json
+new file mode 100644
+index 0000000..a1efddd
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/radiance_jelly.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/radiance_jelly"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/radiance_shake.json b/src/main/resources/assets/mekanismdelight/items/radiance_shake.json
+new file mode 100644
+index 0000000..c738253
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/radiance_shake.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/radiance_shake"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/refined_glowstone_knife.json b/src/main/resources/assets/mekanismdelight/items/refined_glowstone_knife.json
+new file mode 100644
+index 0000000..753b3a6
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/refined_glowstone_knife.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/refined_glowstone_knife"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/refined_obsidian_knife.json b/src/main/resources/assets/mekanismdelight/items/refined_obsidian_knife.json
+new file mode 100644
+index 0000000..fc9c175
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/refined_obsidian_knife.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/refined_obsidian_knife"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/refined_redstone_knife.json b/src/main/resources/assets/mekanismdelight/items/refined_redstone_knife.json
+new file mode 100644
+index 0000000..84c93e0
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/refined_redstone_knife.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/refined_redstone_knife"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/reinforced_jelly.json b/src/main/resources/assets/mekanismdelight/items/reinforced_jelly.json
+new file mode 100644
+index 0000000..16f6347
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/reinforced_jelly.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/reinforced_jelly"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/reinforced_shake.json b/src/main/resources/assets/mekanismdelight/items/reinforced_shake.json
+new file mode 100644
+index 0000000..d3b1351
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/reinforced_shake.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/reinforced_shake"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/robit_stew.json b/src/main/resources/assets/mekanismdelight/items/robit_stew.json
+new file mode 100644
+index 0000000..17fc71b
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/robit_stew.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/robit_stew"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/salted_rice_ball.json b/src/main/resources/assets/mekanismdelight/items/salted_rice_ball.json
+new file mode 100644
+index 0000000..4a8a2d9
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/salted_rice_ball.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/salted_rice_ball"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/sawdust_hamburger.json b/src/main/resources/assets/mekanismdelight/items/sawdust_hamburger.json
+new file mode 100644
+index 0000000..9b6fd5b
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/sawdust_hamburger.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/sawdust_hamburger"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/shining_jelly.json b/src/main/resources/assets/mekanismdelight/items/shining_jelly.json
+new file mode 100644
+index 0000000..dc462d2
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/shining_jelly.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/shining_jelly"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/shining_shake.json b/src/main/resources/assets/mekanismdelight/items/shining_shake.json
+new file mode 100644
+index 0000000..e96b39a
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/shining_shake.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/shining_shake"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/singular_jelly.json b/src/main/resources/assets/mekanismdelight/items/singular_jelly.json
+new file mode 100644
+index 0000000..e407b07
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/singular_jelly.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/singular_jelly"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/singular_shake.json b/src/main/resources/assets/mekanismdelight/items/singular_shake.json
+new file mode 100644
+index 0000000..315167a
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/singular_shake.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/singular_shake"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/spectrum_jelly.json b/src/main/resources/assets/mekanismdelight/items/spectrum_jelly.json
+new file mode 100644
+index 0000000..0e6ed65
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/spectrum_jelly.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/spectrum_jelly"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/spectrum_shake.json b/src/main/resources/assets/mekanismdelight/items/spectrum_shake.json
+new file mode 100644
+index 0000000..8289b66
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/spectrum_shake.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/spectrum_shake"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/sps_pie.json b/src/main/resources/assets/mekanismdelight/items/sps_pie.json
+new file mode 100644
+index 0000000..d577feb
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/sps_pie.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/sps_pie"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/steel_knife.json b/src/main/resources/assets/mekanismdelight/items/steel_knife.json
+new file mode 100644
+index 0000000..143e2a1
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/steel_knife.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/steel_knife"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/subatomic_jelly.json b/src/main/resources/assets/mekanismdelight/items/subatomic_jelly.json
+new file mode 100644
+index 0000000..b6d11e5
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/subatomic_jelly.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/subatomic_jelly"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/subatomic_shake.json b/src/main/resources/assets/mekanismdelight/items/subatomic_shake.json
+new file mode 100644
+index 0000000..b3e2b4d
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/subatomic_shake.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/subatomic_shake"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/thermonuclear_jelly.json b/src/main/resources/assets/mekanismdelight/items/thermonuclear_jelly.json
+new file mode 100644
+index 0000000..7cd1270
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/thermonuclear_jelly.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/thermonuclear_jelly"
++  }
++}
+diff --git a/src/main/resources/assets/mekanismdelight/items/thermonuclear_shake.json b/src/main/resources/assets/mekanismdelight/items/thermonuclear_shake.json
+new file mode 100644
+index 0000000..8d52d5b
+--- /dev/null
++++ b/src/main/resources/assets/mekanismdelight/items/thermonuclear_shake.json
+@@ -0,0 +1,6 @@
++{
++  "model": {
++    "type": "minecraft:model",
++    "model": "mekanismdelight:item/thermonuclear_shake"
++  }
++}
+diff --git a/src/main/resources/data/forge/tags/items/tools/knives.json b/src/main/resources/data/c/tags/item/tools/knife.json
+similarity index 99%
+rename from src/main/resources/data/forge/tags/items/tools/knives.json
+rename to src/main/resources/data/c/tags/item/tools/knife.json
+index b292b2d..fe3d797 100644
+--- a/src/main/resources/data/forge/tags/items/tools/knives.json
++++ b/src/main/resources/data/c/tags/item/tools/knife.json
+@@ -38,4 +38,4 @@
+       "required": false
+     }
+   ]
+-}
+\ No newline at end of file
++}
+diff --git a/src/main/resources/data/farmersdelight/tags/items/tools/knives.json b/src/main/resources/data/farmersdelight/tags/item/tools/knives.json
+similarity index 99%
+rename from src/main/resources/data/farmersdelight/tags/items/tools/knives.json
+rename to src/main/resources/data/farmersdelight/tags/item/tools/knives.json
+index b292b2d..fe3d797 100644
+--- a/src/main/resources/data/farmersdelight/tags/items/tools/knives.json
++++ b/src/main/resources/data/farmersdelight/tags/item/tools/knives.json
+@@ -38,4 +38,4 @@
+       "required": false
+     }
+   ]
+-}
+\ No newline at end of file
++}
+diff --git a/src/main/resources/data/mekanismdelight/loot_table/blocks/alloy_jelly_medley.json b/src/main/resources/data/mekanismdelight/loot_table/blocks/alloy_jelly_medley.json
+new file mode 100644
+index 0000000..08a92b8
+--- /dev/null
++++ b/src/main/resources/data/mekanismdelight/loot_table/blocks/alloy_jelly_medley.json
+@@ -0,0 +1,26 @@
++{
++  "type": "minecraft:block",
++  "pools": [
++    {
++      "rolls": 1,
++      "entries": [
++        {
++          "type": "minecraft:item",
++          "name": "mekanismdelight:alloy_jelly_medley"
++        }
++      ],
++      "conditions": [
++        {
++          "condition": "minecraft:survives_explosion"
++        }
++      ]
++    }
++  ],
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:alloy_jelly_medley"
++    }
++  ]
++}
+diff --git a/src/main/resources/data/mekanismdelight/recipe/injecting/fissile_fuel_drink.json b/src/main/resources/data/mekanismdelight/recipe/injecting/fissile_fuel_drink.json
+new file mode 100644
+index 0000000..17cd3ec
+--- /dev/null
++++ b/src/main/resources/data/mekanismdelight/recipe/injecting/fissile_fuel_drink.json
+@@ -0,0 +1,22 @@
++{
++  "type": "mekanism:injecting",
++  "output": {
++    "id": "mekanismdelight:fissile_fuel_drink"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:fissile_fuel_drink"
++    }
++  ],
++  "chemical_input": {
++    "amount": 1,
++    "chemical": "mekanism:fissile_fuel"
++  },
++  "item_input": {
++    "ingredient": "minecraft:glass_bottle",
++    "count": 1
++  },
++  "per_tick_usage": true
++}
+diff --git a/src/main/resources/data/mekanismdelight/recipe/nucleosynthesizing/antimatter_stew.json b/src/main/resources/data/mekanismdelight/recipe/nucleosynthesizing/antimatter_stew.json
+new file mode 100644
+index 0000000..800e34c
+--- /dev/null
++++ b/src/main/resources/data/mekanismdelight/recipe/nucleosynthesizing/antimatter_stew.json
+@@ -0,0 +1,23 @@
++{
++  "type": "mekanism:nucleosynthesizing",
++  "duration": 24000,
++  "output": {
++    "id": "mekanismdelight:antimatter_stew"
++  },
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:antimatter_stew"
++    }
++  ],
++  "chemical_input": {
++    "amount": 10000,
++    "chemical": "mekanism:antimatter"
++  },
++  "item_input": {
++    "ingredient": "minecraft:mushroom_stew",
++    "count": 1
++  },
++  "per_tick_usage": true
++}
+diff --git a/src/main/resources/data/mekanismdelight/recipe/processing/lategame/polonium_ice_cream.json b/src/main/resources/data/mekanismdelight/recipe/processing/lategame/polonium_ice_cream.json
+new file mode 100644
+index 0000000..8846822
+--- /dev/null
++++ b/src/main/resources/data/mekanismdelight/recipe/processing/lategame/polonium_ice_cream.json
+@@ -0,0 +1,30 @@
++{
++  "type": "mekanism:reaction",
++  "duration": 100,
++  "neoforge:conditions": [
++    {
++      "type": "neoforge:registered",
++      "registry": "minecraft:item",
++      "value": "mekanismdelight:polonium_ice_cream"
++    }
++  ],
++  "fluid_input": {
++    "amount": 1000,
++    "ingredient": "#minecraft:water"
++  },
++  "chemical_input": {
++    "amount": 1000,
++    "chemical": "mekanism:polonium"
++  },
++  "chemical_output": {
++    "amount": 1000,
++    "id": "mekanism:spent_nuclear_waste"
++  },
++  "item_input": {
++    "ingredient": "minecraft:glass_bottle",
++    "count": 1
++  },
++  "item_output": {
++    "id": "mekanismdelight:polonium_ice_cream"
++  }
++}
+diff --git a/src/main/resources/data/mekanismdelight/recipes/injecting/fissile_fuel_drink.json b/src/main/resources/data/mekanismdelight/recipes/injecting/fissile_fuel_drink.json
+deleted file mode 100644
+index e8fca68..0000000
+--- a/src/main/resources/data/mekanismdelight/recipes/injecting/fissile_fuel_drink.json
++++ /dev/null
+@@ -1,21 +0,0 @@
+-{
+-  "type": "mekanism:injecting",
+-  "chemicalInput": {
+-    "amount": 1,
+-    "gas": "mekanism:fissile_fuel"
+-  },
+-  "itemInput": {
+-    "ingredient": {
+-      "item": "minecraft:glass_bottle"
+-    }
+-  },
+-  "output": {
+-    "item": "mekanismdelight:fissile_fuel_drink"
+-  },
+-  "conditions": [
+-    {
+-      "type": "forge:item_exists",
+-      "item": "mekanismdelight:fissile_fuel_drink"
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/main/resources/data/mekanismdelight/recipes/nucleosynthesizing/antimatter_stew.json b/src/main/resources/data/mekanismdelight/recipes/nucleosynthesizing/antimatter_stew.json
+deleted file mode 100644
+index 8a1e553..0000000
+--- a/src/main/resources/data/mekanismdelight/recipes/nucleosynthesizing/antimatter_stew.json
++++ /dev/null
+@@ -1,22 +0,0 @@
+-{
+-  "type": "mekanism:nucleosynthesizing",
+-  "gasInput": {
+-    "amount": 10000,
+-    "gas": "mekanism:antimatter"
+-  },
+-  "duration": 24000,
+-  "itemInput": {
+-    "ingredient": {
+-      "item": "minecraft:mushroom_stew"
+-    }
+-  },
+-  "output": {
+-    "item": "mekanismdelight:antimatter_stew"
+-  },
+-  "conditions": [
+-    {
+-      "type": "forge:item_exists",
+-      "item": "mekanismdelight:antimatter_stew"
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/main/resources/data/mekanismdelight/recipes/processing/lategame/polonium_ice_cream.json b/src/main/resources/data/mekanismdelight/recipes/processing/lategame/polonium_ice_cream.json
+deleted file mode 100644
+index 07d82a0..0000000
+--- a/src/main/resources/data/mekanismdelight/recipes/processing/lategame/polonium_ice_cream.json
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{
+-  "type": "mekanism:reaction",
+-  "duration": 100,
+-  "fluidInput": {
+-    "amount": 1000,
+-    "tag": "minecraft:water"
+-  },
+-  "gasInput": {
+-    "amount": 1000,
+-    "gas": "mekanism:polonium"
+-  },
+-  "gasOutput": {
+-    "amount": 1000,
+-    "gas": "mekanism:spent_nuclear_waste"
+-  },
+-  "itemInput": {
+-    "ingredient": {
+-      "item": "minecraft:glass_bottle"
+-    }
+-  },
+-  "itemOutput": {
+-    "item": "mekanismdelight:polonium_ice_cream"
+-  },
+-  "conditions": [
+-    {
+-      "type": "forge:item_exists",
+-      "item": "mekanismdelight:polonium_ice_cream"
+-    }
+-  ]
+-}
+\ No newline at end of file
+diff --git a/src/main/resources/pack.mcmeta b/src/main/resources/pack.mcmeta
+index eca79ae..d464067 100644
+--- a/src/main/resources/pack.mcmeta
++++ b/src/main/resources/pack.mcmeta
+@@ -1,8 +1,13 @@
+ {
+   "pack": {
+-    "description": {
+-      "text": "${mod_id} resources"
+-    },
+-    "pack_format": 15
++    "description": "MekanismDelight resources",
++    "min_format": [
++      84,
++      0
++    ],
++    "max_format": [
++      101,
++      1
++    ]
+   }
+-}
+\ No newline at end of file
++}

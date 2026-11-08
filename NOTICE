@@ -4,3 +4,5 @@ This mod includes code and assets from Mekanism, Mekanism Extras, Evolved Mekani
 These mods are also provided under the MIT License, and the full license texts can be found in the LICENSES directory.
 
 Finally, we would like to express our sincere gratitude to the developers of these excellent mods.
+
+26.1.2 port: Sixteen compatibility textures (and their animation metadata where present) are reproduced under the included MIT licenses in assets/mekanismdelight/textures/compat/. These prevent missing-resource errors when optional integrations are absent. Exact upstream artifact hashes and resource paths are recorded in evidence/borrowed-textures.json in the source repository. No dependency classes are bundled.

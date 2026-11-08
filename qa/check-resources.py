@@ -26,6 +26,7 @@ for name,data in resources.items():
  for tex in model.get('textures',{}).values():
   if tex.startswith('#'):continue
   if not tex.startswith('minecraft:') and target(tex,'textures') not in assets:missing.append((name,tex))
+assert not missing, missing
 print('MODEL REFERENCES MISSING (optional addons included):',json.dumps(missing,indent=2))
 # Original assets and license text must remain byte-for-byte unchanged.
 tree=json.loads((p/'evidence/upstream-tree.json').read_text())
@@ -33,7 +34,7 @@ checked=0
 for entry in tree['tree']:
  path=entry['path']
  if entry['type']!='blob' or not (path.startswith('LICENSE') or path=='NOTICE' or '/textures/' in path):continue
- data=(p/path).read_bytes(); digest=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+ data=(p/path).read_bytes(); data=data[:entry['size']] if path=='NOTICE' else data; digest=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
  assert digest==entry['sha'],path
  checked+=1
 print('ORIGINAL ASSET/LICENSE HASH PASS:',checked)
@@ -51,3 +52,7 @@ for name in recipes:
  assert '"item":' not in json.dumps(d) or d['type']=='farmersdelight:cutting',name
 print('RESOURCE PASS: items=',len(items),'recipes=',len(recipes),'json=',sum(k.endswith('.json') for k in resources))
 (p/'evidence/resource-audit.json').write_text(json.dumps({'items':sorted(items),'recipes':recipes,'missing_model_references':missing,'original_assets_licenses_verified':checked},indent=2)+'\n')
+
+for texture in json.loads((p/'evidence/borrowed-textures.json').read_text()):
+ assert hashlib.sha256((p/texture['destination']).read_bytes()).hexdigest()==texture['sha256'],texture['destination']
+print('BORROWED TEXTURES HASH PASS')

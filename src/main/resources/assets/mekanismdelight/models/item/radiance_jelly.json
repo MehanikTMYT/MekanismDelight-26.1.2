@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "mekanism_extras:item/alloy_radiance",
+    "layer0": "mekanismdelight:compat/mekanism_extras/alloy_radiance",
     "layer1": "mekanismdelight:item/alloy/alloy_jelly"
   }
 }

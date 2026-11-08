@@ -22,6 +22,7 @@ import vectorwing.farmersdelight.common.item.KnifeItem;
 @Mod("md_port_probe")
 public class PortProbe {
     public PortProbe(IEventBus bus) {
+        new GameplayProbe();
 
         NeoForge.EVENT_BUS.addListener(this::captureTags);
         NeoForge.EVENT_BUS.addListener(this::components);

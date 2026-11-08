@@ -14,7 +14,7 @@ for r in ['src/main/resources','src/generated/resources']:
  shutil.copytree(p/r,stage,dirs_exist_ok=True)
 for f in ['LICENSE','NOTICE']:shutil.copy2(p/f,stage/f)
 shutil.copytree(p/'LICENSES',stage/'LICENSES')
-out=p/'build/libs/mekanismdelight-1.1.3-26.1.2-port.1.jar';out.parent.mkdir(exist_ok=True)
+out=p/'build/libs/mekanismdelight-1.1.3-26.1.2-port.3.jar';out.parent.mkdir(exist_ok=True)
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
  for f in sorted(stage.rglob('*')):
   if f.is_file():

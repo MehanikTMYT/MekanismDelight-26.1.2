@@ -1,0 +1,17 @@
+{
+  "version": "1.20.1-1.3.0-fix2",
+  "file": {
+    "id": "7aFJAKbJ",
+    "hashes": {
+      "sha512": "4c147de4715a90993a07a86c043b1793a27f265dd2694fb11118f38d638633241bb08aaf5e57fa4d163c34ffc43344a1b886376e21f9f09e636db2492133d2d9",
+      "sha1": "d41baae0c441289a87bbf98e3a5e5e4febc1b7a1"
+    },
+    "url": "https://cdn.modrinth.com/data/BLOykUqo/versions/wbYHsNgU/Evolved%20Mekanism-1.20.1-1.3.0-fix2.jar",
+    "filename": "Evolved Mekanism-1.20.1-1.3.0-fix2.jar",
+    "primary": true,
+    "size": 4264196,
+    "file_type": null
+  },
+  "project_license": "MIT",
+  "project": "https://modrinth.com/mod/evolved-mekanism"
+}

@@ -1,0 +1,84 @@
+2026-11-05T17:36:29.863204927Z main WARN Advanced terminal features are not available in this environment
+[20:36:30] [main/INFO] [ne.ne.fm.st.Entrypoint/]: JVM Uptime at startup: 221ms
+[20:36:30] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Starting FancyModLoader version 11.0.15 (DEDICATED_SERVER in PROD)
+[20:36:30] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Game directory: /root/home/forks/MekanismDelight-26.1.2/qa/server-extras
+[20:36:30] [main/INFO] [ne.ne.fm.lo.EarlyServiceDiscovery/]: Found 2 early service jars (out of 75) in 51ms
+[20:36:30] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Early Services:
+[20:36:30] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - libraries/net/neoforged/fancymodloader/earlydisplay/11.0.15/earlydisplay-11.0.15.jar
+[20:36:30] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - libraries/net/neoforged/fancymodloader/loader/11.0.15/loader-11.0.15.jar
+[20:36:30] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: Not loading early display in headless mode.
+[20:36:30] [main/INFO] [ne.ne.fm.lo.mo.lo.GameLocator/]: Failed to find common Minecraft classes and resources on the classpath. Assuming we're launching production.
+[20:36:31] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[20:36:31] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Farmer's Delight 1.3.3-fix7 (farmersdelight)
+		Mekanism 10.8.0 (mekanism)
+		Mekanism: Additions 10.8.0 (mekanismadditions)
+		Mekanism: Generators 10.8.0 (mekanismgenerators)
+		Mekanism: Tools 10.8.0 (mekanismtools)
+		MekanismDelight 1.1.3-26.1.2-port.1 (mekanismdelight)
+		MekanismDelight QA Probe 1 (md_port_probe)
+		MekanismExtras 1.4.2-fix7 (mekanism_extras)
+		Minecraft 26.1.2 (minecraft)
+		NeoForge 26.1.2.122 (neoforge)
+[20:36:31] [main/ERROR] [ne.ne.fm.lo.ModSorter/LOADING]: Unsupported installed optional dependencies:
+	Mod ID: 'mekanism_extras', Requested by: 'mekanismdelight', Expected range: '', Actual version: '1.4.2-fix7'
+[20:36:31] [main/ERROR] [ne.ne.fm.lo.FMLLoader/]: Mod mekanismdelight only supports mekanism_extras 
+Currently, mekanism_extras is 1.4.2-fix7
+[20:36:31] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Closing FML Loader 62452cc9
+[20:36:31] [main/ERROR] [ne.ne.fm.lo.mo.BackgroundScanHandler/SCAN]: An error occurred scanning file jar(~libraries/net/neoforged/minecraft-server-patched/26.1.2.122/minecraft-server-patched-26.1.2.122.jar)
+java.util.concurrent.CancellationException: null
+	at java.base/java.util.concurrent.CompletableFuture.cancel(CompletableFuture.java:2552) [?:?] {}
+	at net.neoforged.fml.loading.moddiscovery.ModFile.close(ModFile.java:246) [loader-11.0.15.jar:11.0] {}
+	at net.neoforged.fml.loading.FMLLoader.close(FMLLoader.java:239) [loader-11.0.15.jar:11.0] {}
+	at net.neoforged.fml.loading.FMLLoader.create(FMLLoader.java:415) [loader-11.0.15.jar:11.0] {}
+	at net.neoforged.fml.startup.Entrypoint.startup(Entrypoint.java:65) [loader-11.0.15.jar:11.0] {}
+	at net.neoforged.fml.startup.Server.main(Server.java:17) [loader-11.0.15.jar:11.0] {}
+[20:36:31] [main/ERROR] [ne.ne.fm.lo.mo.BackgroundScanHandler/SCAN]: An error occurred scanning file jar(~libraries/net/neoforged/neoforge/26.1.2.122/neoforge-26.1.2.122-universal.jar)
+java.util.concurrent.CancellationException: null
+	at java.base/java.util.concurrent.CompletableFuture.cancel(CompletableFuture.java:2552) [?:?] {}
+	at net.neoforged.fml.loading.moddiscovery.ModFile.close(ModFile.java:246) [loader-11.0.15.jar:11.0] {}
+	at net.neoforged.fml.loading.FMLLoader.close(FMLLoader.java:239) [loader-11.0.15.jar:11.0] {}
+	at net.neoforged.fml.loading.FMLLoader.create(FMLLoader.java:415) [loader-11.0.15.jar:11.0] {}
+	at net.neoforged.fml.startup.Entrypoint.startup(Entrypoint.java:65) [loader-11.0.15.jar:11.0] {}
+	at net.neoforged.fml.startup.Server.main(Server.java:17) [loader-11.0.15.jar:11.0] {}
+[20:36:31] [main/ERROR] [ne.ne.fm.lo.mo.BackgroundScanHandler/SCAN]: An error occurred scanning file jar(~libraries/net/neoforged/neoforge/26.1.2.122/neoforge-26.1.2.122-universal.jar) > jar(~libraries/net/neoforged/neoforge/26.1.2.122/neoforge-26.1.2.122-universal.jar > net.neoforged.neoforge-coremods-26.1.2.122.jar)
+java.util.concurrent.CancellationException: null
+	at java.base/java.util.concurrent.CompletableFuture.cancel(CompletableFuture.java:2552) [?:?] {}
+	at net.neoforged.fml.loading.moddiscovery.ModFile.close(ModFile.java:246) [loader-11.0.15.jar:11.0] {}
+	at net.neoforged.fml.loading.FMLLoader.close(FMLLoader.java:242) [loader-11.0.15.jar:11.0] {}
+	at net.neoforged.fml.loading.FMLLoader.create(FMLLoader.java:415) [loader-11.0.15.jar:11.0] {}
+	at net.neoforged.fml.startup.Entrypoint.startup(Entrypoint.java:65) [loader-11.0.15.jar:11.0] {}
+	at net.neoforged.fml.startup.Server.main(Server.java:17) [loader-11.0.15.jar:11.0] {}
+[20:36:31] [main/ERROR] [ne.ne.fm.lo.mo.BackgroundScanHandler/SCAN]: An error occurred scanning file jar(~libraries/net/neoforged/neoforge/26.1.2.122/neoforge-26.1.2.122-universal.jar) > jar(~libraries/net/neoforged/neoforge/26.1.2.122/neoforge-26.1.2.122-universal.jar > mixinextras-neoforge-0.5.5.jar)
+java.util.concurrent.CancellationException: null
+	at java.base/java.util.concurrent.CompletableFuture.cancel(CompletableFuture.java:2552) [?:?] {}
+	at net.neoforged.fml.loading.moddiscovery.ModFile.close(ModFile.java:246) [loader-11.0.15.jar:11.0] {}
+	at net.neoforged.fml.loading.FMLLoader.close(FMLLoader.java:245) [loader-11.0.15.jar:11.0] {}
+	at net.neoforged.fml.loading.FMLLoader.create(FMLLoader.java:415) [loader-11.0.15.jar:11.0] {}
+	at net.neoforged.fml.startup.Entrypoint.startup(Entrypoint.java:65) [loader-11.0.15.jar:11.0] {}
+	at net.neoforged.fml.startup.Server.main(Server.java:17) [loader-11.0.15.jar:11.0] {}
+[20:36:31] [main/INFO] [ne.ne.fm.ModLoader/]: Clearing ModLoader
+[20:36:31] [main/ERROR] [ne.ne.fm.st.Entrypoint/]: Failed to start FML: net.neoforged.fml.ModLoadingException: Loading errors encountered:
+	- Mod mekanismdelight only supports mekanism_extras 
+	  Currently, mekanism_extras is 1.4.2-fix7
+
+	at net.neoforged.fml.loading.FMLLoader.create(FMLLoader.java:356)
+	at net.neoforged.fml.startup.Entrypoint.startup(Entrypoint.java:65)
+	at net.neoforged.fml.startup.Server.main(Server.java:17)
+
+net.neoforged.fml.startup.FatalStartupException: Failed to start FML: net.neoforged.fml.ModLoadingException: Loading errors encountered:
+	- Mod mekanismdelight only supports mekanism_extras 
+	  Currently, mekanism_extras is 1.4.2-fix7
+
+	at net.neoforged.fml.startup.Entrypoint.startup(Entrypoint.java:71)
+	at net.neoforged.fml.startup.Server.main(Server.java:17)
+Caused by: net.neoforged.fml.ModLoadingException: Loading errors encountered:
+	- Mod mekanismdelight only supports mekanism_extras 
+	  Currently, mekanism_extras is 1.4.2-fix7
+
+	at net.neoforged.fml.loading.FMLLoader.create(FMLLoader.java:356)
+	at net.neoforged.fml.startup.Entrypoint.startup(Entrypoint.java:65)
+	... 1 more

@@ -1,0 +1,47 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+issueTrackerURL = "https://github.com/lostmyself8/Mekanism-Extras/issues"
+license = "MIT"
+
+[[mods]]
+modId = "mekanism_extras"
+version = "1.4.2-fix7"
+displayName = "MekanismExtras"
+authors = "Lost Myself"
+description = "Ported Mekanism-Evolution to a higher version and added some other things as well."
+logoFile = "logo.png"
+displayURL = "https://github.com/lostmyself8/Mekanism-Extras"
+credits="Thank you to all those who have made any contributions to this mod"
+
+[[mixins]]
+    config = "mekextra.mixins.json"
+[[accessTransformers]]
+    file = "META-INF/accesstransformer.cfg"
+
+[[dependencies.mekanism_extras]]
+    modId = "neoforge"
+    type = "required"
+    versionRange = "[26.1.2,)"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies."mekanism_extras"]]
+    modId = "minecraft"
+    type = "required"
+    versionRange = "[26.1.2, 26.2)"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies.mekanism_extras]]
+    modId = "mekanism"
+    type = "required"
+    versionRange = "[10.8.0,)"
+    ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies.mekanism_extras]]
+    modId = "mekmm"
+    type = "optional"
+    versionRange = "[1.4.0,)"
+    ordering = "AFTER"
+    side = "BOTH"

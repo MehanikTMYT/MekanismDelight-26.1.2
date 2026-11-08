@@ -1,0 +1,178 @@
+[
+  {
+    "source_jar": "Evolved Mekanism-1.20.1-1.3.0-fix2.jar",
+    "source_jar_sha256": "fb550d16ad7cf526ac66403d2d87d4dd5306d727e19109f2f7d3f1ccd9cc9b42",
+    "source_path": "assets/evolvedmekanism/textures/item/alloy_creative.png",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/evolvedmekanism/alloy_creative.png",
+    "sha256": "932191ef5400ae6ef7cd60f852364d250548ce5c0cdf18c3b32b7f889ebe0896",
+    "license_file": "LICENSES/LICENSE-EvolvedMekanism"
+  },
+  {
+    "source_jar": "Evolved Mekanism-1.20.1-1.3.0-fix2.jar",
+    "source_jar_sha256": "fb550d16ad7cf526ac66403d2d87d4dd5306d727e19109f2f7d3f1ccd9cc9b42",
+    "source_path": "assets/evolvedmekanism/textures/item/alloy_exoversal.png",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/evolvedmekanism/alloy_exoversal.png",
+    "sha256": "3824592ea64cdf5bee520f559012c320cfdb1b3de3066f12bc000f3c741ea6f7",
+    "license_file": "LICENSES/LICENSE-EvolvedMekanism"
+  },
+  {
+    "source_jar": "Evolved Mekanism-1.20.1-1.3.0-fix2.jar",
+    "source_jar_sha256": "fb550d16ad7cf526ac66403d2d87d4dd5306d727e19109f2f7d3f1ccd9cc9b42",
+    "source_path": "assets/evolvedmekanism/textures/item/alloy_exoversal.png.mcmeta",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/evolvedmekanism/alloy_exoversal.png.mcmeta",
+    "sha256": "081e9df4e4f8b61eb888ea3699c91f2ac92a6688c69e44dcd52b245b86ed4e66",
+    "license_file": "LICENSES/LICENSE-EvolvedMekanism"
+  },
+  {
+    "source_jar": "Evolved Mekanism-1.20.1-1.3.0-fix2.jar",
+    "source_jar_sha256": "fb550d16ad7cf526ac66403d2d87d4dd5306d727e19109f2f7d3f1ccd9cc9b42",
+    "source_path": "assets/evolvedmekanism/textures/item/alloy_hypercharged.png",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/evolvedmekanism/alloy_hypercharged.png",
+    "sha256": "b932bc110a4bbdf940b1a89d905a5713afa3c8d6673f1c5eeff16919d43a8f0c",
+    "license_file": "LICENSES/LICENSE-EvolvedMekanism"
+  },
+  {
+    "source_jar": "Evolved Mekanism-1.20.1-1.3.0-fix2.jar",
+    "source_jar_sha256": "fb550d16ad7cf526ac66403d2d87d4dd5306d727e19109f2f7d3f1ccd9cc9b42",
+    "source_path": "assets/evolvedmekanism/textures/item/alloy_singular.png",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/evolvedmekanism/alloy_singular.png",
+    "sha256": "59b00bf29db6ef31ca279665d320add7e8679bdd5e2d763f3fbcf2f36fca8cde",
+    "license_file": "LICENSES/LICENSE-EvolvedMekanism"
+  },
+  {
+    "source_jar": "Evolved Mekanism-1.20.1-1.3.0-fix2.jar",
+    "source_jar_sha256": "fb550d16ad7cf526ac66403d2d87d4dd5306d727e19109f2f7d3f1ccd9cc9b42",
+    "source_path": "assets/evolvedmekanism/textures/item/alloy_singular.png.mcmeta",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/evolvedmekanism/alloy_singular.png.mcmeta",
+    "sha256": "081e9df4e4f8b61eb888ea3699c91f2ac92a6688c69e44dcd52b245b86ed4e66",
+    "license_file": "LICENSES/LICENSE-EvolvedMekanism"
+  },
+  {
+    "source_jar": "Evolved Mekanism-1.20.1-1.3.0-fix2.jar",
+    "source_jar_sha256": "fb550d16ad7cf526ac66403d2d87d4dd5306d727e19109f2f7d3f1ccd9cc9b42",
+    "source_path": "assets/evolvedmekanism/textures/item/alloy_subatomic.png",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/evolvedmekanism/alloy_subatomic.png",
+    "sha256": "7ca6a8be0f966387944829c6f89db6b1ad270a4c5d34c52e747ebc0c2a957af6",
+    "license_file": "LICENSES/LICENSE-EvolvedMekanism"
+  },
+  {
+    "source_jar": "Evolved Mekanism-1.20.1-1.3.0-fix2.jar",
+    "source_jar_sha256": "fb550d16ad7cf526ac66403d2d87d4dd5306d727e19109f2f7d3f1ccd9cc9b42",
+    "source_path": "assets/evolvedmekanism/textures/item/alloy_subatomic.png.mcmeta",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/evolvedmekanism/alloy_subatomic.png.mcmeta",
+    "sha256": "081e9df4e4f8b61eb888ea3699c91f2ac92a6688c69e44dcd52b245b86ed4e66",
+    "license_file": "LICENSES/LICENSE-EvolvedMekanism"
+  },
+  {
+    "source_jar": "mekanism_extras-26.1.2-1.4.2-fix7-atm11-0.9.0.jar",
+    "source_jar_sha256": "17d12397ec2e5ddf56384bc4be9132367d99c2fea372bfc415591e82b98cf815",
+    "source_path": "assets/mekanism_extras/textures/item/alloy_radiance.png",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/mekanism_extras/alloy_radiance.png",
+    "sha256": "c81c6e06d9de967a5eb9533fe8b7c9e235b956c0766ed7f7233f227354d238d7",
+    "license_file": "LICENSES/LICENSE-MekanismExtras"
+  },
+  {
+    "source_jar": "mekanism_extras-26.1.2-1.4.2-fix7-atm11-0.9.0.jar",
+    "source_jar_sha256": "17d12397ec2e5ddf56384bc4be9132367d99c2fea372bfc415591e82b98cf815",
+    "source_path": "assets/mekanism_extras/textures/item/alloy_thermonuclear.png",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/mekanism_extras/alloy_thermonuclear.png",
+    "sha256": "018237dddf83c1271b7d20833d6b9c993c601db6497b4942664406837bf619cf",
+    "license_file": "LICENSES/LICENSE-MekanismExtras"
+  },
+  {
+    "source_jar": "mekanism_extras-26.1.2-1.4.2-fix7-atm11-0.9.0.jar",
+    "source_jar_sha256": "17d12397ec2e5ddf56384bc4be9132367d99c2fea372bfc415591e82b98cf815",
+    "source_path": "assets/mekanism_extras/textures/item/alloy_shining.png",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/mekanism_extras/alloy_shining.png",
+    "sha256": "72161c5a9ece5608813a54466e33710f88023e22c5fe290c97dff7b13d91a0fc",
+    "license_file": "LICENSES/LICENSE-MekanismExtras"
+  },
+  {
+    "source_jar": "mekanism_extras-26.1.2-1.4.2-fix7-atm11-0.9.0.jar",
+    "source_jar_sha256": "17d12397ec2e5ddf56384bc4be9132367d99c2fea372bfc415591e82b98cf815",
+    "source_path": "assets/mekanism_extras/textures/item/alloy_shining.png.mcmeta",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/mekanism_extras/alloy_shining.png.mcmeta",
+    "sha256": "360f0370ee2734cfabea469996a36e643b41b79be1215d9df3d9e67c7633fd4e",
+    "license_file": "LICENSES/LICENSE-MekanismExtras"
+  },
+  {
+    "source_jar": "mekanism_extras-26.1.2-1.4.2-fix7-atm11-0.9.0.jar",
+    "source_jar_sha256": "17d12397ec2e5ddf56384bc4be9132367d99c2fea372bfc415591e82b98cf815",
+    "source_path": "assets/mekanism_extras/textures/item/alloy_spectrum.png",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/mekanism_extras/alloy_spectrum.png",
+    "sha256": "78ad3c9375ac404fffb520faf827e48b080631059ba5807adb8392eacc537523",
+    "license_file": "LICENSES/LICENSE-MekanismExtras"
+  },
+  {
+    "source_jar": "mekanism_extras-26.1.2-1.4.2-fix7-atm11-0.9.0.jar",
+    "source_jar_sha256": "17d12397ec2e5ddf56384bc4be9132367d99c2fea372bfc415591e82b98cf815",
+    "source_path": "assets/mekanism_extras/textures/item/alloy_spectrum.png.mcmeta",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/mekanism_extras/alloy_spectrum.png.mcmeta",
+    "sha256": "982776728c32b56f6d4b5e2dbd3c6dec542f259dab1478f9e8078a82b459faca",
+    "license_file": "LICENSES/LICENSE-MekanismExtras"
+  },
+  {
+    "source_jar": "Mekanism-26.1.2-10.8.0.homebaked.jar",
+    "source_jar_sha256": "81fd57c4d2424981b206b05771fdddf97fb5bea3a9bab27db35dd0e484f0d58f",
+    "source_path": "assets/mekanism/textures/item/sawdust.png",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/mekanism/item/sawdust.png",
+    "sha256": "dec44e8fd47cff4a6c7623f71f25ffc7670217349158629427f97fa637655eb2",
+    "license_file": "LICENSES/LICENSE-Mekanism"
+  },
+  {
+    "source_jar": "Mekanism-26.1.2-10.8.0.homebaked.jar",
+    "source_jar_sha256": "81fd57c4d2424981b206b05771fdddf97fb5bea3a9bab27db35dd0e484f0d58f",
+    "source_path": "assets/mekanism/textures/item/pellet_polonium.png",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/mekanism/item/pellet_polonium.png",
+    "sha256": "e2a35e41a1ffea810adf5f555a43762bbc8fcefc980bb4895a36c1df07a18c24",
+    "license_file": "LICENSES/LICENSE-Mekanism"
+  },
+  {
+    "source_jar": "Mekanism-26.1.2-10.8.0.homebaked.jar",
+    "source_jar_sha256": "81fd57c4d2424981b206b05771fdddf97fb5bea3a9bab27db35dd0e484f0d58f",
+    "source_path": "assets/mekanism/textures/item/dust.png",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/mekanism/item/dust.png",
+    "sha256": "070422a68e6adebf5377f73760740d25539a84c093e218300f153fad083373f5",
+    "license_file": "LICENSES/LICENSE-Mekanism"
+  },
+  {
+    "source_jar": "Mekanism-26.1.2-10.8.0.homebaked.jar",
+    "source_jar_sha256": "81fd57c4d2424981b206b05771fdddf97fb5bea3a9bab27db35dd0e484f0d58f",
+    "source_path": "assets/mekanism/textures/item/alloy_reinforced.png",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/mekanism/item/alloy_reinforced.png",
+    "sha256": "26069c3d6462ee88878c8acf5ff353bf0e9607be01ff53627ccac8285cddb6d1",
+    "license_file": "LICENSES/LICENSE-Mekanism"
+  },
+  {
+    "source_jar": "Mekanism-26.1.2-10.8.0.homebaked.jar",
+    "source_jar_sha256": "81fd57c4d2424981b206b05771fdddf97fb5bea3a9bab27db35dd0e484f0d58f",
+    "source_path": "assets/mekanism/textures/item/alloy_infused.png",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/mekanism/item/alloy_infused.png",
+    "sha256": "929e4d1f29241da92344ef97cc5060e48bb563dbe007fb29a8ea78abd198041b",
+    "license_file": "LICENSES/LICENSE-Mekanism"
+  },
+  {
+    "source_jar": "Mekanism-26.1.2-10.8.0.homebaked.jar",
+    "source_jar_sha256": "81fd57c4d2424981b206b05771fdddf97fb5bea3a9bab27db35dd0e484f0d58f",
+    "source_path": "assets/mekanism/textures/item/alloy_atomic.png",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/mekanism/item/alloy_atomic.png",
+    "sha256": "f429d3ba51d22ec0ce28235f86013afad81e87535d2ba17f3c4332864e66d93a",
+    "license_file": "LICENSES/LICENSE-Mekanism"
+  },
+  {
+    "source_jar": "Mekanism-26.1.2-10.8.0.homebaked.jar",
+    "source_jar_sha256": "81fd57c4d2424981b206b05771fdddf97fb5bea3a9bab27db35dd0e484f0d58f",
+    "source_path": "assets/mekanism/textures/item/alloy_atomic.png.mcmeta",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/mekanism/item/alloy_atomic.png.mcmeta",
+    "sha256": "76cf0adef2ebefc44ba870a8559e3e7b81399e8d4d799ee9170a06018c038d2a",
+    "license_file": "LICENSES/LICENSE-Mekanism"
+  },
+  {
+    "source_jar": "Mekanism-26.1.2-10.8.0.homebaked.jar",
+    "source_jar_sha256": "81fd57c4d2424981b206b05771fdddf97fb5bea3a9bab27db35dd0e484f0d58f",
+    "source_path": "assets/mekanism/textures/item/pellet_plutonium.png",
+    "destination": "src/main/resources/assets/mekanismdelight/textures/compat/mekanism/item/pellet_plutonium.png",
+    "sha256": "7ab5e02045c1c110db8daaf727df03a5a9946c14afb4c56c82cbfcfa39853e79",
+    "license_file": "LICENSES/LICENSE-Mekanism"
+  }
+]

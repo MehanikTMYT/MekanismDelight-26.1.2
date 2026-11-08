@@ -19,5 +19,5 @@
     "ingredient": "minecraft:mushroom_stew",
     "count": 1
   },
-  "per_tick_usage": true
+  "per_tick_usage": false
 }

@@ -1,0 +1,9 @@
+modules 1 PASS
+modules 2 PASS
+fd-only 1 PASS
+fd-only 2 PASS
+Traceback (most recent call last):
+  File "/root/home/forks/MekanismDelight-26.1.2/qa/run-profiles.py", line 17, in <module>
+    else:raise RuntimeError('server startup timed out/exited: '+str(log))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: server startup timed out/exited: /root/home/forks/MekanismDelight-26.1.2/evidence/live-server-extras-1.log
